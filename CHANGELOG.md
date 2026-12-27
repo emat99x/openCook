@@ -12,6 +12,8 @@ licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are lis
   the Markdown export. The number itself scales as before.
 - New optional field `servingsUnit`, included in sync, backup and import.
 - Unit tests in `ServingsUnitTest`.
+- CI signs every build with a fixed key (repository secret `DEBUG_KEYSTORE_BASE64`), so new
+  builds install as updates. The build fails if the secret is missing.
 
 ### Changed
 - Database schema version 8 → 9 (adds the column `recipes.servingsUnit`).

@@ -24,6 +24,19 @@ jobs:
           distribution: "zulu"
           java-version: "21"
 
+      # Sign every build with the same key, so a new APK installs as an update. The keystore
+      # lives only in the repository secret DEBUG_KEYSTORE_BASE64, never in the repository.
+      - name: Restore signing key
+        env:
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$DEBUG_KEYSTORE_BASE64" ]; then
+            echo "::error::Repository secret DEBUG_KEYSTORE_BASE64 is missing."
+            exit 1
+          fi
+          printf '%s' "$DEBUG_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/debug.keystore"
+          echo "debug.keystore=$RUNNER_TEMP/debug.keystore" >> local.properties
+
       - name: Build APK
         run: ./gradlew assembleDebug
 
