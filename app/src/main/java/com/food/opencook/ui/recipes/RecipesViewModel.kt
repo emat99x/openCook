@@ -267,6 +267,34 @@ class RecipesViewModel @Inject constructor(
             .flowOn(Dispatchers.Default)
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
+    /** Null until the setting is read, so a folder-view user never sees the flat list first. */
+    val foldersEnabled: StateFlow<Boolean?> = settings.collectionFolders
+        .map<Boolean, Boolean?> { it }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    private val _openFolder = MutableStateFlow<String?>(null)
+
+    /** Key of the opened collection folder (see [RecipeFolders]); null = not inside one. */
+    val openFolder: StateFlow<String?> =
+        combine(_openFolder, foldersEnabled) { key, enabled -> key.takeIf { enabled == true } }
+            .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    /** Folder keys the whole library has, regardless of search and filters. */
+    val folderKeys: StateFlow<Set<String>> = all
+        .map { list -> list.mapTo(HashSet<String>()) { RecipeFolders.keyOf(it.recipe.cookbook) } as Set<String> }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
+
+    fun openFolder(key: String) { _openFolder.value = key }
+
+    fun closeFolder() {
+        _openFolder.value = null
+        clearSelection()
+    }
+
+    /** The part of [list] on screen: everything, or the content of the opened folder. */
+    fun inFolder(list: List<RecipeListItem>, folder: String?): List<RecipeListItem> =
+        if (folder == null) list else list.filter { RecipeFolders.keyOf(it.recipe.cookbook) == folder }
+
     private val _selection = MutableStateFlow<Set<String>>(emptySet())
 
     /**
@@ -275,15 +303,17 @@ class RecipesViewModel @Inject constructor(
      * in the bar and the confirmation is exactly what the user can see being deleted.
      */
     val selection: StateFlow<Set<String>> =
-        combine(_selection, recipes) { picked, shown ->
-            if (picked.isEmpty()) picked else picked intersect shown.mapTo(HashSet()) { it.recipe.id }
+        combine(_selection, recipes, openFolder) { picked, list, folder ->
+            if (picked.isEmpty()) picked else picked intersect inFolder(list, folder).mapTo(HashSet()) { it.recipe.id }
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
 
     fun toggleSelected(recipeId: String) = _selection.update {
         if (recipeId in it) it - recipeId else it + recipeId
     }
 
-    fun selectAll() { _selection.value = recipes.value.mapTo(HashSet()) { it.recipe.id } }
+    fun selectAll() {
+        _selection.value = inFolder(recipes.value, openFolder.value).mapTo(HashSet()) { it.recipe.id }
+    }
 
     fun clearSelection() { _selection.value = emptySet() }
 

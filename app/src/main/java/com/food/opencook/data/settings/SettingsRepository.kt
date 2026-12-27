@@ -121,6 +121,13 @@ class SettingsRepository @Inject constructor(
         dataStore.edit { it[RECIPE_LAYOUT] = key }
     }
 
+    /** Experimental: the recipe tab shows one folder per cookbook/collection. Device-local. */
+    val collectionFolders: Flow<Boolean> = pref { it[COLLECTION_FOLDERS] ?: false }
+
+    suspend fun setCollectionFolders(enabled: Boolean) {
+        dataStore.edit { it[COLLECTION_FOLDERS] = enabled }
+    }
+
     suspend fun setLocalOnly(enabled: Boolean) {
         dataStore.edit { it[LOCAL_ONLY] = enabled }
     }
@@ -359,6 +366,7 @@ class SettingsRepository @Inject constructor(
         val DISCOVER_CUSTOM = stringPreferencesKey("discover_custom")
         val RECIPE_SORT = stringPreferencesKey("recipe_sort")
         val RECIPE_LAYOUT = stringPreferencesKey("recipe_layout")
+        val COLLECTION_FOLDERS = booleanPreferencesKey("experimental_collection_folders")
     }
 }
 

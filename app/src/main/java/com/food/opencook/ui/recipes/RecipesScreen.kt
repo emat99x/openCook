@@ -42,6 +42,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.automirrored.outlined.ViewList
 import androidx.compose.material.icons.filled.Add
@@ -164,7 +165,26 @@ fun RecipesScreen(
     val snackbarHostState = LocalSnackbarHostState.current
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
-    // Back leaves selection mode first, before it leaves the screen.
+    // Experimental collection folders: the top level lists folders, a folder lists its recipes.
+    val foldersEnabled by viewModel.foldersEnabled.collectAsStateWithLifecycle()
+    val openFolder by viewModel.openFolder.collectAsStateWithLifecycle()
+    val folderKeys by viewModel.folderKeys.collectAsStateWithLifecycle()
+    val folderRootState = rememberLazyGridState()
+    val atFolderRoot = foldersEnabled == true && openFolder == null
+    val shown = remember(recipes, openFolder) { viewModel.inFolder(recipes, openFolder) }
+    val openFolderName = openFolder?.let { key ->
+        key.ifEmpty { stringResource(R.string.recipes_folder_none) }
+    }
+    // The folders replace the cookbook filter, so a pick made before must not linger.
+    LaunchedEffect(foldersEnabled) {
+        if (foldersEnabled == true) viewModel.clearCookbooks()
+    }
+    // A folder emptied by deleting or moving its recipes no longer exists.
+    LaunchedEffect(openFolder, folderKeys) {
+        openFolder?.let { if (it !in folderKeys) viewModel.closeFolder() }
+    }
+    BackHandler(enabled = openFolder != null) { viewModel.closeFolder() }
+    // Back leaves selection mode first, before it leaves the folder or the screen.
     BackHandler(enabled = selecting) { viewModel.clearSelection() }
 
     Scaffold(
@@ -172,7 +192,7 @@ fun RecipesScreen(
             if (selecting) {
                 SelectionTopBar(
                     count = selection.size,
-                    total = recipes.size,
+                    total = shown.size,
                     onClose = viewModel::clearSelection,
                     onSelectAll = viewModel::selectAll,
                     onEdit = { bulkEditing = true },
@@ -180,10 +200,17 @@ fun RecipesScreen(
                 )
             } else AppTopBar(
                 // Count reflects what's shown: total when unfiltered, match count while searching/filtering.
-                title = if (recipes.isNotEmpty()) {
-                    stringResource(R.string.recipes_title_count, recipes.size)
-                } else {
-                    stringResource(R.string.recipes_title)
+                title = when {
+                    openFolderName != null -> "$openFolderName (${shown.size})"
+                    recipes.isNotEmpty() -> stringResource(R.string.recipes_title_count, recipes.size)
+                    else -> stringResource(R.string.recipes_title)
+                },
+                navigationIcon = {
+                    if (openFolder != null) {
+                        IconButton(onClick = viewModel::closeFolder) {
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
+                        }
+                    }
                 },
                 syncStatus = syncStatus,
                 onSync = appBar::sync,
@@ -294,7 +321,7 @@ fun RecipesScreen(
         }
 
         val filtering = query.isNotBlank() || activeFilterCount > 0
-        if (recipes.isEmpty()) {
+        if (shown.isEmpty()) {
             EmptyState(
                 icon = if (!filtering) Icons.AutoMirrored.Outlined.MenuBook else Icons.Outlined.Search,
                 title = stringResource(if (!filtering) R.string.recipes_empty_title else R.string.recipes_search_empty_title),
@@ -302,7 +329,7 @@ fun RecipesScreen(
                 actionLabel = if (!filtering) stringResource(R.string.recipes_add) else null,
                 onAction = if (!filtering) onAddRecipe else null,
             )
-        } else storedLayout?.let { layout ->
+        } else storedLayout?.takeIf { foldersEnabled != null }?.let { layout ->
             // Tablet landscape has room for tiles: 1 column on a phone, 2 on a medium width,
             // 3 on a wide tablet. maxWidth measures the real content width (after the nav rail).
             BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -315,14 +342,35 @@ fun RecipesScreen(
                     RecipeLayout.COMPACT -> GridCells.Adaptive(140.dp)
                     RecipeLayout.LIST -> GridCells.Fixed(1)
                 }
-                LazyVerticalGrid(
+                if (atFolderRoot) {
+                    val folders = remember(recipes) { RecipeFolders.group(recipes) { it.recipe.cookbook } }
+                    LazyVerticalGrid(
+                        columns = columns,
+                        state = folderRootState,
+                        contentPadding = PaddingValues(vertical = Spacing.md),
+                        horizontalArrangement = Arrangement.spacedBy(Spacing.md),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.md),
+                    ) {
+                        gridItems(folders, key = { "folder-${it.first}" }) { (key, content) ->
+                            RecipeFolderCard(
+                                name = key.ifEmpty { stringResource(R.string.recipes_folder_none) },
+                                count = pluralStringResource(R.plurals.recipes_folder_count, content.size, content.size),
+                                layout = layout,
+                                onClick = {
+                                    gridState.requestScrollToItem(0)
+                                    viewModel.openFolder(key)
+                                },
+                            )
+                        }
+                    }
+                } else LazyVerticalGrid(
                     columns = columns,
                     state = gridState,
                     contentPadding = PaddingValues(vertical = Spacing.md),
                     horizontalArrangement = Arrangement.spacedBy(Spacing.md),
                     verticalArrangement = Arrangement.spacedBy(Spacing.md),
                 ) {
-                    gridItems(recipes, key = { it.recipe.id }) { recipe ->
+                    gridItems(shown, key = { it.recipe.id }) { recipe ->
                         val metadata = if (layout == RecipeLayout.LIST) {
                             val total = recipe.recipe.totalTime?.takeIf { DurationFormat.minutes(it) != null }
                             listOfNotNull(total?.let(DurationFormat::toHuman), recipe.recipe.cookbook)
@@ -402,7 +450,7 @@ fun RecipesScreen(
     if (showFilterSheet) {
         FilterSheet(
             filters = filters,
-            cookbooks = cookbookOptions,
+            cookbooks = if (foldersEnabled == true) emptyList() else cookbookOptions,
             tags = tagOptions,
             sort = sort,
             onSort = {

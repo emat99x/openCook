@@ -93,6 +93,7 @@ import com.food.opencook.ui.review.ReviewScreen
 import com.food.opencook.ui.scan.ScanViewModel
 import com.food.opencook.ui.settings.AboutScreen
 import com.food.opencook.ui.settings.AppearanceSettingsScreen
+import com.food.opencook.ui.settings.ExperimentalSettingsScreen
 import com.food.opencook.ui.settings.HouseholdSettingsScreen
 import com.food.opencook.ui.settings.SettingsScreen
 import com.food.opencook.ui.settings.SyncSettingsScreen
@@ -371,6 +372,7 @@ private fun AppNavHost(
                 onOpenAppearance = { navController.navigate(Routes.SETTINGS_APPEARANCE) },
                 onOpenBackup = { navController.navigate(Routes.BACKUP) },
                 onOpenAbout = { navController.navigate(Routes.SETTINGS_ABOUT) },
+                onOpenExperimental = { navController.navigate(Routes.SETTINGS_EXPERIMENTAL) },
             )
         }
         composable(Routes.SETTINGS_HOUSEHOLD) {
@@ -381,6 +383,9 @@ private fun AppNavHost(
         }
         composable(Routes.SETTINGS_APPEARANCE) {
             AppearanceSettingsScreen(onBack = { navController.popBackStack() })
+        }
+        composable(Routes.SETTINGS_EXPERIMENTAL) {
+            ExperimentalSettingsScreen(onBack = { navController.popBackStack() })
         }
         composable(Routes.SETTINGS_ABOUT) {
             AboutScreen(onBack = { navController.popBackStack() })

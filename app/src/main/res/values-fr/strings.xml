@@ -736,4 +736,15 @@
     <string name="about_privacy_subtitle">Pas de compte, pas de cloud, pas de traçage. La synchronisation reste sur votre propre réseau.</string>
     <string name="about_support">Soutenir le projet</string>
     <string name="about_support_subtitle">Devenir sponsor GitHub</string>
+
+    <!-- Experimental: collections as folders -->
+    <string name="settings_experimental">Fonctions expérimentales</string>
+    <string name="settings_experimental_hint">Essayer de nouvelles fonctions</string>
+    <string name="settings_collection_folders">Collections en dossiers</string>
+    <string name="settings_collection_folders_hint">L’onglet Recettes affiche un dossier par livre de cuisine ou collection</string>
+    <string name="recipes_folder_none">Sans collection</string>
+    <plurals name="recipes_folder_count">
+        <item quantity="one">%1$d recette</item>
+        <item quantity="other">%1$d recettes</item>
+    </plurals>
 </resources>

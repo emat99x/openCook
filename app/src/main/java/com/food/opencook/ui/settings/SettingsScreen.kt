@@ -29,6 +29,7 @@ import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material.icons.outlined.Sync
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -53,6 +54,7 @@ fun SettingsScreen(
     onOpenSync: () -> Unit = {},
     onOpenAppearance: () -> Unit = {},
     onOpenBackup: () -> Unit = {},
+    onOpenExperimental: () -> Unit = {},
     onOpenAbout: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
@@ -130,6 +132,13 @@ fun SettingsScreen(
                 title = stringResource(R.string.settings_backup),
                 subtitle = lastBackup ?: stringResource(R.string.settings_backup_subtitle),
                 onClick = onOpenBackup,
+                showChevron = true,
+            )
+            SettingsRow(
+                icon = Icons.Outlined.Science,
+                title = stringResource(R.string.settings_experimental),
+                subtitle = stringResource(R.string.settings_experimental_hint),
+                onClick = onOpenExperimental,
                 showChevron = true,
             )
             SettingsRow(

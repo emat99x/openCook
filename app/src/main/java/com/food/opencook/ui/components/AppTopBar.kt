@@ -70,10 +70,12 @@ fun AppTopBar(
     syncStatus: SyncStatus,
     onSync: () -> Unit,
     actions: @Composable RowScope.() -> Unit = {},
+    navigationIcon: @Composable () -> Unit = {},
 ) {
     Column {
         TopAppBar(
             title = { Text(title) },
+            navigationIcon = navigationIcon,
             actions = {
                 SyncStatusIcon(syncStatus, onSync)
                 actions()

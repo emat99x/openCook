@@ -12,6 +12,10 @@ licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are lis
   the Markdown export. The number itself scales as before.
 - New optional field `servingsUnit`, included in sync, backup and import.
 - Unit tests in `ServingsUnitTest`.
+- Experimental, off by default (More → Experimental features): collections as folders. The
+  recipe tab then shows one folder per cookbook/collection, plus one for recipes without any.
+  The view button applies to folders too, search and filters narrow the folders, and the
+  cookbook filter is hidden. The meal-plan recipe picker is unchanged.
 - CI signs every build with a fixed key (repository secret `DEBUG_KEYSTORE_BASE64`), so new
   builds install as updates. The build fails if the secret is missing.
 - CI keeps earlier builds: each run publishes its own `dev-build-<run>` prerelease.

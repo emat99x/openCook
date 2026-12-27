@@ -110,6 +110,12 @@ class SettingsViewModel @Inject constructor(
     val dynamicColor: StateFlow<Boolean> =
         settings.dynamicColor.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
+    /** Experimental: collections as folders in the recipe tab. */
+    val collectionFolders: StateFlow<Boolean> =
+        settings.collectionFolders.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    fun setCollectionFolders(enabled: Boolean) = viewModelScope.launch { settings.setCollectionFolders(enabled) }
+
     /** Phone-to-phone sync master switch (effective value incl. the serverless default). */
     val p2pEnabled: StateFlow<Boolean> =
         settings.p2pEnabled.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
