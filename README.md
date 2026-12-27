@@ -157,6 +157,8 @@ contribute code, fork the repository and send a pull request.
 
 openCook is licensed under the GPL v3 (see the `LICENSE` file for the full notice).
 
+This fork modifies openCook; see [`CHANGELOG.md`](CHANGELOG.md) for the changes and their dates.
+
     Copyright (C) 2026  olie.xdev <olie.xdeveloper@googlemail.com>
 
     This program is free software: you can redistribute it and/or modify
