@@ -61,8 +61,8 @@ class SettingsRepository @Inject constructor(
     /** Human-readable household name shown in Settings (cached from the server). */
     val householdName: Flow<String?> = pref { it[HOUSEHOLD_NAME] }
 
-    /** Use Material You (wallpaper-based) colors instead of the brand palette. Default off. */
-    val dynamicColor: Flow<Boolean> = pref { it[DYNAMIC_COLOR] ?: false }
+    /** Use Material You (wallpaper-based) colors instead of the brand palette. Default on. */
+    val dynamicColor: Flow<Boolean> = pref { it[DYNAMIC_COLOR] ?: true }
 
     suspend fun setDynamicColor(enabled: Boolean) {
         dataStore.edit { it[DYNAMIC_COLOR] = enabled }
@@ -177,11 +177,11 @@ class SettingsRepository @Inject constructor(
         dataStore.edit { it[MULTI_DISH_MEALS] = enabled }
     }
 
-    /** Household-wide: the planner fills each new day of the week plan by itself. On by
+    /** Household-wide: the planner fills each new day of the week plan by itself. Off by
      *  default; off leaves the plan entirely to the household (#45). */
-    val autoPlan: Flow<Boolean> = pref { it[AUTO_PLAN] ?: true }
+    val autoPlan: Flow<Boolean> = pref { it[AUTO_PLAN] ?: false }
 
-    suspend fun autoPlanOnce(): Boolean = dataStore.data.first()[AUTO_PLAN] ?: true
+    suspend fun autoPlanOnce(): Boolean = dataStore.data.first()[AUTO_PLAN] ?: false
 
     suspend fun setAutoPlan(enabled: Boolean) {
         dataStore.edit { it[AUTO_PLAN] = enabled }

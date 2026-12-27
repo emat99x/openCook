@@ -170,7 +170,8 @@ fun RecipesScreen(
     val openFolder by viewModel.openFolder.collectAsStateWithLifecycle()
     val folderKeys by viewModel.folderKeys.collectAsStateWithLifecycle()
     val folderRootState = rememberLazyGridState()
-    val atFolderRoot = foldersEnabled == true && openFolder == null
+    // A search on the top level lists matching recipes from all folders; filters alone keep the folders.
+    val atFolderRoot = foldersEnabled == true && openFolder == null && query.isBlank()
     val shown = remember(recipes, openFolder) { viewModel.inFolder(recipes, openFolder) }
     val openFolderName = openFolder?.let { key ->
         key.ifEmpty { stringResource(R.string.recipes_folder_none) }
@@ -182,6 +183,10 @@ fun RecipesScreen(
     // A folder emptied by deleting or moving its recipes no longer exists.
     LaunchedEffect(openFolder, folderKeys) {
         openFolder?.let { if (it !in folderKeys) viewModel.closeFolder() }
+    }
+    // Back on the folder level there are no cards, so a selection made in the search results ends.
+    LaunchedEffect(atFolderRoot) {
+        if (atFolderRoot) viewModel.clearSelection()
     }
     BackHandler(enabled = openFolder != null) { viewModel.closeFolder() }
     // Back leaves selection mode first, before it leaves the folder or the screen.
@@ -239,7 +244,11 @@ fun RecipesScreen(
 
         OutlinedTextField(
             value = query,
-            onValueChange = viewModel::setQuery,
+            onValueChange = {
+                // Fresh search results from the top level start at the top.
+                if (atFolderRoot) gridState.requestScrollToItem(0)
+                viewModel.setQuery(it)
+            },
             placeholder = { Text(stringResource(R.string.recipes_search_hint)) },
             leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
             trailingIcon = {

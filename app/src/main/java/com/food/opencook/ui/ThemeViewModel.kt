@@ -34,7 +34,7 @@ class ThemeViewModel @Inject constructor(
     settings: SettingsRepository,
 ) : ViewModel() {
     val dynamicColor: StateFlow<Boolean> =
-        settings.dynamicColor.stateIn(viewModelScope, SharingStarted.Eagerly, false)
+        settings.dynamicColor.stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
     val fontScale: StateFlow<Float> =
         settings.fontScale.stateIn(viewModelScope, SharingStarted.Eagerly, FontScales.DEFAULT)

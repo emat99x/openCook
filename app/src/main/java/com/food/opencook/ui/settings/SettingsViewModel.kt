@@ -108,7 +108,7 @@ class SettingsViewModel @Inject constructor(
 
     /** Whether Material You (wallpaper) colors are used instead of the brand palette. */
     val dynamicColor: StateFlow<Boolean> =
-        settings.dynamicColor.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+        settings.dynamicColor.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
 
     /** Experimental: collections as folders in the recipe tab. */
     val collectionFolders: StateFlow<Boolean> =
@@ -193,7 +193,7 @@ class SettingsViewModel @Inject constructor(
 
     /** Household-wide: the planner fills each new day of the week plan by itself. */
     val autoPlan: StateFlow<Boolean> = settings.autoPlan
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
     fun setAutoPlan(enabled: Boolean) {
         viewModelScope.launch {

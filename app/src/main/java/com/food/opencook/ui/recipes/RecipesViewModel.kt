@@ -57,7 +57,7 @@ enum class RecipeSort {
     ;
 
     companion object {
-        fun fromStored(value: String?): RecipeSort = entries.firstOrNull { it.name == value } ?: NEWEST
+        fun fromStored(value: String?): RecipeSort = entries.firstOrNull { it.name == value } ?: NAME
     }
 }
 
@@ -226,7 +226,7 @@ class RecipesViewModel @Inject constructor(
 
     val sort: StateFlow<RecipeSort> = settings.recipeSort
         .map(RecipeSort::fromStored)
-        .stateIn(viewModelScope, SharingStarted.Eagerly, RecipeSort.NEWEST)
+        .stateIn(viewModelScope, SharingStarted.Eagerly, RecipeSort.NAME)
 
     /** Null until the stored choice is read, so a list-view user never sees photo cards flash first. */
     val layout: StateFlow<RecipeLayout?> = settings.recipeLayout
