@@ -37,7 +37,7 @@ data class RecipeEntity(
     val recipeYield: String? = null,
     /** Numeric servings the recipe makes (planner: big-batch detection, scaling). */
     val servings: Int? = null,
-    /** Own word behind [servings] ("Stück"); null = the localized default. Display only. */
+    /** Own word behind [servings] ("pieces"); null = the localized default. Display only. */
     val servingsUnit: String? = null,
     /** AI-assigned coarse category (Pasta, Fleisch, …) driving meal-plan variety. */
     val category: String? = null,

@@ -195,7 +195,7 @@ data class RecipeDto(
     val recipeYield: String? = null,
     /** Numeric servings the recipe makes (openCook extension). */
     val openCookServings: Int? = null,
-    /** Own word behind [openCookServings], e.g. "Stück" (openCook extension). */
+    /** Own word behind [openCookServings], e.g. "pieces" (openCook extension). */
     val openCookServingsUnit: String? = null,
     /** Coarse category from the AI (Pasta, Fleisch, …) for meal-plan variety. */
     val openCookCategory: String? = null,

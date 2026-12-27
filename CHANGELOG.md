@@ -7,8 +7,8 @@ licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are lis
 ## 2026-12-27
 
 ### Added
-- The word behind the servings number can be edited in the recipe editor (e.g. "Stück"
-  instead of "Portionen"). It is shown in the editor summary, the recipe view, shared text and
+- The word behind the servings number can be edited in the recipe editor (e.g. "pieces"
+  instead of "servings"). It is shown in the editor summary, the recipe view, shared text and
   the Markdown export. The number itself scales as before.
 - New optional field `servingsUnit`, included in sync, backup and import.
 - Unit tests in `ServingsUnitTest`.

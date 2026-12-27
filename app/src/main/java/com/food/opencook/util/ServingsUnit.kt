@@ -19,7 +19,7 @@
 package com.food.opencook.util
 
 /**
- * The word behind a recipe's servings number ("12 Stück" instead of "12 servings"). Only the
+ * The word behind a recipe's servings number ("12 pieces" instead of "12 servings"). Only the
  * word is free text — the number stays numeric, so scaling and planning work unchanged.
  * A null unit means the localized default.
  */
@@ -35,9 +35,9 @@ object ServingsUnit {
         input?.trim()?.takeIf { it.isNotEmpty() && !it.equals(default, ignoreCase = true) }
 
     /**
-     * The word of an imported yield such as "12 Stück", so editing that recipe keeps it.
+     * The word of an imported yield such as "12 pieces", so editing that recipe keeps it.
      * Only for a plain "number word" whose number is the recipe's own [servings]; anything
-     * richer ("4-6 Portionen", "1 Springform (26 cm)") yields null.
+     * richer ("4-6 servings", "1 Springform (26 cm)") yields null.
      */
     fun fromYield(recipeYield: String?, servings: Int?): String? {
         val match = NUMBER_AND_WORD.find(TextFold.digits(recipeYield ?: return null)) ?: return null
@@ -45,7 +45,7 @@ object ServingsUnit {
         return word.takeIf { number.toInt() == servings && it.length <= MAX_LENGTH }
     }
 
-    /** "12 Stück" with an own [unit], else the localized [defaultTemplate] ("%1$s servings"). */
+    /** "12 pieces" with an own [unit], else the localized [defaultTemplate] ("%1$s servings"). */
     fun format(count: String, unit: String?, defaultTemplate: String): String =
         if (unit.isNullOrBlank()) defaultTemplate.format(count) else "$count $unit"
 }
