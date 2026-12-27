@@ -120,6 +120,9 @@ object RecipeImportParser {
             openCookServings = obj.first("openCookServings")?.str()?.toIntOrNull()
                 ?: yieldStr?.let(::leadingInt),
             openCookServingsUnit = obj.firstString("openCookServingsUnit"),
+            openCookServingsExact = obj.first("openCookServingsExact")?.str()?.toDoubleOrNull(),
+            openCookOvenTemperature = obj.first("openCookOvenTemperature")?.str()?.toIntOrNull(),
+            openCookOvenMode = obj.firstString("openCookOvenMode"),
             openCookCategory = category,
             openCookIngredients = structured,
             recipeInstructions = instructions,

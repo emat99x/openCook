@@ -13,12 +13,11 @@ into `strings_fork.xml`; touch upstream files only where a call or a field has t
 
 ### Check these by hand
 
-- **Database version.** The fork is at Room version 10 (8→9 `servingsUnit`, 9→10
-  `ingredients.section`). If upstream adds its own version 9 or later, keep the fork's steps
-  as they are (installed apps have them) and renumber the upstream migration to 11 or later.
-  This applies even if Git reports no conflict.
-- **Sync and backup fields** `servingsUnit` and `section`, if upstream changes the formats.
+- **Database version.** The fork is at Room version 11 (8→9 `servingsUnit`, 9→10
+  `ingredients.section`, 10→11 `servingsExact`, `ovenTemperature`, `ovenMode`). If upstream adds
+  its own version 9 or later, keep the fork's steps as they are (installed apps have them) and
+  renumber the upstream migration to 12 or later. This applies even if Git reports no conflict.
+- **Sync and backup fields** `servingsUnit`, `section`, `servingsExact` and the oven fields, if upstream changes the formats.
 - **Removed on purpose:** the dev launcher icon in `app/src/debug/res`, the recipe language
   row in the household settings (now under Appearance).
-- **Kept on purpose:** the application id `com.food.opencook.dev`, so updates install over
-  the existing app.
+- **Application id** `com.food.opencook.emat99x`, so the fork installs next to the original.

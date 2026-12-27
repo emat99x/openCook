@@ -13,4 +13,13 @@
         <item quantity="other">%1$d recettes</item>
     </plurals>
     <string name="settings_hub_household_summary_short">%1$s · %2$d personnes</string>
+    <string name="time_hours">Heures</string>
+    <string name="time_minutes">Minutes</string>
+    <string name="oven_title">Four</string>
+    <string name="oven_temperature">Température °C</string>
+    <string name="oven_convection">Chaleur tournante</string>
+    <string name="oven_top_bottom">Voûte et sole</string>
+    <string name="oven_top">Voûte</string>
+    <string name="oven_bottom">Sole</string>
+    <string name="oven_grill">Gril</string>
 </resources>

@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.recipes
 
+import com.food.opencook.util.portions
 import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -100,7 +101,7 @@ class RecipeDetailViewModel @Inject constructor(
      */
     fun addToShoppingList(onDone: (added: Boolean) -> Unit) = viewModelScope.launch {
         val added = recipe.value?.let { r ->
-            val scale = _targetServings.value?.let { Numbers.scaleFor(r.recipe.servings, it) } ?: 1.0
+            val scale = _targetServings.value?.let { Numbers.scaleFor(r.recipe.portions, it) } ?: 1.0
             shoppingRepository.addFromRecipe(r, scale = scale)
         } != null
         onDone(added)
@@ -129,10 +130,10 @@ class RecipeDetailViewModel @Inject constructor(
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
 
     /** Target portions for the scaling stepper; null = show the recipe's own servings. */
-    private val _targetServings = MutableStateFlow<Int?>(null)
-    val targetServings: StateFlow<Int?> = _targetServings.asStateFlow()
+    private val _targetServings = MutableStateFlow<Double?>(null)
+    val targetServings: StateFlow<Double?> = _targetServings.asStateFlow()
 
-    fun setServings(value: Int) { _targetServings.value = value.coerceAtLeast(1) }
+    fun setServings(value: Double) { if (value > 0) _targetServings.value = value }
 
     // --- Cooking progress on this page. Lives as long as the screen: it marks where you are
     // in *this* cooking, nothing worth syncing or keeping. ---

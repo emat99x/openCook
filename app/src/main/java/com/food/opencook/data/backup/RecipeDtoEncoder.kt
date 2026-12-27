@@ -49,6 +49,9 @@ object RecipeDtoEncoder {
             recipeYield = r.recipeYield,
             openCookServings = r.servings,
             openCookServingsUnit = r.servingsUnit,
+            openCookServingsExact = r.servingsExact,
+            openCookOvenTemperature = r.ovenTemperature,
+            openCookOvenMode = r.ovenMode,
             openCookCategory = r.category,
             recipeIngredient = ingredients.map { ingredientLine(it.quantity, it.unit, it.name) },
             openCookIngredients = ingredients.map {

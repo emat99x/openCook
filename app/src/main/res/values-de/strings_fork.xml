@@ -24,4 +24,13 @@
     <string name="settings_theme_system">Wie System</string>
     <string name="settings_theme_light">Hell</string>
     <string name="settings_theme_dark">Dunkel</string>
+    <string name="time_hours">Stunden</string>
+    <string name="time_minutes">Minuten</string>
+    <string name="oven_title">Backofen</string>
+    <string name="oven_temperature">Temperatur °C</string>
+    <string name="oven_convection">Umluft</string>
+    <string name="oven_top_bottom">Ober-/Unterhitze</string>
+    <string name="oven_top">Oberhitze</string>
+    <string name="oven_bottom">Unterhitze</string>
+    <string name="oven_grill">Grill</string>
 </resources>

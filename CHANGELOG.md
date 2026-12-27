@@ -4,6 +4,22 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [emat99x/openCook](https://github.com/emat99x/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
+## 0.5.1-dev(11) – 2026-12-27
+
+**New package name: this build installs as a separate, empty app.** To move your data, make a
+backup in the old app (More → Backup) and restore it in the new one.
+
+### Added
+- Hour and minute fields for preparation and cooking time.
+- Oven setting: temperature (150/180/200 °C or typed) and mode (fan, top/bottom, top, bottom,
+  grill). Unset by default and then not shown.
+- Portions can be typed, in the recipe view and the editor, including decimals.
+
+### Changed
+- Application id `com.food.opencook.emat99x` (was `.dev`).
+- Database schema version 11 (`recipes.servingsExact`, `ovenTemperature`, `ovenMode`). Recipes
+  without these values read as not set.
+
 ## 0.5.1-dev(10) – 2026-12-27
 
 ### Added

@@ -18,6 +18,9 @@
 
 package com.food.opencook.ui.review
 
+import com.food.opencook.util.OvenText
+import com.food.opencook.util.OvenMode
+import com.food.opencook.util.Portions
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -465,7 +468,7 @@ private fun ServingsStepper(
     onUnitChange: (String) -> Unit,
 ) {
     val defaultUnit = stringResource(R.string.review_servings)
-    val value = servings.toIntOrNull() ?: 0
+    val value = Portions.parse(servings) ?: 0.0
     Row(
         Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -478,16 +481,19 @@ private fun ServingsStepper(
             singleLine = true,
             modifier = Modifier.weight(1f),
         )
-        FilledTonalIconButton(onClick = { if (value > 1) onChange((value - 1).toString()) }) {
+        FilledTonalIconButton(onClick = { if (value > 1) onChange(Portions.format(value - 1)) }) {
             Text("−", style = MaterialTheme.typography.titleLarge)
         }
-        Text(
-            if (value > 0) value.toString() else "—",
-            style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.width(40.dp),
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+        OutlinedTextField(
+            value = servings,
+            onValueChange = { v -> if (v.length <= 7 && v.all { it.isDigit() || it == ',' || it == '.' }) onChange(v) },
+            placeholder = { Text("—") },
+            singleLine = true,
+            textStyle = MaterialTheme.typography.titleMedium.copy(textAlign = androidx.compose.ui.text.style.TextAlign.Center),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            modifier = Modifier.width(80.dp),
         )
-        FilledTonalIconButton(onClick = { onChange(((value.takeIf { it > 0 } ?: 0) + 1).toString()) }) {
+        FilledTonalIconButton(onClick = { onChange(Portions.format(value + 1)) }) {
             Text("+", style = MaterialTheme.typography.titleLarge)
         }
     }
@@ -721,6 +727,13 @@ fun DetailsStep(
             onChange = { v -> viewModel.updateRecipe(index) { it.copy(cookTime = v) } },
         )
         Spacer(Modifier.height(Spacing.lg))
+        OvenFields(
+            temperature = recipe.ovenTemperature,
+            onTemperature = { v -> viewModel.updateRecipe(index) { it.copy(ovenTemperature = v) } },
+            mode = recipe.ovenMode,
+            onMode = { v -> viewModel.updateRecipe(index) { it.copy(ovenMode = v) } },
+        )
+        Spacer(Modifier.height(Spacing.lg))
 
         Text(stringResource(R.string.review_notes), style = MaterialTheme.typography.titleSmall)
         OutlinedTextField(
@@ -831,6 +844,7 @@ private fun TimeStepper(
             )
         }
     }
+    HoursMinutesFields(currentMinutes) { onChange(formatHumanMinutes(it)) }
     Row(
         Modifier.padding(top = Spacing.xs),
         horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
@@ -1005,6 +1019,12 @@ fun SummaryStep(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+        }
+        OvenText.format(
+            recipe.ovenTemperature.toIntOrNull(),
+            OvenMode.fromKey(recipe.ovenMode)?.let { stringResource(it.label) },
+        )?.let {
+            Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (recipe.ingredients.any { !it.isHeading && it.name.isNotBlank() }) {
             Spacer(Modifier.height(Spacing.md))

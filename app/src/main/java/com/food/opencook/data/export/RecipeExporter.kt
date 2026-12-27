@@ -18,6 +18,7 @@
 
 package com.food.opencook.data.export
 
+import com.food.opencook.util.OvenMode
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -129,6 +130,8 @@ class RecipeExporter @Inject constructor(
         notes = context.getString(R.string.review_notes),
         fromCookbookTemplate = context.getString(R.string.recipe_export_md_from_cookbook),
         exportedTemplate = context.getString(R.string.recipe_export_md_footer),
+        oven = context.getString(R.string.oven_title),
+        ovenModeNames = OvenMode.entries.associate { it.key to context.getString(it.label) },
     )
 
     /**

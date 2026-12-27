@@ -47,6 +47,10 @@ object Numbers {
     fun scaleFor(servings: Int?, target: Int): Double =
         if (servings != null && servings > 0 && target > 0) target.toDouble() / servings else 1.0
 
+    /** [scaleFor] for decimal portions. */
+    fun scaleFor(servings: Double?, target: Double): Double =
+        if (servings != null && servings > 0 && target > 0) target / servings else 1.0
+
     /** Scale a quantity by [factor], rounded to 2 decimals. Null (unquantified, e.g. salt) stays null. */
     fun scaleQuantity(quantity: Double?, factor: Double): Double? =
         quantity?.let { Math.round(it * factor * 100.0) / 100.0 }

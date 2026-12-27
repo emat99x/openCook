@@ -184,6 +184,9 @@ class MessageApplier @Inject constructor(
                         sourceUrl = str("sourceUrl"),
                         servings = MessageCodec.decodeNullableInt(winning["servings"]),
                         servingsUnit = str("servingsUnit"),
+                        servingsExact = winning["servingsExact"]?.toDoubleOrNull(),
+                        ovenTemperature = MessageCodec.decodeNullableInt(winning["ovenTemperature"]),
+                        ovenMode = str("ovenMode"),
                         category = str("category"),
                         mealTypes = str("mealTypes"),
                         // Link back to the server job whose original photo this recipe

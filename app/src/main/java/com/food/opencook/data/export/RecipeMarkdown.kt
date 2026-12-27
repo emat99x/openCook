@@ -18,6 +18,9 @@
 
 package com.food.opencook.data.export
 
+import com.food.opencook.util.OvenText
+import com.food.opencook.util.Portions
+import com.food.opencook.util.portions
 import com.food.opencook.data.local.entity.headingAt
 import com.food.opencook.data.backup.RecipeDtoEncoder
 import com.food.opencook.data.local.relation.RecipeWithDetails
@@ -58,6 +61,9 @@ data class MarkdownLabels(
     val fromCookbookTemplate: String,
     /** "Exported from openCook on %1$s" — the provenance footer line. */
     val exportedTemplate: String,
+    val oven: String = "Oven",
+    /** OvenMode key → localized name. */
+    val ovenModeNames: Map<String, String> = emptyMap(),
 )
 
 /**
@@ -116,7 +122,7 @@ object RecipeMarkdown {
     private fun metaStrip(details: RecipeWithDetails, labels: MarkdownLabels): String? {
         val r = details.recipe
         // Bare count here ("Portionen: 4") — the labelled form would double the word.
-        val servings = r.servings?.takeIf { it > 0 }?.toString()
+        val servings = r.portions?.takeIf { it > 0 }?.let(Portions::format)
             ?: r.recipeYield?.takeIf { it.isNotBlank() }
         val pairs = listOfNotNull(
             r.category?.takeIf { it.isNotBlank() }?.let { labels.category to it.lines().filter(String::isNotBlank).joinToString(", ") },
@@ -124,6 +130,7 @@ object RecipeMarkdown {
             time(r.prepTime)?.let { labels.prep to it },
             time(r.cookTime)?.let { labels.cook to it },
             time(r.totalTime)?.let { labels.total to it },
+            OvenText.format(r.ovenTemperature, labels.ovenModeNames[r.ovenMode])?.let { labels.oven to it },
         )
         if (pairs.isEmpty()) return null
         return pairs.joinToString(" · ") { (label, value) -> "**$label:** $value" }
@@ -132,8 +139,8 @@ object RecipeMarkdown {
     /** "4 Portionen" from the numeric servings, else the free-text yield ("12 Stück"). */
     private fun servingsText(details: RecipeWithDetails, labels: MarkdownLabels): String? {
         val r = details.recipe
-        return r.servings?.takeIf { it > 0 }
-            ?.let { ServingsUnit.format(it.toString(), r.servingsUnit, labels.servingsValueTemplate) }
+        return r.portions?.takeIf { it > 0 }
+            ?.let { ServingsUnit.format(Portions.format(it), r.servingsUnit, labels.servingsValueTemplate) }
             ?: r.recipeYield?.takeIf { it.isNotBlank() }
     }
 

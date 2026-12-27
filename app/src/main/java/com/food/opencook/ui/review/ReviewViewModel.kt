@@ -18,6 +18,8 @@
 
 package com.food.opencook.ui.review
 
+import com.food.opencook.util.Portions
+import com.food.opencook.util.portions
 import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
@@ -98,6 +100,9 @@ data class EditableRecipe(
     val mealTypes: List<String>,
     val prepTime: String,
     val cookTime: String,
+    /** °C as typed, and an OvenMode key; blank = not set. */
+    val ovenTemperature: String = "",
+    val ovenMode: String = "",
     val notes: String,
     val cookbook: String,
     val ingredients: List<EditableIngredient>,
@@ -528,7 +533,8 @@ class ReviewViewModel @Inject constructor(
     }
 
     private fun entities(e: EditableRecipe, now: Long): Entities {
-        val servingsNum = e.servings.trim().toIntOrNull()
+        val portions = Portions.parse(e.servings)
+        val servingsNum = portions?.let(Portions::whole)
         val recipe = RecipeEntity(
             id = e.id,
             name = e.name.ifBlank { null },
@@ -536,6 +542,9 @@ class ReviewViewModel @Inject constructor(
             // "N servings" label from it (no German string baked into stored data).
             recipeYield = null,
             servings = servingsNum,
+            servingsExact = portions?.takeIf { it != servingsNum?.toDouble() },
+            ovenTemperature = e.ovenTemperature.toIntOrNull()?.takeIf { it > 0 },
+            ovenMode = e.ovenMode.ifBlank { null },
             servingsUnit = ServingsUnit.toStored(e.servingsUnit, context.getString(R.string.review_servings)),
             category = e.category.ifBlank { null },
             // Deselecting everything stores null — the "lunch + dinner" default applies again.
@@ -606,7 +615,9 @@ private fun RecipeWithDetails.toEditable() = EditableRecipe(
     sourcePhotoId = recipe.sourcePhotoId,
     createdAt = recipe.createdAt,
     name = recipe.name.orEmpty(),
-    servings = recipe.servings?.toString().orEmpty(),
+    servings = recipe.portions?.let(Portions::format).orEmpty(),
+    ovenTemperature = recipe.ovenTemperature?.toString().orEmpty(),
+    ovenMode = recipe.ovenMode.orEmpty(),
     servingsUnit = recipe.servingsUnit ?: ServingsUnit.fromYield(recipe.recipeYield, recipe.servings),
     category = recipe.category.orEmpty(),
     // Null resolves to the default, so the chips show "lunch + dinner" pre-selected.

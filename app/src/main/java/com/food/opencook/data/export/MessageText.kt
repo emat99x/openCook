@@ -18,6 +18,9 @@
 
 package com.food.opencook.data.export
 
+import com.food.opencook.util.OvenText
+import com.food.opencook.util.Portions
+import com.food.opencook.util.portions
 import com.food.opencook.data.local.entity.headingAt
 import com.food.opencook.data.local.relation.RecipeWithDetails
 import com.food.opencook.util.DurationFormat
@@ -42,6 +45,8 @@ object MessageText {
         val instructions: String,
         /** "%1$s servings" — the scaled portion count. */
         val servingsTemplate: String,
+        /** OvenMode key → localized name. */
+        val ovenModeNames: Map<String, String> = emptyMap(),
     )
 
     /**
@@ -49,17 +54,18 @@ object MessageText {
      * page shows them): title, a servings/time line, ingredients, numbered steps, and the
      * original web page last — chat apps turn it into a preview card there.
      */
-    fun recipe(details: RecipeWithDetails, servings: Int?, labels: RecipeLabels): String {
+    fun recipe(details: RecipeWithDetails, servings: Double?, labels: RecipeLabels): String {
         val r = details.recipe
-        val base = r.servings
+        val base = r.portions
         val factor = if (servings != null) Numbers.scaleFor(base, servings) else 1.0
         val shownServings = servings ?: base
 
         val meta = listOfNotNull(
             shownServings?.takeIf { it > 0 }
-                ?.let { ServingsUnit.format(it.toString(), r.servingsUnit, labels.servingsTemplate) }
+                ?.let { ServingsUnit.format(Portions.format(it), r.servingsUnit, labels.servingsTemplate) }
                 ?: r.recipeYield?.takeIf { it.isNotBlank() },
             r.totalTime?.let(DurationFormat::toHuman)?.takeIf { it.isNotBlank() },
+            OvenText.format(r.ovenTemperature, labels.ovenModeNames[r.ovenMode]),
         ).joinToString(" · ")
 
         val blocks = mutableListOf<String>()

@@ -39,6 +39,12 @@ data class RecipeEntity(
     val servings: Int? = null,
     /** Own word behind [servings] ("pieces"); null = the localized default. Display only. */
     val servingsUnit: String? = null,
+    /** Decimal portions; read through [com.food.opencook.util.portions]. */
+    val servingsExact: Double? = null,
+    /** Oven temperature in °C; null = not set. */
+    val ovenTemperature: Int? = null,
+    /** An [com.food.opencook.util.OvenMode] key; null = not set. */
+    val ovenMode: String? = null,
     /** AI-assigned coarse category (Pasta, Fleisch, …) driving meal-plan variety. */
     val category: String? = null,
     /** Meals this recipe suits (newline-joined [com.food.opencook.util.MealTypes] keys).

@@ -101,7 +101,7 @@ android {
 
     buildTypes {
         debug {
-            applicationIdSuffix = ".dev"
+            applicationIdSuffix = ".emat99x"
             versionNameSuffix = devVersionSuffix
             resValue("string", "app_name", "openCook")
         }

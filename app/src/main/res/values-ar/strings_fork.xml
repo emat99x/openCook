@@ -17,4 +17,13 @@
         <item quantity="other">%1$d وصفة</item>
     </plurals>
     <string name="settings_hub_household_summary_short">%1$s · %2$d أشخاص</string>
+    <string name="time_hours">ساعات</string>
+    <string name="time_minutes">دقائق</string>
+    <string name="oven_title">الفرن</string>
+    <string name="oven_temperature">درجة الحرارة °C</string>
+    <string name="oven_convection">مروحة</string>
+    <string name="oven_top_bottom">تسخين علوي وسفلي</string>
+    <string name="oven_top">تسخين علوي</string>
+    <string name="oven_bottom">تسخين سفلي</string>
+    <string name="oven_grill">شواية</string>
 </resources>

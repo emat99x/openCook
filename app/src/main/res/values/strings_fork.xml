@@ -24,4 +24,13 @@
     <string name="settings_theme_system">Follow system</string>
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
+    <string name="time_hours">Hours</string>
+    <string name="time_minutes">Minutes</string>
+    <string name="oven_title">Oven</string>
+    <string name="oven_temperature">Temperature °C</string>
+    <string name="oven_convection">Fan</string>
+    <string name="oven_top_bottom">Top/bottom heat</string>
+    <string name="oven_top">Top heat</string>
+    <string name="oven_bottom">Bottom heat</string>
+    <string name="oven_grill">Grill</string>
 </resources>

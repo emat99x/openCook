@@ -18,6 +18,11 @@
 
 package com.food.opencook.ui.recipes
 
+import androidx.compose.material.icons.outlined.Thermostat
+import com.food.opencook.util.OvenText
+import com.food.opencook.util.OvenMode
+import com.food.opencook.util.Portions
+import com.food.opencook.util.portions
 import com.food.opencook.data.local.entity.headingAt
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -464,6 +469,7 @@ fun RecipeDetailScreen(
             ingredients = stringResource(R.string.review_ingredients),
             instructions = stringResource(R.string.review_instructions),
             servingsTemplate = stringResource(R.string.wizard_summary_servings),
+            ovenModeNames = OvenMode.entries.associate { it.key to stringResource(it.label) },
         )
         ExportSheet(
             onDismiss = { showExportSheet = false },
@@ -672,8 +678,8 @@ private fun ActionButtons(
 @Composable
 private fun IngredientsSection(
     data: RecipeWithDetails,
-    targetServings: Int?,
-    onServings: (Int) -> Unit,
+    targetServings: Double?,
+    onServings: (Double) -> Unit,
     gathered: Set<String>,
     onToggle: (String) -> Unit,
     modifier: Modifier = Modifier,
@@ -685,19 +691,16 @@ private fun IngredientsSection(
         Text(stringResource(R.string.review_ingredients), style = MaterialTheme.typography.titleMedium)
 
         // Portions stepper — scales the displayed amounts (only if servings is known).
-        val baseServings = data.recipe.servings
+        val baseServings = data.recipe.portions
         val effectiveServings = targetServings ?: baseServings
         if (baseServings != null && baseServings > 0 && effectiveServings != null) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                OutlinedButton(onClick = { onServings(effectiveServings - 1) }, enabled = effectiveServings > 1) { Text("−") }
-                Text(
-                    "$effectiveServings ${data.recipe.servingsUnit ?: stringResource(R.string.settings_household_size_label)}",
-                    style = MaterialTheme.typography.titleMedium,
-                )
-                OutlinedButton(onClick = { onServings(effectiveServings + 1) }) { Text("+") }
-            }
+            PortionScaler(
+                value = effectiveServings,
+                unit = data.recipe.servingsUnit ?: stringResource(R.string.settings_household_size_label),
+                onChange = onServings,
+            )
         }
-        val factor = Numbers.scaleFor(baseServings, effectiveServings ?: (baseServings ?: 1))
+        val factor = Numbers.scaleFor(baseServings, effectiveServings ?: (baseServings ?: 1.0))
         // A tap ticks an ingredient off — got it out, or used it — and a second tap undoes it.
         Column {
             val lines = data.ingredients.sortedBy { it.position }
@@ -983,9 +986,11 @@ private fun LimitedChips(
 private fun RecipeMeta(data: RecipeWithDetails, cookedCount: Int = 0) {
     val r = data.recipe
     val defaultTemplate = stringResource(R.string.wizard_summary_servings)
-    val servings = r.servings?.takeIf { r.servingsUnit != null }?.let { "$it ${r.servingsUnit}" }
+    val portions = r.portions?.let(Portions::format)
+    val servings = portions?.takeIf { r.servingsUnit != null }?.let { "$it ${r.servingsUnit}" }
         ?: r.recipeYield
-        ?: r.servings?.let { defaultTemplate.format(it.toString()) }
+        ?: portions?.let { defaultTemplate.format(it) }
+    val oven = OvenText.format(r.ovenTemperature, OvenMode.fromKey(r.ovenMode)?.let { stringResource(it.label) })
     val times = listOfNotNull(
         r.prepTime?.let { DurationFormat.toHuman(it) }?.takeIf { it.isNotBlank() }
             ?.let { stringResource(R.string.recipe_meta_prep, it) },
@@ -1000,6 +1005,7 @@ private fun RecipeMeta(data: RecipeWithDetails, cookedCount: Int = 0) {
         r.cookbook?.takeIf { it.isNotBlank() }?.let { MetaItem(Icons.AutoMirrored.Outlined.MenuBook, it) }
         r.sourceUrl?.let { url -> SourceLink.host(url)?.let { SourceLinkItem(url, it) } }
         times?.let { MetaItem(Icons.Outlined.Schedule, it) }
+        oven?.let { MetaItem(Icons.Outlined.Thermostat, it) }
         r.lastCookedAt?.let { lastCookedLabel(it) }?.let { recency ->
             // With a history behind it the count leads and the date becomes the qualifier —
             // "5× gekocht · zuletzt vor 3 Tagen". Without one the line is exactly as before.
