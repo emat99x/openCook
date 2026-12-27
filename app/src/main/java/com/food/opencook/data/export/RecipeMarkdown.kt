@@ -21,6 +21,7 @@ package com.food.opencook.data.export
 import com.food.opencook.data.backup.RecipeDtoEncoder
 import com.food.opencook.data.local.relation.RecipeWithDetails
 import com.food.opencook.util.DurationFormat
+import com.food.opencook.util.ServingsUnit
 import com.food.opencook.util.SourceLink
 
 /**
@@ -118,7 +119,7 @@ object RecipeMarkdown {
             ?: r.recipeYield?.takeIf { it.isNotBlank() }
         val pairs = listOfNotNull(
             r.category?.takeIf { it.isNotBlank() }?.let { labels.category to it.lines().filter(String::isNotBlank).joinToString(", ") },
-            servings?.let { labels.servings to it },
+            servings?.let { (r.servingsUnit ?: labels.servings) to it },
             time(r.prepTime)?.let { labels.prep to it },
             time(r.cookTime)?.let { labels.cook to it },
             time(r.totalTime)?.let { labels.total to it },
@@ -130,7 +131,8 @@ object RecipeMarkdown {
     /** "4 Portionen" from the numeric servings, else the free-text yield ("12 Stück"). */
     private fun servingsText(details: RecipeWithDetails, labels: MarkdownLabels): String? {
         val r = details.recipe
-        return r.servings?.takeIf { it > 0 }?.let { labels.servingsValueTemplate.format(it.toString()) }
+        return r.servings?.takeIf { it > 0 }
+            ?.let { ServingsUnit.format(it.toString(), r.servingsUnit, labels.servingsValueTemplate) }
             ?: r.recipeYield?.takeIf { it.isNotBlank() }
     }
 

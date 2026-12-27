@@ -21,6 +21,7 @@ package com.food.opencook.data.export
 import com.food.opencook.data.local.relation.RecipeWithDetails
 import com.food.opencook.util.DurationFormat
 import com.food.opencook.util.Numbers
+import com.food.opencook.util.ServingsUnit
 
 /**
  * A recipe or the shopping list as a plain chat message — what someone would type into
@@ -54,7 +55,8 @@ object MessageText {
         val shownServings = servings ?: base
 
         val meta = listOfNotNull(
-            shownServings?.takeIf { it > 0 }?.let { labels.servingsTemplate.format(it.toString()) }
+            shownServings?.takeIf { it > 0 }
+                ?.let { ServingsUnit.format(it.toString(), r.servingsUnit, labels.servingsTemplate) }
                 ?: r.recipeYield?.takeIf { it.isNotBlank() },
             r.totalTime?.let(DurationFormat::toHuman)?.takeIf { it.isNotBlank() },
         ).joinToString(" · ")

@@ -75,7 +75,8 @@ import com.food.opencook.data.local.entity.ShoppingItemEntity
     // v4: ingredient_links (learned "not the same product" distinctions; synced).
     // v5: meal_plan.slot (nullable TEXT; null = the primary slot, resolved at read time).
     // v8: shopping_items.contributions (nullable TEXT; which dish wants how much of a line).
-    version = 8,
+    // v9: recipes.servingsUnit (nullable TEXT; null = the localized "servings").
+    version = 9,
     exportSchema = true,
 )
 abstract class OpenCookDatabase : RoomDatabase() {

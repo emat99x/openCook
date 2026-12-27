@@ -41,6 +41,7 @@ import com.food.opencook.util.DurationFormat
 import com.food.opencook.util.MealTypes
 import com.food.opencook.util.Numbers
 import com.food.opencook.util.PastedList
+import com.food.opencook.util.ServingsUnit
 import com.food.opencook.util.SourceLink
 import com.food.opencook.util.TextFold
 import com.food.opencook.data.recipeimport.IngredientLineParser
@@ -89,6 +90,8 @@ data class EditableRecipe(
     val createdAt: Long,
     val name: String,
     val servings: String,
+    /** The word behind [servings] as typed; null = untouched, shows the localized default. */
+    val servingsUnit: String? = null,
     val category: String,
     /** Selected [com.food.opencook.util.MealTypes] keys; empty = unset (default applies). */
     val mealTypes: List<String>,
@@ -526,6 +529,7 @@ class ReviewViewModel @Inject constructor(
             // "N servings" label from it (no German string baked into stored data).
             recipeYield = null,
             servings = servingsNum,
+            servingsUnit = ServingsUnit.toStored(e.servingsUnit, context.getString(R.string.review_servings)),
             category = e.category.ifBlank { null },
             // Deselecting everything stores null — the "lunch + dinner" default applies again.
             mealTypes = MealTypes.toStored(e.mealTypes),
@@ -583,6 +587,7 @@ private fun RecipeWithDetails.toEditable() = EditableRecipe(
     createdAt = recipe.createdAt,
     name = recipe.name.orEmpty(),
     servings = recipe.servings?.toString().orEmpty(),
+    servingsUnit = recipe.servingsUnit ?: ServingsUnit.fromYield(recipe.recipeYield, recipe.servings),
     category = recipe.category.orEmpty(),
     // Null resolves to the default, so the chips show "lunch + dinner" pre-selected.
     mealTypes = MealTypes.fromStored(recipe.mealTypes),

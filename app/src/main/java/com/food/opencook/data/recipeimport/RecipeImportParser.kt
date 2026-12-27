@@ -119,6 +119,7 @@ object RecipeImportParser {
             recipeYield = yieldStr,
             openCookServings = obj.first("openCookServings")?.str()?.toIntOrNull()
                 ?: yieldStr?.let(::leadingInt),
+            openCookServingsUnit = obj.firstString("openCookServingsUnit"),
             openCookCategory = category,
             openCookIngredients = structured,
             recipeInstructions = instructions,

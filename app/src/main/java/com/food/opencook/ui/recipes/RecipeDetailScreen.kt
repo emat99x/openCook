@@ -690,7 +690,7 @@ private fun IngredientsSection(
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 OutlinedButton(onClick = { onServings(effectiveServings - 1) }, enabled = effectiveServings > 1) { Text("−") }
                 Text(
-                    "$effectiveServings ${stringResource(R.string.settings_household_size_label)}",
+                    "$effectiveServings ${data.recipe.servingsUnit ?: stringResource(R.string.settings_household_size_label)}",
                     style = MaterialTheme.typography.titleMedium,
                 )
                 OutlinedButton(onClick = { onServings(effectiveServings + 1) }) { Text("+") }
@@ -972,7 +972,10 @@ private fun LimitedChips(
 @Composable
 private fun RecipeMeta(data: RecipeWithDetails, cookedCount: Int = 0) {
     val r = data.recipe
-    val servings = r.recipeYield ?: r.servings?.let { stringResource(R.string.wizard_summary_servings, it.toString()) }
+    val defaultTemplate = stringResource(R.string.wizard_summary_servings)
+    val servings = r.servings?.takeIf { r.servingsUnit != null }?.let { "$it ${r.servingsUnit}" }
+        ?: r.recipeYield
+        ?: r.servings?.let { defaultTemplate.format(it.toString()) }
     val times = listOfNotNull(
         r.prepTime?.let { DurationFormat.toHuman(it) }?.takeIf { it.isNotBlank() }
             ?.let { stringResource(R.string.recipe_meta_prep, it) },

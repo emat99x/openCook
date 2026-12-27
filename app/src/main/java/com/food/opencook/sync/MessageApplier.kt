@@ -183,6 +183,7 @@ class MessageApplier @Inject constructor(
                         cookbook = str("cookbook"),
                         sourceUrl = str("sourceUrl"),
                         servings = MessageCodec.decodeNullableInt(winning["servings"]),
+                        servingsUnit = str("servingsUnit"),
                         category = str("category"),
                         mealTypes = str("mealTypes"),
                         // Link back to the server job whose original photo this recipe

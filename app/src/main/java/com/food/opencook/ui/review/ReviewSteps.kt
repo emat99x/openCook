@@ -133,6 +133,7 @@ import sh.calvin.reorderable.DragGestureDetector
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 import com.food.opencook.R
+import com.food.opencook.util.ServingsUnit
 import com.food.opencook.util.MealTypes
 import com.food.opencook.util.SourceLink
 import com.food.opencook.util.PastedList
@@ -179,6 +180,8 @@ fun BasicsStep(
         ServingsStepper(
             servings = recipe.servings,
             onChange = { v -> viewModel.updateRecipe(index) { it.copy(servings = v) } },
+            unit = recipe.servingsUnit,
+            onUnitChange = { v -> viewModel.updateRecipe(index) { it.copy(servingsUnit = v) } },
         )
         Spacer(Modifier.height(Spacing.md))
 
@@ -454,14 +457,26 @@ private fun CropHandle(xPx: Float, yPx: Float, onDrag: (Float, Float) -> Unit) {
 }
 
 @Composable
-private fun ServingsStepper(servings: String, onChange: (String) -> Unit) {
+private fun ServingsStepper(
+    servings: String,
+    onChange: (String) -> Unit,
+    unit: String?,
+    onUnitChange: (String) -> Unit,
+) {
+    val defaultUnit = stringResource(R.string.review_servings)
     val value = servings.toIntOrNull() ?: 0
     Row(
         Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.md),
     ) {
-        Text(stringResource(R.string.review_servings), modifier = Modifier.weight(1f))
+        OutlinedTextField(
+            value = unit ?: defaultUnit,
+            onValueChange = { if (it.length <= ServingsUnit.MAX_LENGTH) onUnitChange(it) },
+            placeholder = { Text(defaultUnit) },
+            singleLine = true,
+            modifier = Modifier.weight(1f),
+        )
         FilledTonalIconButton(onClick = { if (value > 1) onChange((value - 1).toString()) }) {
             Text("−", style = MaterialTheme.typography.titleLarge)
         }
@@ -947,7 +962,11 @@ fun SummaryStep(
         )
         if (recipe.servings.isNotBlank()) {
             Text(
-                stringResource(R.string.wizard_summary_servings, recipe.servings),
+                ServingsUnit.format(
+                    recipe.servings,
+                    ServingsUnit.toStored(recipe.servingsUnit, stringResource(R.string.review_servings)),
+                    stringResource(R.string.wizard_summary_servings),
+                ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

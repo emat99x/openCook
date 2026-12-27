@@ -106,6 +106,7 @@ fun RecipeDto.toMappedRecipe(
             // and let the UI render a localized "N servings" label from the numeric servings.
             recipeYield = recipeYield,
             servings = openCookServings,
+            servingsUnit = openCookServingsUnit?.takeIf { it.isNotBlank() },
             category = RecipeCategories.normalizeStored(openCookCategory),
             mealTypes = MealTypes.toStored(openCookMealTypes.mapNotNull { MealTypes.normalizeKey(it) }),
             notes = openCookNotes.filter { it.isNotBlank() }.takeIf { it.isNotEmpty() }?.joinToString("\n"),
