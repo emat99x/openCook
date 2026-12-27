@@ -4,6 +4,10 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [emat99x/openCook](https://github.com/emat99x/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
+## 0.5.1 – 2026-12-27
+
+Normal release with all changes listed below.
+
 ## 0.5-dev(8) – 2026-12-27
 
 ### Added
