@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings added by this fork, kept apart so upstream updates merge cleanly. -->
+<resources>
+    <string name="review_add_subheading">Ajouter un intertitre</string>
+    <string name="review_subheading">Intertitre</string>
+
+    <!-- Collections as folders -->
+    <string name="settings_collection_folders">Collections en dossiers</string>
+    <string name="settings_collection_folders_hint">L’onglet Recettes affiche un dossier par livre de cuisine ou collection</string>
+    <string name="recipes_folder_none">Sans collection</string>
+    <plurals name="recipes_folder_count">
+        <item quantity="one">%1$d recette</item>
+        <item quantity="other">%1$d recettes</item>
+    </plurals>
+    <string name="settings_hub_household_summary_short">%1$s · %2$d personnes</string>
+</resources>

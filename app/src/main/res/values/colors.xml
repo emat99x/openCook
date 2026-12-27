@@ -22,10 +22,10 @@
     <color name="white">#FFFFFFFF</color>
 
     <!-- Brand colors used by the launch theme/splash (Compose owns the rest). -->
-    <color name="brand_terracotta">#C4572B</color>
+    <color name="brand_terracotta">#356D6A</color>
     <!-- Window background shown before Compose draws — light cream here, dark in values-night. -->
     <color name="brand_window">#FBF5EE</color>
 
     <!-- Adaptive launcher-icon background (Lucide utensils handoff). -->
-    <color name="ic_launcher_background">#C4572B</color>
+    <color name="ic_launcher_background">#356D6A</color>
 </resources>

@@ -96,7 +96,6 @@ import com.food.opencook.ui.review.ReviewScreen
 import com.food.opencook.ui.scan.ScanViewModel
 import com.food.opencook.ui.settings.AboutScreen
 import com.food.opencook.ui.settings.AppearanceSettingsScreen
-import com.food.opencook.ui.settings.ExperimentalSettingsScreen
 import com.food.opencook.ui.settings.HouseholdSettingsScreen
 import com.food.opencook.ui.settings.SettingsScreen
 import com.food.opencook.ui.settings.SyncSettingsScreen
@@ -108,7 +107,7 @@ import kotlinx.coroutines.launch
 /** Whether the "DEV BUILD" strip shows. The store screenshots (androidTest
  *  StoreScreenshotTest) run on the debug build and switch it off. */
 @VisibleForTesting
-var showInstanceBanner: Boolean = BuildConfig.DEBUG
+var showInstanceBanner: Boolean = false
 
 /** Debug-only "DEV BUILD" banner so the dev install is unmistakable. Hidden in release.
  *  The ② variant marks the second side-by-side identity (.dev2) used for sync E2E tests. */
@@ -384,7 +383,6 @@ private fun AppNavHost(
                 onOpenAppearance = { navController.navigate(Routes.SETTINGS_APPEARANCE) },
                 onOpenBackup = { navController.navigate(Routes.BACKUP) },
                 onOpenAbout = { navController.navigate(Routes.SETTINGS_ABOUT) },
-                onOpenExperimental = { navController.navigate(Routes.SETTINGS_EXPERIMENTAL) },
             )
         }
         composable(Routes.SETTINGS_HOUSEHOLD) {
@@ -395,9 +393,6 @@ private fun AppNavHost(
         }
         composable(Routes.SETTINGS_APPEARANCE) {
             AppearanceSettingsScreen(onBack = { navController.popBackStack() })
-        }
-        composable(Routes.SETTINGS_EXPERIMENTAL) {
-            ExperimentalSettingsScreen(onBack = { navController.popBackStack() })
         }
         composable(Routes.SETTINGS_ABOUT) {
             AboutScreen(onBack = { navController.popBackStack() })

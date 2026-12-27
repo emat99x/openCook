@@ -539,37 +539,6 @@ fun IngredientsStep(
     }
 }
 
-/** A subheading in the ingredient editor. Dragged like any row; what follows it belongs to it. */
-@Composable
-private fun SubheadingCard(
-    title: String,
-    modifier: Modifier,
-    fieldModifier: Modifier,
-    onChange: (String) -> Unit,
-    onRemove: () -> Unit,
-) {
-    Card(
-        modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
-    ) {
-        Row(Modifier.padding(Spacing.md), verticalAlignment = Alignment.CenterVertically) {
-            // Also the free area to long-press for dragging.
-            Icon(Icons.Outlined.DragHandle, contentDescription = null, modifier = Modifier.padding(end = Spacing.sm))
-            OutlinedTextField(
-                value = title,
-                onValueChange = { onChange(it.replace("\n", " ")) },
-                label = { Text(stringResource(R.string.review_subheading)) },
-                singleLine = true,
-                modifier = Modifier.weight(1f).then(fieldModifier),
-            )
-            Spacer(Modifier.width(Spacing.xs))
-            IconButton(onClick = onRemove) {
-                Icon(Icons.Outlined.Delete, contentDescription = stringResource(R.string.review_remove))
-            }
-        }
-    }
-}
-
 @Composable
 private fun IngredientCard(
     ingredient: EditableIngredient,
@@ -1154,10 +1123,17 @@ private fun <T> ReorderableCardList(
             Text(addLabel)
         }
         if (extraLabel != null) {
-            TextButton(
+            FilledTonalButton(
                 onClick = onExtra,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.screen),
-            ) { Text(extraLabel) }
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = Spacing.screen)
+                    .padding(bottom = Spacing.sm),
+            ) {
+                Icon(Icons.Outlined.Add, contentDescription = null)
+                Spacer(Modifier.width(Spacing.xs))
+                Text(extraLabel)
+            }
         }
     }
 }

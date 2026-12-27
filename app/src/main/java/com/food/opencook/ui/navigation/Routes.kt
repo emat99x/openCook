@@ -35,7 +35,6 @@ object Routes {
     const val SETTINGS_SYNC = "settings/sync"
     const val SETTINGS_APPEARANCE = "settings/appearance"
     const val SETTINGS_ABOUT = "settings/about"
-    const val SETTINGS_EXPERIMENTAL = "settings/experimental"
 
     /** Local backup & restore (export/import a zip), opened from Settings. */
     const val BACKUP = "backup"
@@ -98,6 +97,5 @@ object Routes {
         CAMERA, REVIEW_CAMERA, REVIEW, RECIPE_DETAIL, EDIT, BARCODE_SCAN, PLAN_PICK,
         BACKUP, RETROSPECT, DISCOVER, DISCOVER_WEB,
         SETTINGS_HOUSEHOLD, SETTINGS_SYNC, SETTINGS_APPEARANCE, SETTINGS_ABOUT,
-        SETTINGS_EXPERIMENTAL,
     )
 }

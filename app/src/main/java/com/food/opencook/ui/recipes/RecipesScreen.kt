@@ -537,66 +537,6 @@ fun RecipesScreen(
     }
 }
 
-/** Replaces the top bar while a collection folder is marked. */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun FolderTopBar(name: String, onClose: () -> Unit, onRename: () -> Unit) {
-    TopAppBar(
-        title = { Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-        navigationIcon = {
-            IconButton(onClick = onClose) {
-                Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.recipes_folder_unmark))
-            }
-        },
-        actions = {
-            IconButton(onClick = onRename) {
-                Icon(Icons.Outlined.Edit, contentDescription = stringResource(R.string.recipes_folder_rename))
-            }
-        },
-        colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-        ),
-    )
-}
-
-/** Asks for the new name; a name that is already taken needs a second tap to merge. */
-@Composable
-private fun RenameFolderDialog(
-    name: String,
-    folderKeys: Set<String>,
-    onRename: (String) -> Unit,
-    onDismiss: () -> Unit,
-) {
-    var value by rememberSaveable { mutableStateOf(name) }
-    val target = RecipeFolders.mergeTarget(folderKeys, name, value)
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.recipes_folder_rename)) },
-        text = {
-            OutlinedTextField(
-                value = value,
-                onValueChange = { value = it.replace("\n", " ") },
-                singleLine = true,
-                supportingText = target?.let {
-                    { Text(stringResource(R.string.recipes_folder_merge_hint, it)) }
-                },
-                modifier = Modifier.fillMaxWidth(),
-            )
-        },
-        confirmButton = {
-            TextButton(
-                onClick = { onRename(target ?: value.trim()) },
-                enabled = value.isNotBlank() && value.trim() != name,
-            ) {
-                Text(stringResource(if (target != null) R.string.recipes_folder_merge else R.string.recipes_folder_rename_confirm))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.processing_cancel)) }
-        },
-    )
-}
-
 /**
  * Replaces the top bar while recipes are selected (Material's contextual top bar): leave,
  * a tri-state "all" box with "n of m", edit and delete. On a raised surface

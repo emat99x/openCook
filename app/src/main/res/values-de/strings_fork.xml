@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings added by this fork, kept apart so upstream updates merge cleanly. -->
+<resources>
+    <string name="review_add_subheading">Unterüberschrift hinzufügen</string>
+    <string name="review_subheading">Unterüberschrift</string>
+
+    <!-- Collections as folders -->
+    <string name="settings_collection_folders">Sammlungen als Ordner</string>
+    <string name="settings_collection_folders_hint">Der Rezepte-Tab zeigt je Kochbuch oder Sammlung einen Ordner</string>
+    <string name="recipes_folder_none">Ohne Sammlung</string>
+    <plurals name="recipes_folder_count">
+        <item quantity="one">%1$d Rezept</item>
+        <item quantity="other">%1$d Rezepte</item>
+    </plurals>
+    <string name="about_fork">Dieser Fork</string>
+    <string name="about_fork_subtitle">Geänderte Version: github.com/emat99x/openCook</string>
+    <string name="recipes_folder_rename">Sammlung umbenennen</string>
+    <string name="recipes_folder_rename_confirm">Umbenennen</string>
+    <string name="recipes_folder_merge">Zusammenführen</string>
+    <string name="recipes_folder_unmark">Markierung aufheben</string>
+    <string name="recipes_folder_merge_hint">„%1$s“ gibt es schon. Beide Sammlungen werden zusammengeführt.</string>
+    <string name="settings_hub_household_summary_short">%1$s · %2$d Personen</string>
+    <string name="settings_theme">Design</string>
+    <string name="settings_theme_system">Wie System</string>
+    <string name="settings_theme_light">Hell</string>
+    <string name="settings_theme_dark">Dunkel</string>
+</resources>

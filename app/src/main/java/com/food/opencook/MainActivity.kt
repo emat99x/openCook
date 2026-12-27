@@ -19,11 +19,14 @@
 package com.food.opencook
 
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -31,6 +34,7 @@ import com.food.opencook.share.ShareImportBus
 import com.food.opencook.ui.OpenCookApp
 import com.food.opencook.ui.ThemeViewModel
 import com.food.opencook.ui.theme.OpenCookTheme
+import com.food.opencook.ui.theme.ThemeModeStore
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -48,7 +52,18 @@ class MainActivity : ComponentActivity() {
             val themeViewModel: ThemeViewModel = hiltViewModel()
             val dynamicColor by themeViewModel.dynamicColor.collectAsStateWithLifecycle()
             val fontScale by themeViewModel.fontScale.collectAsStateWithLifecycle()
-            OpenCookTheme(dynamicColor = dynamicColor, fontScale = fontScale) {
+            val darkTheme = ThemeModeStore.mode(this).isDark()
+            // The status and navigation bar icons follow the app's theme, not only the system's.
+            LaunchedEffect(darkTheme) {
+                enableEdgeToEdge(
+                    statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { darkTheme },
+                    navigationBarStyle = SystemBarStyle.auto(
+                        Color.argb(0xe6, 0xff, 0xff, 0xff),
+                        Color.argb(0x80, 0x1b, 0x1b, 0x1b),
+                    ) { darkTheme },
+                )
+            }
+            OpenCookTheme(darkTheme = darkTheme, dynamicColor = dynamicColor, fontScale = fontScale) {
                 OpenCookApp()
             }
         }

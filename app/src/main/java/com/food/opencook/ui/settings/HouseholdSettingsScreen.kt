@@ -32,7 +32,6 @@ import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Group
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Key
-import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Restaurant
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -65,19 +64,17 @@ import com.food.opencook.ui.theme.Spacing
 import com.food.opencook.util.MealTypes
 import kotlinx.coroutines.launch
 
-/** Who this phone cooks with: the household's identity, size, recipe language, and the way out. */
+/** Who this phone cooks with: the household's identity, size, and the way out. */
 @Composable
 fun HouseholdSettingsScreen(
     onBack: () -> Unit,
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val contentLanguage by viewModel.contentLanguage.collectAsStateWithLifecycle()
     val plannedMeals by viewModel.plannedMeals.collectAsStateWithLifecycle()
     val multiDishMeals by viewModel.multiDishMeals.collectAsStateWithLifecycle()
     val autoPlan by viewModel.autoPlan.collectAsStateWithLifecycle()
     var showLeaveConfirm by remember { mutableStateOf(false) }
-    var showLanguageDialog by remember { mutableStateOf(false) }
     var showMealsDialog by remember { mutableStateOf(false) }
 
     if (showMealsDialog) {
@@ -87,13 +84,6 @@ fun HouseholdSettingsScreen(
             multiDish = multiDishMeals,
             onMultiDish = viewModel::setMultiDishMeals,
             onDismiss = { showMealsDialog = false },
-        )
-    }
-    if (showLanguageDialog) {
-        ContentLanguageDialog(
-            current = contentLanguage,
-            onPick = { viewModel.setContentLanguage(it); showLanguageDialog = false },
-            onDismiss = { showLanguageDialog = false },
         )
     }
     if (showLeaveConfirm) {
@@ -174,13 +164,6 @@ fun HouseholdSettingsScreen(
             subtitle = stringResource(R.string.household_auto_plan_hint),
             onClick = { viewModel.setAutoPlan(!autoPlan) },
             trailing = { Switch(checked = autoPlan, onCheckedChange = viewModel::setAutoPlan) },
-        )
-        SettingsRow(
-            icon = Icons.Outlined.Language,
-            title = stringResource(R.string.settings_content_language),
-            subtitle = contentLanguageLabel(contentLanguage),
-            onClick = { showLanguageDialog = true },
-            showChevron = true,
         )
         if (joined) {
             SettingsRow(
@@ -277,7 +260,7 @@ private fun PlannedMealsDialog(
 
 /** Picker for the household-wide recipe content language. */
 @Composable
-private fun ContentLanguageDialog(current: String?, onPick: (String?) -> Unit, onDismiss: () -> Unit) {
+internal fun ContentLanguageDialog(current: String?, onPick: (String?) -> Unit, onDismiss: () -> Unit) {
     // "Follow system" (null) plus every bundled content language — single source of truth in
     // SettingsRepository.CONTENT_LANGUAGES, the same list LocalizedLists loads its lexicons from.
     val codes: List<String?> = listOf(null) + ContentLanguages.CODES

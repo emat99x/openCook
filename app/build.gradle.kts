@@ -103,7 +103,7 @@ android {
         debug {
             applicationIdSuffix = ".dev"
             versionNameSuffix = devVersionSuffix
-            resValue("string", "app_name", "openCook DEV")
+            resValue("string", "app_name", "openCook")
         }
         release {
             signingConfig = signingConfigs.getByName("release")

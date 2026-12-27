@@ -4,6 +4,20 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [emat99x/openCook](https://github.com/emat99x/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
+## 0.5.1-dev – 2026-12-27
+
+### Added
+- Theme setting under Appearance: follow system (default), light or dark.
+- `FORK.md` with notes on taking over upstream updates.
+
+### Changed
+- "Collections as folders" and the recipe language moved to Appearance; the experimental
+  features menu is gone.
+- "Add subheading" looks like "Add ingredient".
+- Launcher icon and splash background are petrol (#356D6A) to tell the fork apart.
+- The app is called "openCook"; the DEV badge on the icon and the "DEV BUILD" strip are gone.
+- Fork code and strings moved into separate files to ease upstream merges.
+
 ## 0.5.1 – 2026-12-27
 
 Normal release with all changes listed below.
