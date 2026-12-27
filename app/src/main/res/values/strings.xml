@@ -732,4 +732,11 @@
         <item quantity="one">%1$d recipe</item>
         <item quantity="other">%1$d recipes</item>
     </plurals>
+    <string name="about_fork">This fork</string>
+    <string name="about_fork_subtitle">Modified version: github.com/emat99x/openCook</string>
+    <string name="recipes_folder_rename">Rename collection</string>
+    <string name="recipes_folder_rename_confirm">Rename</string>
+    <string name="recipes_folder_merge">Merge</string>
+    <string name="recipes_folder_unmark">Unmark folder</string>
+    <string name="recipes_folder_merge_hint">“%1$s” already exists. Both collections will be merged.</string>
 </resources>

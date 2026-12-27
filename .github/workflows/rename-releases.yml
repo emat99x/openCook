@@ -1,0 +1,36 @@
+name: Rename old releases
+
+# One-time: moves the earlier "dev-build" releases to the "<release>-dev(<run>)" scheme.
+# Removed again after it has run.
+on:
+  push:
+    branches:
+      - 'main'
+    paths:
+      - '.github/workflows/rename-releases.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Rename tags, titles and APK files
+        run: |
+          set -euo pipefail
+          for pair in dev-build:3 dev-build-4.1:4 dev-build-5.1:5 dev-build-7.1:7; do
+            OLD=${pair%:*}; N=${pair#*:}
+            NEW="0.5-dev($N)"
+            ID=$(gh api "repos/$REPO/releases/tags/$OLD" --jq .id)
+            SHA=$(gh api "repos/$REPO/git/ref/tags/$OLD" --jq .object.sha)
+            ASSET=$(gh api "repos/$REPO/releases/$ID" --jq '.assets[0].id')
+            gh api -X POST "repos/$REPO/git/refs" -f ref="refs/tags/$NEW" -f sha="$SHA" >/dev/null
+            gh api -X PATCH "repos/$REPO/releases/$ID" -f tag_name="$NEW" -f name="openCook $NEW" >/dev/null
+            gh api -X PATCH "repos/$REPO/releases/assets/$ASSET" -f name="openCook-emat99x-0.5-dev-$N.apk" >/dev/null
+            gh api -X DELETE "repos/$REPO/git/refs/tags/$OLD"
+            echo "$OLD -> $NEW"
+          done

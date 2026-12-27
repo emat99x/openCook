@@ -586,6 +586,8 @@ private fun IngredientCard(
     ) {
         // Delete sits on the right, vertically centred — the same spot as on a step card.
         Row(Modifier.padding(Spacing.md), verticalAlignment = Alignment.CenterVertically) {
+            // Same grip as on a subheading: free area to long-press for dragging.
+            Icon(Icons.Outlined.DragHandle, contentDescription = null, modifier = Modifier.padding(end = Spacing.sm))
             Column(Modifier.weight(1f)) {
                 OutlinedTextField(
                     value = ingredient.name,

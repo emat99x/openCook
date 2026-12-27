@@ -24,6 +24,14 @@ val sharedDebugKeystore: File? = run {
     File(path).takeIf { it.exists() }
 }
 
+// CI passes its run number (BUILD_NUMBER) and whether this is a normal release
+// (OPENCOOK_RELEASE). Pre-releases are versioned "<release>-dev(<build number>)".
+val baseVersionName = "0.5"
+val buildNumber = providers.environmentVariable("BUILD_NUMBER").orNull?.toIntOrNull()
+val isNormalRelease = providers.environmentVariable("OPENCOOK_RELEASE").orNull == "true"
+val devVersionSuffix =
+    if (isNormalRelease) "" else "-dev" + (buildNumber?.let { "($it)" } ?: "")
+
 android {
     namespace = "com.food.opencook"
     // compileSdk/targetSdk 37 (Android 17). Targeting 37 gates all LAN traffic behind the
@@ -36,8 +44,8 @@ android {
         applicationId = "com.food.opencook"
         minSdk = 30
         targetSdk = 37
-        versionCode = 5
-        versionName = "0.5"
+        versionCode = buildNumber ?: 5
+        versionName = baseVersionName
 
         // Hilt-aware runner for the store screenshots (androidTest StoreScreenshotTest).
         testInstrumentationRunner = "com.food.opencook.ScreenshotTestRunner"
@@ -94,7 +102,7 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = ".dev"
-            versionNameSuffix = "-dev"
+            versionNameSuffix = devVersionSuffix
             resValue("string", "app_name", "openCook DEV")
         }
         release {
@@ -136,16 +144,20 @@ ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
 }
 
-// Predictable APK filenames for GitHub releases / F-Droid: openCook-debug.apk and
-// openCook-<versionName>-release.apk.
-val appVersionName = android.defaultConfig.versionName
+// APK filenames: openCook-emat99x-<version>.apk. GitHub renames assets containing
+// parentheses, so "0.5-dev(8)" becomes "0.5-dev-8" in the filename only.
+val debugFileVersion =
+    (baseVersionName + devVersionSuffix).replace("(", "-").replace(")", "")
 androidComponents {
     onVariants { variant ->
         variant.outputs.forEach { output ->
             if (output is com.android.build.api.variant.impl.VariantOutputImpl) {
                 output.outputFileName.set(
-                    if (variant.name == "debug") "openCook-debug.apk"
-                    else "openCook-$appVersionName-${variant.name}.apk",
+                    when (variant.name) {
+                        "debug" -> "openCook-emat99x-$debugFileVersion.apk"
+                        "release" -> "openCook-emat99x-$baseVersionName-release.apk"
+                        else -> "openCook-emat99x-$debugFileVersion-${variant.name}.apk"
+                    },
                 )
             }
         }

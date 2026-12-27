@@ -286,6 +286,13 @@ class RecipesViewModel @Inject constructor(
 
     fun openFolder(key: String) { _openFolder.value = key }
 
+    /** Rename a collection: moves every recipe of folder [key], whatever search and filters hide. */
+    fun renameFolder(key: String, newName: String) {
+        if (key == RecipeFolders.NONE || newName.isBlank()) return
+        val ids = all.value.filter { RecipeFolders.keyOf(it.recipe.cookbook) == key }.map { it.recipe.id }
+        viewModelScope.launch { repository.setCookbook(ids, newName) }
+    }
+
     fun closeFolder() {
         _openFolder.value = null
         clearSelection()

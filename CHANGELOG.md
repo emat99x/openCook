@@ -4,7 +4,21 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [emat99x/openCook](https://github.com/emat99x/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
-## 2026-12-27
+## 0.5-dev(8) – 2026-12-27
+
+### Added
+- About openCook: a row naming this fork and linking to it; the original credits stay.
+- Collection folders can be marked with a long press and renamed, which renames the collection
+  of all recipes in it. Renaming to an existing name merges both after a notice.
+- Ingredient cards in the editor have the same grip icon as subheadings.
+
+### Changed
+- Pre-releases are versioned `<release>-dev(<CI run number>)`, shown alike in the app, the
+  Android app info and the GitHub release. The version code is the CI run number.
+- APK files are named `openCook-emat99x-<version>.apk` (parentheses written as a hyphen).
+- A commit message containing `[release]` makes CI publish a normal release.
+
+## Earlier changes – 2026-12-27
 
 ### Added
 - Subheadings in the ingredient list (e.g. "Dough", "Topping"): "Add subheading" in the recipe

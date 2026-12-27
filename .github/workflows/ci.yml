@@ -1,12 +1,18 @@
 name: CI
 
-# Builds a debug APK on every push to main and publishes each one as its own
-# "dev-build-<run>" prerelease. Manual runs are allowed from the Actions tab.
+# Builds a debug APK on every push to main and publishes it as its own prerelease
+# "<release>-dev(<run>)". With "[release]" in the commit message (or the input of a manual
+# run) it becomes a normal release "<release>" instead.
 on:
   push:
     branches:
       - 'main'
   workflow_dispatch:
+    inputs:
+      release:
+        description: 'Publish a normal release instead of a prerelease'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -14,6 +20,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      BUILD_NUMBER: ${{ github.run_number }}
+      OPENCOOK_RELEASE: ${{ contains(github.event.head_commit.message, '[release]') || inputs.release == true }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -40,21 +49,22 @@ jobs:
       - name: Build APK
         run: ./gradlew assembleDebug
 
-      # Publish every build as its own prerelease, so earlier APKs stay available.
-      - name: Publish dev-build prerelease
+      # Tag, release title, APK and the version inside the app all carry the same version.
+      - name: Publish release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # Notes = latest commit subject + disclaimer. Written via git (not shell-
-          # interpolated) so backticks/$ in the message can't be evaluated.
+          DIR=app/build/outputs/apk/debug
+          VERSION=$(jq -r '.elements[0].versionName' "$DIR/output-metadata.json")
+          APK="$DIR/$(jq -r '.elements[0].outputFile' "$DIR/output-metadata.json")"
+          # Notes = latest commit message without the marker, plus disclaimer. Written via
+          # git (not shell-interpolated) so backticks/$ in the message can't be evaluated.
           {
-            git log -1 --pretty=format:'%s'
-            printf '\n\nLatest development build from main. May contain bugs; no automatic updates.\n'
+            git log -1 --pretty=format:'%B' | sed -e 's/ *\[release\]//' -e '/^Co-Authored-By:/d' -e '/^Claude-Session:/d'
+            printf '\n\nBuilt from main. May contain bugs; no automatic updates.\n'
           } > release-notes.md
-          BUILD="${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}"
-          gh release create "dev-build-$BUILD" \
-            app/build/outputs/apk/debug/openCook-debug.apk \
-            --prerelease \
+          if [ "$OPENCOOK_RELEASE" = "true" ]; then KIND=--latest; else KIND=--prerelease; fi
+          gh release create "$VERSION" "$APK" "$KIND" \
             --target "$GITHUB_SHA" \
-            --title "openCook development build $BUILD" \
+            --title "openCook $VERSION" \
             --notes-file release-notes.md

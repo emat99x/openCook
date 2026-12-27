@@ -29,6 +29,13 @@ internal object RecipeFolders {
     fun keyOf(cookbook: String?): String = cookbook?.takeIf { it.isNotBlank() } ?: NONE
 
     /**
+     * The folder that renaming [key] to [newName] would merge it into: another one with that
+     * name, ignoring case and surrounding blanks. Null if the name is still free.
+     */
+    fun mergeTarget(keys: Set<String>, key: String, newName: String): String? =
+        keys.firstOrNull { it != key && it != NONE && it.trim().equals(newName.trim(), ignoreCase = true) }
+
+    /**
      * [items] as (folder key, content) pairs: folders by name, locale-aware, the one for
      * recipes without a collection last. The order inside a folder is the order of [items].
      */
