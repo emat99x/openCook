@@ -1,7 +1,7 @@
 name: CI
 
-# Builds a debug APK on every push to main and publishes it as a rolling
-# "dev-build" prerelease. Manual runs are allowed from the Actions tab.
+# Builds a debug APK on every push to main and publishes each one as its own
+# "dev-build-<run>" prerelease. Manual runs are allowed from the Actions tab.
 on:
   push:
     branches:
@@ -40,9 +40,7 @@ jobs:
       - name: Build APK
         run: ./gradlew assembleDebug
 
-      # Re-publish the rolling "dev-build" prerelease at the current commit. Uses the
-      # preinstalled gh CLI with the workflow's contents:write token (the old
-      # marvinpinto action fails with "Resource not accessible by integration").
+      # Publish every build as its own prerelease, so earlier APKs stay available.
       - name: Publish dev-build prerelease
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -53,10 +51,10 @@ jobs:
             git log -1 --pretty=format:'%s'
             printf '\n\nLatest development build from main. May contain bugs; no automatic updates.\n'
           } > release-notes.md
-          gh release delete dev-build --yes --cleanup-tag || true
-          gh release create dev-build \
+          BUILD="${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}"
+          gh release create "dev-build-$BUILD" \
             app/build/outputs/apk/debug/openCook-debug.apk \
             --prerelease \
             --target "$GITHUB_SHA" \
-            --title "openCook development build" \
+            --title "openCook development build $BUILD" \
             --notes-file release-notes.md
