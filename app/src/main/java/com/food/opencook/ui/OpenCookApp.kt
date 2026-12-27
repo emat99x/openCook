@@ -18,6 +18,8 @@
 
 package com.food.opencook.ui
 
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.IntState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.annotation.VisibleForTesting
 import androidx.compose.foundation.layout.Box
@@ -169,7 +171,7 @@ private fun MainScaffold() {
     }
 
     // Every tap on the recipes tab puts that screen back to its start.
-    var recipesTabTaps by rememberSaveable { mutableStateOf(0) }
+    val recipesTabTaps = rememberSaveable { mutableIntStateOf(0) }
 
     val activeJobsViewModel: ActiveJobsViewModel = hiltViewModel()
     val stripState by activeJobsViewModel.uiState.collectAsStateWithLifecycle()
@@ -307,7 +309,7 @@ private fun MainScaffold() {
                     item(
                         selected = selected,
                         onClick = {
-                            if (destination == TopLevelDestination.RECIPES) recipesTabTaps++
+                            if (destination == TopLevelDestination.RECIPES) recipesTabTaps.intValue++
                             navigateToTab(destination.route)
                         },
                         icon = { Icon(destination.icon, contentDescription = stringResource(destination.labelRes)) },
@@ -319,7 +321,7 @@ private fun MainScaffold() {
             Column(Modifier.fillMaxSize().statusBarsPadding()) {
                 InstanceBanner()
                 Box(Modifier.weight(1f)) {
-                    AppNavHost(navController, navigateToTab, importViewModel)
+                    AppNavHost(navController, navigateToTab, importViewModel, recipesTabTaps)
                 }
                 if (showShell) {
                     StatusStrip(
@@ -341,6 +343,8 @@ private fun AppNavHost(
     navController: NavHostController,
     navigateToTab: (String) -> Unit,
     importViewModel: ImportViewModel,
+    /** A state, not a value: the destination reads it, so the graph is not rebuilt on a tap. */
+    recipesTabTaps: IntState,
 ) {
     NavHost(
         navController = navController,
@@ -348,7 +352,7 @@ private fun AppNavHost(
     ) {
         composable(TopLevelDestination.RECIPES.route) {
             RecipesScreen(
-                resetSignal = recipesTabTaps,
+                resetSignal = recipesTabTaps.intValue,
                 onRecipeClick = { navController.navigate(Routes.recipeDetail(it)) },
                 onOpenCamera = { navController.navigate(Routes.CAMERA) },
                 onCreateManually = { navController.navigate(Routes.reviewNew()) },
