@@ -66,6 +66,8 @@
     <string name="review_instructions">Elaboración</string>
     <string name="review_nutrition">Información nutricional</string>
     <string name="review_notes">Notas</string>
+    <string name="review_add_subheading">Añadir subtítulo</string>
+    <string name="review_subheading">Subtítulo</string>
     <string name="review_add_ingredient">Añadir ingrediente</string>
     <string name="review_add_step">Añadir paso</string>
     <string name="review_paste_hint_ingredient">Ingrediente — o pega una lista entera</string>

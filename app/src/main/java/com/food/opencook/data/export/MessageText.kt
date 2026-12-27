@@ -18,6 +18,7 @@
 
 package com.food.opencook.data.export
 
+import com.food.opencook.data.local.entity.headingAt
 import com.food.opencook.data.local.relation.RecipeWithDetails
 import com.food.opencook.util.DurationFormat
 import com.food.opencook.util.Numbers
@@ -66,9 +67,11 @@ object MessageText {
 
         val ingredients = details.ingredients.sortedBy { it.position }
         if (ingredients.isNotEmpty()) {
-            blocks += bold(labels.ingredients) + "\n" + ingredients.joinToString("\n") {
-                "- " + Numbers.displayIngredient(Numbers.scaleQuantity(it.quantity, factor), it.unit, it.name)
-            }
+            blocks += bold(labels.ingredients) + "\n" + ingredients.mapIndexed { i, it ->
+                val line = "- " + Numbers.displayIngredient(Numbers.scaleQuantity(it.quantity, factor), it.unit, it.name)
+                val heading = ingredients.headingAt(i) ?: return@mapIndexed line
+                bold(heading) + "\n" + line
+            }.joinToString("\n")
         }
         val steps = details.instructions.sortedBy { it.position }
         if (steps.isNotEmpty()) {

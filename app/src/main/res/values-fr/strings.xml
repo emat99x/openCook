@@ -66,6 +66,8 @@
     <string name="review_instructions">Préparation</string>
     <string name="review_nutrition">Informations nutritionnelles</string>
     <string name="review_notes">Notes</string>
+    <string name="review_add_subheading">Ajouter un intertitre</string>
+    <string name="review_subheading">Intertitre</string>
     <string name="review_add_ingredient">Ajouter un ingrédient</string>
     <string name="review_add_step">Ajouter une étape</string>
     <string name="review_paste_hint_ingredient">Ingrédient — ou collez toute une liste</string>

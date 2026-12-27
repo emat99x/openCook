@@ -131,6 +131,8 @@ fun RecipesScreen(
     onCreateManually: () -> Unit = {},
     onDiscover: () -> Unit = {},
     onOpenSettings: () -> Unit = {},
+    /** Counts taps on the recipes tab; each new value resets the view. */
+    resetSignal: Int = 0,
     viewModel: RecipesViewModel = hiltViewModel(),
 ) {
     val recipes by viewModel.recipes.collectAsStateWithLifecycle()
@@ -165,6 +167,7 @@ fun RecipesScreen(
     val snackbarHostState = LocalSnackbarHostState.current
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
+    var handledReset by rememberSaveable { mutableStateOf(0) }
     // Experimental collection folders: the top level lists folders, a folder lists its recipes.
     val foldersEnabled by viewModel.foldersEnabled.collectAsStateWithLifecycle()
     val openFolder by viewModel.openFolder.collectAsStateWithLifecycle()
@@ -189,6 +192,14 @@ fun RecipesScreen(
         if (atFolderRoot) viewModel.clearSelection()
     }
     BackHandler(enabled = openFolder != null) { viewModel.closeFolder() }
+    LaunchedEffect(resetSignal) {
+        if (resetSignal != handledReset) {
+            handledReset = resetSignal
+            viewModel.resetView()
+            gridState.requestScrollToItem(0)
+            folderRootState.requestScrollToItem(0)
+        }
+    }
     // Back leaves selection mode first, before it leaves the folder or the screen.
     BackHandler(enabled = selecting) { viewModel.clearSelection() }
 
@@ -252,6 +263,12 @@ fun RecipesScreen(
             placeholder = { Text(stringResource(R.string.recipes_search_hint)) },
             leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
             trailingIcon = {
+              Row {
+                if (query.isNotEmpty()) {
+                    IconButton(onClick = { viewModel.setQuery("") }) {
+                        Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.search_clear))
+                    }
+                }
                 // Filter entry point lives inside the search field — costs no space.
                 // The badge shows how many filters are active so a filtered (possibly
                 // empty-looking) list is never a mystery.
@@ -264,6 +281,7 @@ fun RecipesScreen(
                         Icon(Icons.Outlined.Tune, contentDescription = stringResource(R.string.recipes_filter))
                     }
                 }
+              }
             },
             singleLine = true,
             shape = MaterialTheme.shapes.large,

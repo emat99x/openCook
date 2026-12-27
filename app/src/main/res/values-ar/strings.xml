@@ -66,6 +66,8 @@
     <string name="review_instructions">طريقة التحضير</string>
     <string name="review_nutrition">القيم الغذائية</string>
     <string name="review_notes">ملاحظات</string>
+    <string name="review_add_subheading">إضافة عنوان فرعي</string>
+    <string name="review_subheading">عنوان فرعي</string>
     <string name="review_add_ingredient">إضافة مكوّن</string>
     <string name="review_add_step">إضافة خطوة</string>
     <string name="review_paste_hint_ingredient">مكوّن — أو الصق قائمة كاملة</string>

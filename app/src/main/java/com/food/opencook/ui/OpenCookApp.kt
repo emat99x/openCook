@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.annotation.VisibleForTesting
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -167,6 +168,9 @@ private fun MainScaffold() {
         }
     }
 
+    // Every tap on the recipes tab puts that screen back to its start.
+    var recipesTabTaps by rememberSaveable { mutableStateOf(0) }
+
     val activeJobsViewModel: ActiveJobsViewModel = hiltViewModel()
     val stripState by activeJobsViewModel.uiState.collectAsStateWithLifecycle()
 
@@ -302,7 +306,10 @@ private fun MainScaffold() {
                     val selected = currentDestination?.hierarchy?.any { it.route == destination.route } == true
                     item(
                         selected = selected,
-                        onClick = { navigateToTab(destination.route) },
+                        onClick = {
+                            if (destination == TopLevelDestination.RECIPES) recipesTabTaps++
+                            navigateToTab(destination.route)
+                        },
                         icon = { Icon(destination.icon, contentDescription = stringResource(destination.labelRes)) },
                         label = { Text(stringResource(destination.labelRes)) },
                     )
@@ -341,6 +348,7 @@ private fun AppNavHost(
     ) {
         composable(TopLevelDestination.RECIPES.route) {
             RecipesScreen(
+                resetSignal = recipesTabTaps,
                 onRecipeClick = { navController.navigate(Routes.recipeDetail(it)) },
                 onOpenCamera = { navController.navigate(Routes.CAMERA) },
                 onCreateManually = { navController.navigate(Routes.reviewNew()) },

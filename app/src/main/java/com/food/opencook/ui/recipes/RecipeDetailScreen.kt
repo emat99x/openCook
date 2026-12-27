@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.recipes
 
+import com.food.opencook.data.local.entity.headingAt
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
@@ -699,7 +700,16 @@ private fun IngredientsSection(
         val factor = Numbers.scaleFor(baseServings, effectiveServings ?: (baseServings ?: 1))
         // A tap ticks an ingredient off — got it out, or used it — and a second tap undoes it.
         Column {
-            data.ingredients.sortedBy { it.position }.forEach { ing ->
+            val lines = data.ingredients.sortedBy { it.position }
+            lines.forEachIndexed { i, ing ->
+                lines.headingAt(i)?.let {
+                    Text(
+                        it,
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(top = if (i == 0) 0.dp else Spacing.md, bottom = Spacing.xs),
+                    )
+                }
                 val q = Numbers.scaleQuantity(ing.quantity, factor)
                 val done = ing.id in gathered
                 Row(

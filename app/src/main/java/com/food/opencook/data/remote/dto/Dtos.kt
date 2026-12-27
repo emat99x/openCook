@@ -238,6 +238,8 @@ data class IngredientDto(
     val quantity: Double? = null,
     val unit: String? = null,
     val name: String = "",
+    /** openCook extension: subheading the line is listed under. */
+    val openCookSection: String? = null,
     /** openCook's own ingredient row id — see [RecipeDto.identifier]. */
     val openCookId: String? = null,
 )

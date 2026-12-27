@@ -95,6 +95,7 @@ object RecipeMessageEncoder {
             out += FieldChange(d, ing.id, "position", int(ing.position))
             out += FieldChange(d, ing.id, "quantity", nullableDouble(ing.quantity))
             out += FieldChange(d, ing.id, "unit", str(ing.unit))
+            out += FieldChange(d, ing.id, "section", str(ing.section))
             out += FieldChange(d, ing.id, "name", str(ing.name))
         }
 

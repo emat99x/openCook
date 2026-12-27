@@ -61,7 +61,7 @@ fun RecipeDto.toMappedRecipe(
     val recipeId = identifier?.takeIf { it.isNotBlank() } ?: idFactory()
 
     val drafts = if (openCookIngredients.isNotEmpty()) {
-        openCookIngredients.map { IngredientDraft(it.quantity, it.unit, it.name, it.openCookId) }
+        openCookIngredients.map { IngredientDraft(it.quantity, it.unit, it.name, it.openCookId, it.openCookSection) }
     } else {
         // Fallback: flattened "recipeIngredient" strings have no structure.
         recipeIngredient.map { IngredientDraft(null, null, it, null) }
@@ -74,6 +74,7 @@ fun RecipeDto.toMappedRecipe(
             quantity = draft.quantity,
             unit = draft.unit,
             name = draft.name,
+            section = draft.section?.takeIf { it.isNotBlank() },
         )
     }
 
@@ -148,6 +149,7 @@ private data class IngredientDraft(
     val unit: String?,
     val name: String,
     val id: String? = null,
+    val section: String? = null,
 )
 
 private fun normalizeUnit(unit: String?): String? =
@@ -173,7 +175,7 @@ private fun dedupeIngredients(drafts: List<IngredientDraft>): List<IngredientDra
             continue
         }
         val index = out.indexOfFirst {
-            it.name.trim().lowercase() == key && normalizeUnit(it.unit) == normalizeUnit(draft.unit)
+            it.name.trim().lowercase() == key && it.section == draft.section && normalizeUnit(it.unit) == normalizeUnit(draft.unit)
         }
         if (index == -1) {
             out.add(draft)

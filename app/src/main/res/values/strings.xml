@@ -66,6 +66,8 @@
     <string name="review_instructions">Instructions</string>
     <string name="review_nutrition">Nutrition</string>
     <string name="review_notes">Notes</string>
+    <string name="review_add_subheading">Add subheading</string>
+    <string name="review_subheading">Subheading</string>
     <string name="review_add_ingredient">Add ingredient</string>
     <string name="review_add_step">Add step</string>
     <string name="review_paste_hint_ingredient">Ingredient — or paste a whole list</string>

@@ -228,6 +228,7 @@ class MessageApplier @Inject constructor(
                         quantity = MessageCodec.decodeNullableDouble(winning["quantity"]),
                         unit = str("unit"),
                         name = str("name") ?: "",
+                        section = str("section"),
                     ),
                 )
             }

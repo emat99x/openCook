@@ -65,6 +65,8 @@
     <string name="review_instructions">Zubereitung</string>
     <string name="review_nutrition">Nährwerte</string>
     <string name="review_notes">Notizen</string>
+    <string name="review_add_subheading">Unterüberschrift hinzufügen</string>
+    <string name="review_subheading">Unterüberschrift</string>
     <string name="review_add_ingredient">Zutat hinzufügen</string>
     <string name="review_add_step">Schritt hinzufügen</string>
     <string name="review_paste_hint_ingredient">Zutat – oder ganze Liste einfügen</string>

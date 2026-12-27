@@ -48,4 +48,10 @@ data class IngredientEntity(
     val quantity: Double?,
     val unit: String?,
     val name: String,
+    /** Subheading this line is listed under ("Dough", "Topping"); null = none. */
+    val section: String? = null,
 )
+
+/** The subheading to print above line [i] of an ordered ingredient list, or null for none. */
+fun List<IngredientEntity>.headingAt(i: Int): String? =
+    this[i].section?.takeIf { it != getOrNull(i - 1)?.section }

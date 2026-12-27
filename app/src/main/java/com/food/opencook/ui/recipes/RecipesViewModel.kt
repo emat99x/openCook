@@ -388,4 +388,11 @@ class RecipesViewModel @Inject constructor(
     }
 
     fun clearFilters() { _filters.value = RecipeFilters() }
+
+    /** Back to the start of the tab: no search, no filters, no open folder, no selection. */
+    fun resetView() {
+        _query.value = ""
+        clearFilters()
+        closeFolder()
+    }
 }

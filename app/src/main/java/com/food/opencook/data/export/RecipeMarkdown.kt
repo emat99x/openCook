@@ -18,6 +18,7 @@
 
 package com.food.opencook.data.export
 
+import com.food.opencook.data.local.entity.headingAt
 import com.food.opencook.data.backup.RecipeDtoEncoder
 import com.food.opencook.data.local.relation.RecipeWithDetails
 import com.food.opencook.util.DurationFormat
@@ -148,7 +149,11 @@ object RecipeMarkdown {
             ?.let { labels.ingredientsForTemplate.format(it) }
             ?: labels.ingredients
         return "## $heading\n\n" +
-            ingredients.joinToString("\n") { ingredientLine(it.quantity, it.unit, it.name) }
+            ingredients.mapIndexed { i, it ->
+                val line = ingredientLine(it.quantity, it.unit, it.name)
+                val heading = ingredients.headingAt(i) ?: return@mapIndexed line
+                (if (i > 0) "\n" else "") + "### $heading\n\n" + line
+            }.joinToString("\n")
     }
 
     /** "- **250 g** Mehl" — the amount in bold, cookbook-style, so it pops while cooking. */

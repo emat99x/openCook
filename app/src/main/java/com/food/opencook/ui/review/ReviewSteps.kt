@@ -43,6 +43,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.DragHandle
 import androidx.compose.material.icons.outlined.PhotoCamera
 import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.Remove
@@ -509,8 +510,20 @@ fun IngredientsStep(
         addLabel = stringResource(R.string.review_add_ingredient),
         onAdd = { viewModel.addIngredient(index) },
         onMove = { from, to -> viewModel.moveIngredient(index, from, to) },
+        extraLabel = stringResource(R.string.review_add_subheading),
+        onExtra = { viewModel.addSubheading(index) },
     ) { i, ingredient, modifier, fieldModifier ->
-        IngredientCard(
+        if (ingredient.isHeading) SubheadingCard(
+            title = ingredient.name,
+            modifier = modifier,
+            fieldModifier = fieldModifier,
+            onChange = { v ->
+                viewModel.updateRecipe(index) {
+                    it.copy(ingredients = it.ingredients.mapIndexed { j, ing -> if (j == i) ing.copy(name = v) else ing })
+                }
+            },
+            onRemove = { viewModel.removeIngredient(index, i) },
+        ) else IngredientCard(
             ingredient = ingredient,
             modifier = modifier,
             fieldModifier = fieldModifier,
@@ -523,6 +536,37 @@ fun IngredientsStep(
             onApplySuggestion = { viewModel.applySuggestion(index, i) },
             onRemove = { viewModel.removeIngredient(index, i) },
         )
+    }
+}
+
+/** A subheading in the ingredient editor. Dragged like any row; what follows it belongs to it. */
+@Composable
+private fun SubheadingCard(
+    title: String,
+    modifier: Modifier,
+    fieldModifier: Modifier,
+    onChange: (String) -> Unit,
+    onRemove: () -> Unit,
+) {
+    Card(
+        modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+    ) {
+        Row(Modifier.padding(Spacing.md), verticalAlignment = Alignment.CenterVertically) {
+            // Also the free area to long-press for dragging.
+            Icon(Icons.Outlined.DragHandle, contentDescription = null, modifier = Modifier.padding(end = Spacing.sm))
+            OutlinedTextField(
+                value = title,
+                onValueChange = { onChange(it.replace("\n", " ")) },
+                label = { Text(stringResource(R.string.review_subheading)) },
+                singleLine = true,
+                modifier = Modifier.weight(1f).then(fieldModifier),
+            )
+            Spacer(Modifier.width(Spacing.xs))
+            IconButton(onClick = onRemove) {
+                Icon(Icons.Outlined.Delete, contentDescription = stringResource(R.string.review_remove))
+            }
+        }
     }
 }
 
@@ -991,7 +1035,7 @@ fun SummaryStep(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        if (recipe.ingredients.any { it.name.isNotBlank() }) {
+        if (recipe.ingredients.any { !it.isHeading && it.name.isNotBlank() }) {
             Spacer(Modifier.height(Spacing.md))
             HorizontalDivider()
             Text(
@@ -1000,7 +1044,8 @@ fun SummaryStep(
                 modifier = Modifier.padding(top = Spacing.sm),
             )
             recipe.ingredients.filter { it.name.isNotBlank() }.forEach { ing ->
-                Text("• ${listOf(ing.quantity, ing.unit, ing.name).filter { it.isNotBlank() }.joinToString(" ")}")
+                if (ing.isHeading) Text(ing.name, style = MaterialTheme.typography.titleSmall)
+                else Text("• ${listOf(ing.quantity, ing.unit, ing.name).filter { it.isNotBlank() }.joinToString(" ")}")
             }
         }
         if (recipe.instructions.any { it.text.isNotBlank() }) {
@@ -1047,6 +1092,8 @@ private fun <T> ReorderableCardList(
     addLabel: String,
     onAdd: () -> Unit,
     onMove: (from: Int, to: Int) -> Unit,
+    extraLabel: String? = null,
+    onExtra: () -> Unit = {},
     card: @Composable (i: Int, item: T, modifier: Modifier, fieldModifier: Modifier) -> Unit,
 ) {
     val listState = rememberLazyListState()
@@ -1103,6 +1150,12 @@ private fun <T> ReorderableCardList(
             Icon(Icons.Outlined.Add, contentDescription = null)
             Spacer(Modifier.width(Spacing.xs))
             Text(addLabel)
+        }
+        if (extraLabel != null) {
+            TextButton(
+                onClick = onExtra,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.screen),
+            ) { Text(extraLabel) }
         }
     }
 }
