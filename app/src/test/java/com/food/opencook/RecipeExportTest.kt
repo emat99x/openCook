@@ -268,7 +268,7 @@ class RecipeExportTest {
 
     @Test
     fun messageScalesToTheChosenServings() {
-        val text = MessageText.recipe(sample(), servings = 2, labels = messageLabels)
+        val text = MessageText.recipe(sample(), servings = 2.0, labels = messageLabels)
         assertTrue(text, text.contains("2 Portionen"))
         assertTrue(text, text.contains("- 125 g Mehl"))
         assertTrue(text, text.contains("- 1.5 Eier"))
