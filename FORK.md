@@ -20,4 +20,7 @@ into `strings_fork.xml`; touch upstream files only where a call or a field has t
 - **Sync and backup fields** `servingsUnit`, `section`, `servingsExact` and the oven fields, if upstream changes the formats.
 - **Removed on purpose:** the dev launcher icon in `app/src/debug/res`, the recipe language
   row in the household settings (now under Appearance).
+- **Version.** Raise `baseVersionName` for every normal release; pre-releases then count from 1 again.
+- **Source field.** `recipes.sourceUrl` holds free text or a web address (`openCookSource` in
+  exports for text).
 - **Application id** `com.food.opencook.emat99x`, so the fork installs next to the original.

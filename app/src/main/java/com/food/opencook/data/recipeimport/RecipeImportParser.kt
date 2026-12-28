@@ -139,6 +139,7 @@ object RecipeImportParser {
             nutrition = extractNutrition(obj),
             cookbook = extractCookbook(obj),
             url = extractPageUrl(obj),
+            openCookSource = obj.firstString("openCookSource"),
             openCookLastCookedAt = obj.firstString("openCookLastCookedAt"),
             openCookCreatedAt = obj.firstString("openCookCreatedAt")?.toLongOrNull(),
             openCookUpdatedAt = obj.firstString("openCookUpdatedAt")?.toLongOrNull(),

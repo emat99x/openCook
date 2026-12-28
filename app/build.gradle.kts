@@ -25,12 +25,15 @@ val sharedDebugKeystore: File? = run {
 }
 
 // CI passes its run number (BUILD_NUMBER) and whether this is a normal release
-// (OPENCOOK_RELEASE). Pre-releases are versioned "<release>-dev(<build number>)".
-val baseVersionName = "0.5.1"
+// (OPENCOOK_RELEASE). Pre-releases are versioned "<release>-dev(<number>)".
+val baseVersionName = "0.5.2"
 val buildNumber = providers.environmentVariable("BUILD_NUMBER").orNull?.toIntOrNull()
 val isNormalRelease = providers.environmentVariable("OPENCOOK_RELEASE").orNull == "true"
+// Pre-releases count from 1 again after each normal release; CI works the number out.
+// (versionCode stays the ever-increasing build number.)
+val devNumber = providers.environmentVariable("OPENCOOK_DEV_NUMBER").orNull?.toIntOrNull() ?: buildNumber
 val devVersionSuffix =
-    if (isNormalRelease) "" else "-dev" + (buildNumber?.let { "($it)" } ?: "")
+    if (isNormalRelease) "" else "-dev" + (devNumber?.let { "($it)" } ?: "")
 
 android {
     namespace = "com.food.opencook"

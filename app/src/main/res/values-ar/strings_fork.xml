@@ -33,4 +33,7 @@
     <string name="recipe_export_pdf_title">PDF</string>
     <string name="recipe_export_pdf_desc">للطباعة أو المشاركة: المكونات والتفاصيل مع الصورة</string>
     <string name="recipe_print">طباعة</string>
+    <string name="review_source">المصدر</string>
+    <string name="review_source_hint">مثلاً الجدة أو رابط</string>
+    <string name="recipe_source">المصدر: %1$s</string>
 </resources>

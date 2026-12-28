@@ -170,6 +170,7 @@ import com.food.opencook.util.Numbers
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 import com.food.opencook.util.SourceLink
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.ui.platform.LocalUriHandler
 
@@ -482,6 +483,7 @@ fun RecipeDetailScreen(
             instructions = stringResource(R.string.review_instructions),
             servingsTemplate = stringResource(R.string.wizard_summary_servings),
             ovenModeNames = OvenMode.entries.associate { it.key to stringResource(it.label) },
+            sourceTemplate = stringResource(R.string.recipe_source),
         )
         ExportSheet(
             onDismiss = { showExportSheet = false },
@@ -1031,7 +1033,11 @@ private fun RecipeMeta(data: RecipeWithDetails, cookedCount: Int = 0) {
     ) {
         servings?.let { MetaItem(Icons.Outlined.Group, it) }
         r.cookbook?.takeIf { it.isNotBlank() }?.let { MetaItem(Icons.AutoMirrored.Outlined.MenuBook, it) }
-        r.sourceUrl?.let { url -> SourceLink.host(url)?.let { SourceLinkItem(url, it) } }
+        r.sourceUrl?.takeIf { it.isNotBlank() }?.let { source ->
+            val host = SourceLink.host(source)
+            if (host != null) SourceLinkItem(source, host)
+            else MetaItem(Icons.Outlined.Info, stringResource(R.string.recipe_source, source))
+        }
         times?.let { MetaItem(Icons.Outlined.Schedule, it) }
         oven?.let { MetaItem(Icons.Outlined.Thermostat, it) }
         r.lastCookedAt?.let { lastCookedLabel(it) }?.let { recency ->

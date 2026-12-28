@@ -26,6 +26,7 @@ import com.food.opencook.data.local.relation.RecipeWithDetails
 import com.food.opencook.util.DurationFormat
 import com.food.opencook.util.Numbers
 import com.food.opencook.util.ServingsUnit
+import com.food.opencook.util.SourceLink
 
 /**
  * A recipe or the shopping list as a plain chat message — what someone would type into
@@ -47,6 +48,8 @@ object MessageText {
         val servingsTemplate: String,
         /** OvenMode key → localized name. */
         val ovenModeNames: Map<String, String> = emptyMap(),
+        /** "Source: %1\$s", for a source that is not a web address. */
+        val sourceTemplate: String = "Source: %1\$s",
     )
 
     /**
@@ -84,7 +87,9 @@ object MessageText {
             blocks += bold(labels.instructions) + "\n" +
                 steps.mapIndexed { i, step -> "${i + 1}. ${step.text.trim()}" }.joinToString("\n")
         }
-        r.sourceUrl?.takeIf { it.isNotBlank() }?.let { blocks += it }
+        r.sourceUrl?.takeIf { it.isNotBlank() }?.let {
+            blocks += if (SourceLink.isWebUrl(it)) it else labels.sourceTemplate.format(it)
+        }
         return blocks.joinToString("\n\n")
     }
 

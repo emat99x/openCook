@@ -4,6 +4,13 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [emat99x/openCook](https://github.com/emat99x/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
+## 0.5.2 – 2026-12-28
+
+### Changed
+- "Link to recipe" is now "Source": free text such as "Grandma", or a web address, which is
+  shown as a link (also clickable in the PDF).
+- Pre-release numbers start at 1 again after every normal release.
+
 ## 0.5.1-dev(14) – 2026-12-28
 
 ### Added

@@ -46,6 +46,16 @@ jobs:
           printf '%s' "$DEBUG_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/debug.keystore"
           echo "debug.keystore=$RUNNER_TEMP/debug.keystore" >> local.properties
 
+      # openCook fork: next number after the highest pre-release of the current version.
+      - name: Pre-release number
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BASE=$(sed -n 's/^val baseVersionName = "\(.*\)"/\1/p' app/build.gradle.kts)
+          TAGS=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name')
+          LAST=$(echo "$TAGS" | awk -v p="$BASE-dev(" 'index($0,p)==1{n=substr($0,length(p)+1)+0; if(n>m)m=n} END{print m+0}')
+          echo "OPENCOOK_DEV_NUMBER=$((LAST+1))" >> "$GITHUB_ENV"
+
       - name: Build APK
         run: ./gradlew assembleDebug
 

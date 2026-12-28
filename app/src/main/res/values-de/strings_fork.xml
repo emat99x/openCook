@@ -40,4 +40,7 @@
     <string name="recipe_export_pdf_title">PDF</string>
     <string name="recipe_export_pdf_desc">Zum Drucken oder Weitergeben: Zutaten und Angaben mit Foto</string>
     <string name="recipe_print">Drucken</string>
+    <string name="review_source">Quelle</string>
+    <string name="review_source_hint">z. B. Oma oder ein Link</string>
+    <string name="recipe_source">Quelle: %1$s</string>
 </resources>

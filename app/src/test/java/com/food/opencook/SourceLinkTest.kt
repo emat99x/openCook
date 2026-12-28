@@ -53,15 +53,13 @@ class SourceLinkTest {
     }
 
     @Test
-    fun `only a real web address passes the editor`() {
-        assertTrue(SourceLink.isValidInput(""))
-        assertTrue(SourceLink.isValidInput(null))
-        assertTrue(SourceLink.isValidInput("youtube.com/watch?v=x"))
-        assertTrue(SourceLink.isValidInput("https://www.instagram.com/reel/x/"))
-        assertFalse(SourceLink.isValidInput("Oma"))
-        assertFalse(SourceLink.isValidInput("@kochkanal"))
-        assertFalse(SourceLink.isValidInput("my grandma"))
-        assertFalse(SourceLink.isValidInput("ftp://example.org"))
+    fun `free text stays as typed and only web addresses get a scheme`() {
+        assertTrue(SourceLink.isValidInput("Oma"))
+        listOf("Oma", "@kochkanal", "my grandma", "Kochbuch S.12", "ftp://example.org").forEach {
+            assertEquals(it, SourceLink.normalize(it))
+            assertFalse(SourceLink.isWebUrl(SourceLink.normalize(it)))
+        }
+        assertEquals("https://youtube.com/watch?v=x", SourceLink.normalize("youtube.com/watch?v=x"))
     }
 
     @Test

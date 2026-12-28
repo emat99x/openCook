@@ -5,6 +5,7 @@
 package com.food.opencook
 
 import com.food.opencook.data.backup.BackupReader
+import com.food.opencook.data.export.PdfLinks
 import com.food.opencook.data.export.RecipeArchive
 import com.food.opencook.data.backup.RecipeDtoEncoder
 import com.food.opencook.data.local.entity.IngredientEntity
@@ -35,7 +36,7 @@ class ForkBackupTest {
             id = "r1", name = "Kuchen", description = null, recipeYield = null, servings = 3,
             servingsUnit = "Stück", servingsExact = 2.5, ovenTemperature = 180, ovenMode = "top_bottom",
             category = null, notes = null, tags = null, prepTime = "PT1H15M", cookTime = "PT40M",
-            totalTime = null, sourcePhotoId = null, householdId = null, createdAt = 1, updatedAt = 2,
+            totalTime = null, sourceUrl = "Omas Kochbuch", sourcePhotoId = null, householdId = null, createdAt = 1, updatedAt = 2,
         ),
         ingredients = listOf(
             IngredientEntity("i1", "r1", 0, 2.5, "g", "Mehl", section = "Teig"),
@@ -67,6 +68,7 @@ class ForkBackupTest {
         assertEquals(e.ovenMode, a.ovenMode)
         assertEquals(e.prepTime, a.prepTime)
         assertEquals(e.cookTime, a.cookTime)
+        assertEquals(e.sourceUrl, a.sourceUrl)
         assertEquals(expected.ingredients.map { it.section }, actual.ingredients.map { it.section })
         assertEquals(expected.ingredients.map { it.quantity }, actual.ingredients.map { it.quantity })
     }
@@ -118,6 +120,29 @@ class ForkBackupTest {
             listOf(e.description, e.notes, e.tags, e.mealTypes, e.category, e.cookbook, e.lastCookedAt, e.sourceUrl),
             listOf(a.description, a.notes, a.tags, a.mealTypes, a.category, a.cookbook, a.lastCookedAt, a.sourceUrl),
         )
+    }
+
+    @Test
+    fun onlyWebAddressesAreWrittenAsSchemaOrgUrl() {
+        val text = RecipeDtoEncoder.encode(full, null)
+        assertNull(text.url)
+        assertEquals("Omas Kochbuch", text.openCookSource)
+        val web = full.copy(recipe = full.recipe.copy(sourceUrl = "https://example.org/r"))
+        val dto = RecipeDtoEncoder.encode(web, null)
+        assertEquals("https://example.org/r", dto.url)
+        assertNull(dto.openCookSource)
+    }
+
+    /** The expected file was checked with a PDF library; the input is real Skia output. */
+    @Test
+    fun pdfSourceLinkIsAddedAsAnnotation() {
+        fun load(name: String) = javaClass.classLoader!!.getResourceAsStream(name)!!.readBytes()
+        val input = load("skia-two-pages.pdf")
+        val out = PdfLinks.add(input, "https://example.org/a(1)", listOf(PdfLinks.Area(1, 42f, 700f, 200f, 712f)), 842)
+        assertArrayEquals(load("skia-two-pages-linked.pdf"), out)
+        // Anything unexpected leaves the file as it was.
+        val junk = "not a pdf".toByteArray()
+        assertArrayEquals(junk, PdfLinks.add(junk, "https://example.org", listOf(PdfLinks.Area(0, 0f, 0f, 1f, 1f)), 842))
     }
 
     @Test

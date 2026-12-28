@@ -64,6 +64,7 @@ data class MarkdownLabels(
     val oven: String = "Oven",
     /** OvenMode key → localized name. */
     val ovenModeNames: Map<String, String> = emptyMap(),
+    val sourceTemplate: String = "Source: %1\$s",
 )
 
 /**
@@ -226,7 +227,9 @@ object RecipeMarkdown {
         val parts = listOfNotNull(
             details.recipe.cookbook?.takeIf { it.isNotBlank() }?.let { labels.fromCookbookTemplate.format(it) },
             // The original page as a Markdown link, named by its site: "[chefkoch.de](https://…)".
-            details.recipe.sourceUrl?.let { url -> SourceLink.host(url)?.let { "[$it]($url)" } },
+            details.recipe.sourceUrl?.takeIf { it.isNotBlank() }?.let { source ->
+                SourceLink.host(source)?.let { "[$it]($source)" } ?: labels.sourceTemplate.format(source)
+            },
             exportDate?.let { labels.exportedTemplate.format(it) },
         )
         if (parts.isEmpty()) return null

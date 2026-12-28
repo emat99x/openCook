@@ -117,7 +117,8 @@ fun RecipeDto.toMappedRecipe(
             tags = openCookTags.filter { it.isNotBlank() }.takeIf { it.isNotEmpty() }?.joinToString("\n"),
             lastCookedAt = openCookLastCookedAt?.takeIf { it.isNotBlank() },
             cookbook = cookbook?.takeIf { it.isNotBlank() },
-            sourceUrl = url?.trim()?.takeIf { SourceLink.isWebUrl(it) },
+            sourceUrl = openCookSource?.trim()?.takeIf { it.isNotEmpty() }
+                ?: url?.trim()?.takeIf { SourceLink.isWebUrl(it) },
             prepTime = prepTime,
             cookTime = cookTime,
             totalTime = totalTime,

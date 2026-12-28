@@ -19,7 +19,7 @@ package com.food.opencook.util
 
 import java.net.URI
 
-/** A recipe's source page (RecipeEntity.sourceUrl): which addresses count, and how to show one. */
+/** A recipe's source (RecipeEntity.sourceUrl): free text or a web address, and which of those to link. */
 object SourceLink {
 
     /** An http(s) address with a host — the only kind worth offering as a link. */
@@ -33,15 +33,19 @@ object SourceLink {
         return uri.host?.lowercase()?.removePrefix("www.")?.takeIf { it.isNotBlank() }
     }
 
-    /** A link as typed in the editor, ready to store: blank → null, and a bare
-     *  "chefkoch.de/…" gets "https://" so it opens like any imported link. */
-    fun normalize(url: String?): String? {
-        val trimmed = url?.trim().takeUnless { it.isNullOrEmpty() } ?: return null
-        return if ("://" in trimmed) trimmed else "https://$trimmed"
+    /**
+     * The source as typed in the editor, ready to store: blank → null, a bare "chefkoch.de/…"
+     * gets "https://" so it opens like any imported link, anything else ("Grandma") stays as typed.
+     */
+    fun normalize(input: String?): String? {
+        val trimmed = input?.trim().takeUnless { it.isNullOrEmpty() } ?: return null
+        if ("://" in trimmed || trimmed.any(Char::isWhitespace) || trimmed.startsWith("@")) return trimmed
+        val domain = host("https://$trimmed")?.let { DOMAIN.containsMatchIn(it) } == true
+        return if (domain) "https://$trimmed" else trimmed
     }
 
-    /** Whether the editor may store [input]: empty, or a real web address with a domain.
-     *  "Grandma" or "@cookingchannel" would otherwise turn into a dead "https://grandma". */
-    fun isValidInput(input: String?): Boolean =
-        input.isNullOrBlank() || host(normalize(input))?.contains('.') == true
+    /** openCook fork: the source is free text, so the editor accepts anything. */
+    fun isValidInput(@Suppress("UNUSED_PARAMETER") input: String?): Boolean = true
+
+    private val DOMAIN = Regex("""\.\p{L}{2,}$""")
 }

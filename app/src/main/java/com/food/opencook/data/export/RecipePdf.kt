@@ -20,6 +20,7 @@ import com.food.opencook.util.DurationFormat
 import com.food.opencook.util.OvenText
 import com.food.opencook.util.Portions
 import com.food.opencook.util.ServingsUnit
+import com.food.opencook.util.SourceLink
 import com.food.opencook.util.portions
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -47,6 +48,7 @@ object RecipePdf {
     private val bodyStyle = style(11f)
     private val italicStyle = style(11f, italic = true)
     private val smallStyle = style(9f, color = Color.DKGRAY)
+    private val linkStyle = style(9f, color = Color.rgb(0x1A, 0x57, 0xB0)).apply { isUnderlineText = true }
 
     private fun style(size: Float, bold: Boolean = false, italic: Boolean = false, color: Int = Color.BLACK) =
         TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -143,14 +145,22 @@ object RecipePdf {
                 pages.text(it.trim(), bodyStyle, CONTENT_WIDTH)
             }
 
-            val source = listOfNotNull(
-                r.cookbook?.takeIf { it.isNotBlank() }?.let { labels.fromCookbookTemplate.format(it) },
-                r.sourceUrl,
-            )
-            if (source.isNotEmpty()) pages.text(source.joinToString(" · "), smallStyle, CONTENT_WIDTH, before = 16f)
+            pages.gap(12f)
+            r.cookbook?.takeIf { it.isNotBlank() }
+                ?.let { pages.text(labels.fromCookbookTemplate.format(it), smallStyle, CONTENT_WIDTH, before = 4f) }
+            val areas = mutableListOf<PdfLinks.Area>()
+            val source = r.sourceUrl?.takeIf { it.isNotBlank() }
+            val link = source?.takeIf { SourceLink.isWebUrl(it) }
+            if (link != null) {
+                pages.text(labels.sourceTemplate.format("").trim(), smallStyle, CONTENT_WIDTH, before = 4f, keep = 30f)
+                pages.text(link, linkStyle, CONTENT_WIDTH, areas = areas)
+            } else if (source != null) {
+                pages.text(labels.sourceTemplate.format(source), smallStyle, CONTENT_WIDTH, before = 4f)
+            }
 
             pages.finish()
-            return ByteArrayOutputStream().also(document::writeTo).toByteArray()
+            val pdf = ByteArrayOutputStream().also(document::writeTo).toByteArray()
+            return if (link == null) pdf else PdfLinks.add(pdf, link, areas, PAGE_HEIGHT)
         } finally {
             document.close()
         }
@@ -208,16 +218,23 @@ object RecipePdf {
         }
 
         /** [keep] is the room that must be left below, so a heading is not stranded. */
-        fun text(text: String, paint: TextPaint, width: Float, before: Float = 0f, keep: Float = 0f) {
+        fun text(
+            text: String,
+            paint: TextPaint,
+            width: Float,
+            before: Float = 0f,
+            keep: Float = 0f,
+            areas: MutableList<PdfLinks.Area>? = null,
+        ) {
             y += before
             if (keep > 0 && y + keep > PAGE_HEIGHT - MARGIN) turn()
-            lines(layout(text, paint, width), MARGIN)
+            lines(layout(text, paint, width), MARGIN, areas)
         }
 
         private fun layout(text: String, paint: TextPaint, width: Float): StaticLayout =
             StaticLayout.Builder.obtain(text, 0, text.length, paint, width.toInt()).build()
 
-        private fun lines(layout: StaticLayout, x: Float) {
+        private fun lines(layout: StaticLayout, x: Float, areas: MutableList<PdfLinks.Area>? = null) {
             for (i in 0 until layout.lineCount) {
                 val top = layout.getLineTop(i)
                 val height = layout.getLineBottom(i) - top
@@ -227,6 +244,8 @@ object RecipePdf {
                 canvas.clipRect(0, top, layout.width, top + height)
                 layout.draw(canvas)
                 canvas.restore()
+                // Where this line ended up, so that it can be made clickable.
+                areas?.add(PdfLinks.Area(number - 1, x + layout.getLineLeft(i), y, x + layout.getLineRight(i), y + height))
                 y += height
             }
         }

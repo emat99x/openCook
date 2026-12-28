@@ -18,6 +18,7 @@
 
 package com.food.opencook.data.backup
 
+import com.food.opencook.util.SourceLink
 import com.food.opencook.data.local.relation.RecipeWithDetails
 import com.food.opencook.data.remote.dto.HowToStepDto
 import com.food.opencook.data.remote.dto.IngredientDto
@@ -82,7 +83,9 @@ object RecipeDtoEncoder {
                 )
             },
             cookbook = r.cookbook,
-            url = r.sourceUrl,
+            // schema.org `url` is for web addresses only; a source such as "Grandma" has its own key.
+            url = r.sourceUrl?.takeIf { SourceLink.isWebUrl(it) },
+            openCookSource = r.sourceUrl?.takeUnless { it.isBlank() || SourceLink.isWebUrl(it) },
             openCookLastCookedAt = r.lastCookedAt,
             openCookCreatedAt = r.createdAt,
             openCookUpdatedAt = r.updatedAt,
