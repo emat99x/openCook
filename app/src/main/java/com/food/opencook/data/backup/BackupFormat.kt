@@ -50,6 +50,7 @@ object BackupFormat {
     const val MEALPLAN = "mealplan.json"
     const val GROCERY_OVERRIDES = "grocery_overrides.json"
     const val INGREDIENT_LINKS = "ingredient_links.json"
+    const val FOLDER_ICONS = "folder_icons.json"
     const val IMAGES_DIR = "images/"
 
     const val MIME = "application/zip"
@@ -60,7 +61,7 @@ object BackupFormat {
     const val MAX_TOTAL_BYTES = 4L * 1024 * 1024 * 1024
 
     private val IMAGE_ENTRY = Regex("""^images/[A-Za-z0-9._-]{1,80}\.jpg$""")
-    private val JSON_ENTRY = Regex("""^(manifest|recipes|shopping|pantry|mealplan|grocery_overrides|ingredient_links)\.json$""")
+    private val JSON_ENTRY = Regex("""^(manifest|recipes|shopping|pantry|mealplan|grocery_overrides|ingredient_links|folder_icons)\.json$""")
 
     /**
      * Whether [name] is an entry we are willing to read. Rejects path traversal

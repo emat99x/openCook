@@ -22,6 +22,7 @@ import androidx.compose.material.icons.outlined.Thermostat
 import com.food.opencook.util.OvenText
 import com.food.opencook.util.OvenMode
 import com.food.opencook.util.Portions
+import com.food.opencook.util.ServingsUnit
 import com.food.opencook.util.portions
 import com.food.opencook.data.local.entity.headingAt
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -726,7 +727,7 @@ private fun IngredientsSection(
         if (baseServings != null && baseServings > 0 && effectiveServings != null) {
             PortionScaler(
                 value = effectiveServings,
-                unit = data.recipe.servingsUnit ?: stringResource(R.string.settings_household_size_label),
+                unit = ServingsUnit.custom(data.recipe.servingsUnit) ?: stringResource(R.string.review_servings),
                 onChange = onServings,
             )
         }
@@ -1016,10 +1017,7 @@ private fun LimitedChips(
 private fun RecipeMeta(data: RecipeWithDetails, cookedCount: Int = 0) {
     val r = data.recipe
     val defaultTemplate = stringResource(R.string.wizard_summary_servings)
-    val portions = r.portions?.let(Portions::format)
-    val servings = portions?.takeIf { r.servingsUnit != null }?.let { "$it ${r.servingsUnit}" }
-        ?: r.recipeYield
-        ?: portions?.let { defaultTemplate.format(it) }
+    val servings = ServingsUnit.describe(r.portions, r.servingsUnit, r.recipeYield, defaultTemplate)
     val oven = OvenText.format(r.ovenTemperature, OvenMode.fromKey(r.ovenMode)?.let { stringResource(it.label) })
     val times = listOfNotNull(
         r.prepTime?.let { DurationFormat.toHuman(it) }?.takeIf { it.isNotBlank() }

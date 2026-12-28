@@ -23,6 +23,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.food.opencook.data.local.relation.RecipeListItem
 import com.food.opencook.data.local.relation.RecipeSummary
+import com.food.opencook.data.settings.FolderIconStore
 import com.food.opencook.data.settings.SettingsRepository
 import com.food.opencook.repository.PantryRepository
 import com.food.opencook.repository.RecipeRepository
@@ -184,6 +185,7 @@ class RecipesViewModel @Inject constructor(
     private val repository: RecipeRepository,
     pantryRepository: PantryRepository,
     private val settings: SettingsRepository,
+    private val folderIconStore: FolderIconStore,
 ) : ViewModel() {
 
     /** Pantry contents, lowercased — feeds the "cookable now" filter. */
@@ -290,7 +292,32 @@ class RecipesViewModel @Inject constructor(
     fun renameFolder(key: String, newName: String) {
         if (key == RecipeFolders.NONE || newName.isBlank()) return
         val ids = all.value.filter { RecipeFolders.keyOf(it.recipe.cookbook) == key }.map { it.recipe.id }
-        viewModelScope.launch { repository.setCookbook(ids, newName) }
+        viewModelScope.launch {
+            repository.setCookbook(ids, newName)
+            folderIconStore.move(key, newName.trim())
+        }
+    }
+
+    /** Symbol key per collection name. */
+    val folderIcons: StateFlow<Map<String, String>> = folderIconStore.icons
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
+
+    fun setFolderIcon(key: String, icon: String?) {
+        viewModelScope.launch { folderIconStore.set(key, icon) }
+    }
+
+    /** Everything in the folders [keys], whatever search and filters hide. */
+    fun recipeIdsInFolders(keys: Collection<String>): Set<String> = all.value
+        .filter { RecipeFolders.keyOf(it.recipe.cookbook) in keys }
+        .mapTo(HashSet()) { it.recipe.id }
+
+    /** Delete the folders [keys] with all their recipes. */
+    fun deleteFolders(keys: Set<String>) {
+        val ids = recipeIdsInFolders(keys - RecipeFolders.NONE)
+        viewModelScope.launch {
+            repository.deleteRecipes(ids)
+            folderIconStore.remove(keys)
+        }
     }
 
     fun closeFolder() {

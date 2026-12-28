@@ -28,6 +28,8 @@ import com.food.opencook.data.local.dao.RecipeDao
 import com.food.opencook.data.local.dao.ShoppingDao
 import com.food.opencook.data.local.relation.RecipeWithDetails
 import com.food.opencook.data.remote.dto.RecipeDto
+import com.food.opencook.data.settings.FolderIconMap
+import com.food.opencook.data.settings.FolderIconStore
 import com.food.opencook.data.settings.SettingsRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
@@ -68,6 +70,7 @@ class BackupWriter @Inject constructor(
     private val ingredientLinkDao: IngredientLinkDao,
     private val settings: SettingsRepository,
     private val json: Json,
+    private val folderIcons: FolderIconStore,
 ) {
 
     suspend fun write(
@@ -170,6 +173,9 @@ class BackupWriter @Inject constructor(
                     IngredientLinksBackup(items = links.map { it.toBackup() }),
                 )
             }
+
+            val icons = folderIcons.all()
+            if (icons.isNotEmpty()) zip.entry(BackupFormat.FOLDER_ICONS) { FolderIconMap.encode(icons) }
 
             val manifest = BackupManifest(
                 createdAt = isoNow(),

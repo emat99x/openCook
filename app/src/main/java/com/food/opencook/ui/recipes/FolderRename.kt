@@ -18,6 +18,22 @@
 
 package com.food.opencook.ui.recipes
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.material.icons.outlined.Category
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
@@ -39,29 +55,119 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextOverflow
 import com.food.opencook.R
 
-/** Replaces the top bar while a collection folder is marked. */
+/**
+ * Replaces the top bar while collection folders are marked. [name] is the only marked folder,
+ * or null when there are several: renaming and choosing a symbol need exactly one.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun FolderTopBar(name: String, onClose: () -> Unit, onRename: () -> Unit) {
+internal fun FolderTopBar(
+    name: String?,
+    count: Int,
+    onClose: () -> Unit,
+    onIcon: () -> Unit,
+    onRename: () -> Unit,
+    onDelete: () -> Unit,
+    shareAction: @Composable () -> Unit,
+) {
     TopAppBar(
-        title = { Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        title = {
+            Text(
+                name ?: stringResource(R.string.folders_marked, count),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        },
         navigationIcon = {
             IconButton(onClick = onClose) {
                 Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.recipes_folder_unmark))
             }
         },
         actions = {
-            IconButton(onClick = onRename) {
-                Icon(Icons.Outlined.Edit, contentDescription = stringResource(R.string.recipes_folder_rename))
+            if (name != null) {
+                IconButton(onClick = onIcon) {
+                    Icon(Icons.Outlined.Category, contentDescription = stringResource(R.string.folder_icon))
+                }
+                IconButton(onClick = onRename) {
+                    Icon(Icons.Outlined.Edit, contentDescription = stringResource(R.string.recipes_folder_rename))
+                }
+            }
+            shareAction()
+            IconButton(onClick = onDelete) {
+                Icon(Icons.Outlined.Delete, contentDescription = stringResource(R.string.folder_delete))
             }
         },
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         ),
+    )
+}
+
+/** Deleting folders takes their recipes with them, so it is asked for once more. */
+@Composable
+internal fun DeleteFoldersDialog(folders: Int, recipes: Int, onDelete: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.folder_delete_title)) },
+        text = { Text(stringResource(R.string.folder_delete_text, folders, recipes)) },
+        confirmButton = {
+            TextButton(onClick = onDelete) {
+                Text(stringResource(R.string.folder_delete_confirm), color = MaterialTheme.colorScheme.error)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.processing_cancel)) }
+        },
+    )
+}
+
+/** Grid of symbols for one folder; a tap picks and closes. */
+@Composable
+internal fun FolderIconDialog(selected: String?, onPick: (String?) -> Unit, onDismiss: () -> Unit) {
+    // The plain folder first: it is what a folder without a choice shows.
+    val choices: List<FolderSymbol?> = listOf<FolderSymbol?>(null) + FOLDER_SYMBOLS
+    val current = selected?.takeIf { key -> FOLDER_SYMBOLS.any { it.key == key } }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.folder_icon)) },
+        text = {
+            LazyVerticalGrid(
+                columns = GridCells.Adaptive(56.dp),
+                modifier = Modifier.heightIn(max = 360.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                items(choices) { symbol ->
+                    val picked = symbol?.key == current
+                    Box(
+                        Modifier
+                            .aspectRatio(1f)
+                            .clip(MaterialTheme.shapes.medium)
+                            .background(
+                                if (picked) MaterialTheme.colorScheme.primaryContainer
+                                else MaterialTheme.colorScheme.surfaceContainerHighest,
+                            )
+                            .selectable(selected = picked, onClick = { onPick(symbol?.key) }),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            symbol?.icon ?: Icons.Outlined.Folder,
+                            contentDescription = stringResource(symbol?.label ?: R.string.folder_icon_default),
+                            tint = if (picked) MaterialTheme.colorScheme.onPrimaryContainer
+                            else MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(32.dp),
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = {},
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.processing_cancel)) }
+        },
     )
 }
 

@@ -127,7 +127,7 @@ object RecipeMarkdown {
             ?: r.recipeYield?.takeIf { it.isNotBlank() }
         val pairs = listOfNotNull(
             r.category?.takeIf { it.isNotBlank() }?.let { labels.category to it.lines().filter(String::isNotBlank).joinToString(", ") },
-            servings?.let { (r.servingsUnit ?: labels.servings) to it },
+            servings?.let { (ServingsUnit.custom(r.servingsUnit) ?: labels.servings) to it },
             time(r.prepTime)?.let { labels.prep to it },
             time(r.cookTime)?.let { labels.cook to it },
             time(r.totalTime)?.let { labels.total to it },

@@ -58,6 +58,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.food.opencook.R
+import com.food.opencook.util.portions
+import com.food.opencook.util.ServingsUnit
+import com.food.opencook.data.local.entity.RecipeEntity
 import com.food.opencook.ui.components.EmptyState
 import com.food.opencook.ui.components.RecipeCard
 import com.food.opencook.ui.recipes.RecipesViewModel
@@ -240,7 +243,7 @@ fun MealPlanPickScreen(
                                 }
                                 RecipeCard(
                                     title = proposed.recipe.name ?: "—",
-                                    subtitle = listOfNotNull(proposed.recipe.recipeYield, proposed.recipe.cookbook)
+                                    subtitle = listOfNotNull(proposed.recipe.yieldText(), proposed.recipe.cookbook)
                                         .joinToString(" · ").ifBlank { null },
                                     imageModel = imageModelFor(proposed.images, baseUrl),
                                     liked = proposed.recipe.id in likedIds,
@@ -274,7 +277,7 @@ fun MealPlanPickScreen(
                     items(rest, key = { it.recipe.id }) { recipe ->
                         RecipeCard(
                             title = recipe.recipe.name ?: "—",
-                            subtitle = listOfNotNull(recipe.recipe.recipeYield, recipe.recipe.cookbook).joinToString(" · ").ifBlank { null },
+                            subtitle = listOfNotNull(recipe.recipe.yieldText(), recipe.recipe.cookbook).joinToString(" · ").ifBlank { null },
                             imageModel = imageModelFor(recipe.images, baseUrl),
                             liked = recipe.recipe.id in likedIds,
                             onClick = {
@@ -287,4 +290,9 @@ fun MealPlanPickScreen(
             }
         }
     }
+}
+
+@Composable
+private fun RecipeEntity.yieldText(): String? = recipeYield?.let {
+    ServingsUnit.describe(portions, servingsUnit, it, stringResource(R.string.wizard_summary_servings))
 }

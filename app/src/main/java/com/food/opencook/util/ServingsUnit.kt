@@ -30,6 +30,40 @@ object ServingsUnit {
 
     private val NUMBER_AND_WORD = Regex("""^\s*(\d{1,3})\s+(\p{L}[\p{L}\p{M}.\-]*)\s*$""")
 
+    // Words that only say "portions" or "persons": shown as the localized default, so that
+    // a recipe doesn't read "Personen" where the next one reads "Portionen".
+    private const val GENERIC =
+        "persons?|personen|people|portions?|portionen|port\\.|servings?|serves|personnes?|" +
+            "personas?|raciones|raci[óo]n|porciones|porci[óo]n|أشخاص|حصص|شخص|حصة"
+
+    private val GENERIC_WORD = Regex("(?:$GENERIC)", RegexOption.IGNORE_CASE)
+
+    /** A yield that is nothing but a number or range of people: "4", "für 4-6 Personen". */
+    private val PLAIN_YIELD = Regex(
+        """\s*(?:(?:für|for|serves|pour|para)\s+)?(\d{1,3}(?:\s*[-–]\s*\d{1,3})?)\s*(?:$GENERIC)?\.?\s*""",
+        RegexOption.IGNORE_CASE,
+    )
+
+    /** [unit] if it is a word of its own ("pieces"), null if it just means portions. */
+    fun custom(unit: String?): String? =
+        unit?.trim()?.takeIf { it.isNotEmpty() && !GENERIC_WORD.matches(it) }
+
+    /**
+     * How a recipe states its yield. An own [unit] goes with the number; a [recipeYield] that
+     * only counts people is rewritten with the [defaultTemplate]; one that says more
+     * ("1 Springform (26 cm)") stays as it is. Null if nothing is known.
+     */
+    fun describe(portions: Double?, unit: String?, recipeYield: String?, defaultTemplate: String): String? {
+        val count = portions?.takeIf { it > 0 }?.let(Portions::format)
+        val own = custom(unit)
+        if (own != null && count != null) return "$count $own"
+        val text = recipeYield?.trim()?.takeIf { it.isNotEmpty() }
+            ?: return count?.let { defaultTemplate.format(it) }
+        val number = PLAIN_YIELD.matchEntire(TextFold.digits(text))?.groupValues?.get(1) ?: return text
+        val range = number.any { it == '-' || it == '–' }
+        return defaultTemplate.format(if (range) number else count ?: number)
+    }
+
     /** What to save for the editor's [input]: null when untouched, blank or just the [default]. */
     fun toStored(input: String?, default: String): String? =
         input?.trim()?.takeIf { it.isNotEmpty() && !it.equals(default, ignoreCase = true) }
@@ -47,5 +81,5 @@ object ServingsUnit {
 
     /** "12 pieces" with an own [unit], else the localized [defaultTemplate] ("%1$s servings"). */
     fun format(count: String, unit: String?, defaultTemplate: String): String =
-        if (unit.isNullOrBlank()) defaultTemplate.format(count) else "$count $unit"
+        custom(unit)?.let { "$count $it" } ?: defaultTemplate.format(count)
 }

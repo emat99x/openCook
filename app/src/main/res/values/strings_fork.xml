@@ -51,4 +51,36 @@
     <string name="mk_recipe_title">Import single recipe</string>
     <string name="mk_recipe_subtitle">A .rcp file</string>
     <string name="mk_running">Importing %1$d of %2$d. Please leave this page open.</string>
+
+    <!-- Folder actions and symbols -->
+    <string name="folder_icon">Choose symbol</string>
+    <string name="folder_icon_default">Folder</string>
+    <string name="folder_delete">Delete folders</string>
+    <string name="folder_delete_title">Delete folders with their recipes?</string>
+    <string name="folder_delete_text">Folders: %1$d · Recipes: %2$d\n\nAll these recipes are deleted permanently, also those hidden by a filter, and on every device of the household.</string>
+    <string name="folder_delete_confirm">Delete all</string>
+    <string name="folders_marked">%1$d selected</string>
+    <string name="folder_icon_bread">Bread</string>
+    <string name="folder_icon_croissant">Croissant</string>
+    <string name="folder_icon_cake_slice">Slice of cake</string>
+    <string name="folder_icon_cake">Cake</string>
+    <string name="folder_icon_cupcake">Muffin</string>
+    <string name="folder_icon_waffle">Waffle</string>
+    <string name="folder_icon_ice_cream">Ice cream</string>
+    <string name="folder_icon_cookie">Cookie</string>
+    <string name="folder_icon_pot">Pot</string>
+    <string name="folder_icon_pan">Pan</string>
+    <string name="folder_icon_oven">Oven</string>
+    <string name="folder_icon_soup">Soup</string>
+    <string name="folder_icon_pasta">Plate of pasta</string>
+    <string name="folder_icon_salad">Salad</string>
+    <string name="folder_icon_pizza">Pizza</string>
+    <string name="folder_icon_burger">Burger</string>
+    <string name="folder_icon_meat">Meat</string>
+    <string name="folder_icon_fish">Fish</string>
+    <string name="folder_icon_jar">Jar / sauces</string>
+    <string name="folder_icon_cocktail">Cocktail</string>
+    <string name="folder_icon_coffee">Coffee</string>
+    <string name="folder_icon_star">Star</string>
+    <string name="folder_icon_heart">Heart</string>
 </resources>

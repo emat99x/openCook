@@ -40,4 +40,36 @@
     <string name="mk_recipe_title">Importer une recette</string>
     <string name="mk_recipe_subtitle">Un fichier .rcp</string>
     <string name="mk_running">Importation %1$d sur %2$d. Laissez cette page ouverte.</string>
+
+    <!-- Folder actions and symbols -->
+    <string name="folder_icon">Choisir un symbole</string>
+    <string name="folder_icon_default">Dossier</string>
+    <string name="folder_delete">Supprimer les dossiers</string>
+    <string name="folder_delete_title">Supprimer les dossiers et leurs recettes ?</string>
+    <string name="folder_delete_text">Dossiers : %1$d · Recettes : %2$d\n\nToutes ces recettes sont supprimées définitivement, y compris celles masquées par un filtre, et sur tous les appareils du foyer.</string>
+    <string name="folder_delete_confirm">Tout supprimer</string>
+    <string name="folders_marked">Sélection : %1$d</string>
+    <string name="folder_icon_bread">Pain</string>
+    <string name="folder_icon_croissant">Croissant</string>
+    <string name="folder_icon_cake_slice">Part de gâteau</string>
+    <string name="folder_icon_cake">Gâteau</string>
+    <string name="folder_icon_cupcake">Muffin</string>
+    <string name="folder_icon_waffle">Gaufre</string>
+    <string name="folder_icon_ice_cream">Glace</string>
+    <string name="folder_icon_cookie">Biscuit</string>
+    <string name="folder_icon_pot">Marmite</string>
+    <string name="folder_icon_pan">Poêle</string>
+    <string name="folder_icon_oven">Four</string>
+    <string name="folder_icon_soup">Soupe</string>
+    <string name="folder_icon_pasta">Assiette de pâtes</string>
+    <string name="folder_icon_salad">Salade</string>
+    <string name="folder_icon_pizza">Pizza</string>
+    <string name="folder_icon_burger">Burger</string>
+    <string name="folder_icon_meat">Viande</string>
+    <string name="folder_icon_fish">Poisson</string>
+    <string name="folder_icon_jar">Bocal / sauces</string>
+    <string name="folder_icon_cocktail">Cocktail</string>
+    <string name="folder_icon_coffee">Café</string>
+    <string name="folder_icon_star">Étoile</string>
+    <string name="folder_icon_heart">Cœur</string>
 </resources>

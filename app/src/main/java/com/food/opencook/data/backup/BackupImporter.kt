@@ -27,6 +27,8 @@ import com.food.opencook.repository.GroceryOverrideRepository
 import com.food.opencook.repository.IngredientLinkRepository
 import com.food.opencook.repository.MealPlanRepository
 import com.food.opencook.repository.PantryRepository
+import com.food.opencook.data.settings.FolderIconMap
+import com.food.opencook.data.settings.FolderIconStore
 import com.food.opencook.repository.RecipeRepository
 import com.food.opencook.repository.SaveResult
 import com.food.opencook.repository.ShoppingRepository
@@ -77,6 +79,7 @@ class BackupImporter @Inject constructor(
     private val recipeDao: RecipeDao,
     private val imageStore: ImageStore,
     private val json: Json,
+    private val folderIcons: FolderIconStore,
 ) {
 
     /**
@@ -150,6 +153,8 @@ class BackupImporter @Inject constructor(
                         mealPlanRepository.importEntries(entries, days)
                         result = result.copy(mealPlan = entries.size)
                     }
+                    BackupFormat.FOLDER_ICONS ->
+                        folderIcons.addMissing(FolderIconMap.decode(stream.readBytes().decodeToString()))
                     else -> Unit
                 }
             }

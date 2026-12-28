@@ -122,6 +122,8 @@ import com.food.opencook.util.CookedFilter
 import com.food.opencook.util.DurationFormat
 import com.food.opencook.util.MealTypes
 import com.food.opencook.util.RecipeCategories
+import com.food.opencook.util.ServingsUnit
+import com.food.opencook.util.portions
 import kotlinx.coroutines.launch
 
 @Composable
@@ -167,6 +169,7 @@ fun RecipesScreen(
     val snackbarHostState = LocalSnackbarHostState.current
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
+    val servingsTemplate = stringResource(R.string.wizard_summary_servings)
     var handledReset by rememberSaveable { mutableStateOf(0) }
     // Experimental collection folders: the top level lists folders, a folder lists its recipes.
     val foldersEnabled by viewModel.foldersEnabled.collectAsStateWithLifecycle()
@@ -179,14 +182,30 @@ fun RecipesScreen(
     val openFolderName = openFolder?.let { key ->
         key.ifEmpty { stringResource(R.string.recipes_folder_none) }
     }
-    // A folder marked by long press, to rename it.
-    var markedFolder by rememberSaveable { mutableStateOf<String?>(null) }
+    // Folders marked by long press: to share or delete them, or (a single one) to edit it.
+    var markedFolders by rememberSaveable { mutableStateOf(ArrayList<String>()) }
     var renamingFolder by rememberSaveable { mutableStateOf(false) }
+    var choosingIcon by rememberSaveable { mutableStateOf(false) }
+    var deletingFolders by rememberSaveable { mutableStateOf(false) }
+    val folderIcons by viewModel.folderIcons.collectAsStateWithLifecycle()
+    val toggleFolder = { key: String ->
+        if (key != RecipeFolders.NONE) {
+            markedFolders = ArrayList(if (key in markedFolders) markedFolders - key else markedFolders + key)
+        }
+    }
+    val unmarkFolders = { markedFolders = ArrayList() }
+    val singleMarked = markedFolders.singleOrNull()
     LaunchedEffect(atFolderRoot, folderKeys) {
         // folderKeys is empty while the library is still loading.
-        if (!atFolderRoot && foldersEnabled != null) markedFolder = null
-        else if (folderKeys.isNotEmpty() && markedFolder !in folderKeys) markedFolder = null
-        if (markedFolder == null) renamingFolder = false
+        if (!atFolderRoot && foldersEnabled != null) unmarkFolders()
+        else if (folderKeys.isNotEmpty() && !folderKeys.containsAll(markedFolders)) {
+            markedFolders = ArrayList(markedFolders.filter { it in folderKeys })
+        }
+        if (markedFolders.isEmpty()) deletingFolders = false
+        if (markedFolders.size != 1) {
+            renamingFolder = false
+            choosingIcon = false
+        }
     }
     // The folders replace the cookbook filter, so a pick made before must not linger.
     LaunchedEffect(foldersEnabled) {
@@ -205,14 +224,14 @@ fun RecipesScreen(
         if (resetSignal != handledReset) {
             handledReset = resetSignal
             viewModel.resetView()
-            markedFolder = null
+            unmarkFolders()
             gridState.requestScrollToItem(0)
             folderRootState.requestScrollToItem(0)
         }
     }
     // Back leaves selection mode first, before it leaves the folder or the screen.
     BackHandler(enabled = selecting) { viewModel.clearSelection() }
-    BackHandler(enabled = markedFolder != null) { markedFolder = null }
+    BackHandler(enabled = markedFolders.isNotEmpty()) { unmarkFolders() }
 
     Scaffold(
         topBar = {
@@ -226,11 +245,17 @@ fun RecipesScreen(
                     onDelete = { confirmDelete = true },
                     shareAction = { SelectionShareButton(selection) },
                 )
-            } else if (markedFolder != null) {
+            } else if (markedFolders.isNotEmpty()) {
                 FolderTopBar(
-                    name = markedFolder.orEmpty(),
-                    onClose = { markedFolder = null },
+                    name = singleMarked,
+                    count = markedFolders.size,
+                    onClose = unmarkFolders,
+                    onIcon = { choosingIcon = true },
                     onRename = { renamingFolder = true },
+                    onDelete = { deletingFolders = true },
+                    shareAction = {
+                        SelectionShareButton(viewModel.recipeIdsInFolders(markedFolders))
+                    },
                 )
             } else AppTopBar(
                 // Count reflects what's shown: total when unfiltered, match count while searching/filtering.
@@ -402,16 +427,17 @@ fun RecipesScreen(
                                 count = pluralStringResource(R.plurals.recipes_folder_count, content.size, content.size),
                                 layout = layout,
                                 onClick = {
-                                    if (markedFolder != null) {
-                                        markedFolder = key.takeIf { it != markedFolder && it != RecipeFolders.NONE }
+                                    if (markedFolders.isNotEmpty()) {
+                                        toggleFolder(key)
                                     } else {
                                         gridState.requestScrollToItem(0)
                                         viewModel.openFolder(key)
                                     }
                                 },
-                                selected = key == markedFolder,
+                                selected = key in markedFolders,
+                                icon = folderIcon(folderIcons[key]),
                                 onLongClick = if (key == RecipeFolders.NONE) null else {
-                                    { markedFolder = key }
+                                    { toggleFolder(key) }
                                 },
                             )
                         }
@@ -424,11 +450,16 @@ fun RecipesScreen(
                     verticalArrangement = Arrangement.spacedBy(Spacing.md),
                 ) {
                     gridItems(shown, key = { it.recipe.id }) { recipe ->
+                        // Inside a folder the top bar already names the collection.
+                        val cookbook = recipe.recipe.cookbook.takeIf { openFolder == null }
+                        val yieldText = recipe.recipe.recipeYield?.let {
+                            ServingsUnit.describe(recipe.recipe.portions, recipe.recipe.servingsUnit, it, servingsTemplate)
+                        }
                         val metadata = if (layout == RecipeLayout.LIST) {
                             val total = recipe.recipe.totalTime?.takeIf { DurationFormat.minutes(it) != null }
-                            listOfNotNull(total?.let(DurationFormat::toHuman), recipe.recipe.cookbook)
+                            listOfNotNull(total?.let(DurationFormat::toHuman), cookbook)
                         } else {
-                            listOfNotNull(recipe.recipe.recipeYield, recipe.recipe.cookbook)
+                            listOfNotNull(yieldText, cookbook)
                         }
                         RecipeCard(
                             title = recipe.recipe.name ?: "—",
@@ -465,16 +496,42 @@ fun RecipesScreen(
         onOpenSettings = onOpenSettings,
     )
 
-    markedFolder?.takeIf { renamingFolder }?.let { key ->
+    singleMarked?.takeIf { renamingFolder }?.let { key ->
         RenameFolderDialog(
             name = key,
             folderKeys = folderKeys,
             onRename = { newName ->
                 renamingFolder = false
-                markedFolder = null
+                unmarkFolders()
                 viewModel.renameFolder(key, newName)
             },
             onDismiss = { renamingFolder = false },
+        )
+    }
+
+    singleMarked?.takeIf { choosingIcon }?.let { key ->
+        FolderIconDialog(
+            selected = folderIcons[key],
+            onPick = { icon ->
+                choosingIcon = false
+                unmarkFolders()
+                viewModel.setFolderIcon(key, icon)
+            },
+            onDismiss = { choosingIcon = false },
+        )
+    }
+
+    if (deletingFolders && markedFolders.isNotEmpty()) {
+        DeleteFoldersDialog(
+            folders = markedFolders.size,
+            recipes = viewModel.recipeIdsInFolders(markedFolders).size,
+            onDelete = {
+                deletingFolders = false
+                val keys = markedFolders.toSet()
+                unmarkFolders()
+                viewModel.deleteFolders(keys)
+            },
+            onDismiss = { deletingFolders = false },
         )
     }
 

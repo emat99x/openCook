@@ -37,8 +37,10 @@ object RecipePdf {
     private const val PAGE_HEIGHT = 842
     private const val MARGIN = 42f
     private const val CONTENT_WIDTH = PAGE_WIDTH - 2 * MARGIN
-    private const val IMAGE_MAX_WIDTH = 210f
-    private const val IMAGE_MAX_HEIGHT = 260f
+    // 7 cm wide, 10 cm high at most.
+    private const val IMAGE_MAX_WIDTH = 7f * 72f / 2.54f
+    private const val IMAGE_MAX_HEIGHT = 10f * 72f / 2.54f
+    private const val COLUMN_GAP = 14f
     private const val GUTTER = 18f
     private const val INDENT = 16f
 
@@ -77,17 +79,20 @@ object RecipePdf {
                 pages.canvas.drawBitmap(bitmap, null, RectF(left, MARGIN, left + w, MARGIN + h), Paint(Paint.FILTER_BITMAP_FLAG))
                 bitmap.recycle()
                 imageBottom = MARGIN + h
-                width = CONTENT_WIDTH - IMAGE_MAX_WIDTH - GUTTER
+                width = CONTENT_WIDTH - w - GUTTER
             }
 
             // --- left column: title, details, ingredients ---
             pages.text(r.name?.takeIf { it.isNotBlank() } ?: "—", titleStyle, width)
             r.description?.takeIf { it.isNotBlank() }?.let { pages.text(it.trim(), italicStyle, width, before = 6f) }
 
-            val servings = r.portions?.takeIf { it > 0 }?.let(Portions::format)
-                ?: r.recipeYield?.takeIf { it.isNotBlank() }
+            val ingredients = details.ingredients.sortedBy { it.position }
+            val portions = r.portions?.takeIf { it > 0 }
+            // The ingredients heading says "for 4 servings", so the details don't repeat it.
+            val servings = if (portions != null && ingredients.isNotEmpty()) null
+            else ServingsUnit.describe(r.portions, r.servingsUnit, r.recipeYield, labels.servingsValueTemplate)
+
             val facts = listOfNotNull(
-                servings?.let { (r.servingsUnit ?: labels.servings) to it },
                 r.category?.takeIf { it.isNotBlank() }
                     ?.let { labels.category to it.lines().filter(String::isNotBlank).joinToString(", ") },
                 time(r.prepTime)?.let { labels.prep to it },
@@ -96,24 +101,38 @@ object RecipePdf {
                 OvenText.format(r.ovenTemperature, labels.ovenModeNames[r.ovenMode])?.let { labels.oven to it },
             )
             pages.gap(8f)
+            // Already worded ("4 servings"), so it stands without a label.
+            servings?.let { pages.text(it, bodyStyle, width, before = 2f) }
             facts.forEach { (label, value) -> pages.text("$label: $value", bodyStyle, width, before = 2f) }
 
-            val ingredients = details.ingredients.sortedBy { it.position }
             if (ingredients.isNotEmpty()) {
-                val heading = r.portions?.takeIf { it > 0 }
+                val heading = portions
                     ?.let { ServingsUnit.format(Portions.format(it), r.servingsUnit, labels.servingsValueTemplate) }
                     ?.let { labels.ingredientsForTemplate.format(it) }
                     ?: labels.ingredients
                 pages.heading(heading, width)
+
+                // One section per subheading; ingredients before the first one form their own.
+                val sections = mutableListOf<MutableList<Pair<String?, String>>>()
                 ingredients.forEachIndexed { i, ingredient ->
-                    ingredients.headingAt(i)?.let { pages.text(it, subheadingStyle, width, before = 8f, keep = 30f) }
+                    val subheading = ingredients.headingAt(i)
+                    if (subheading != null || sections.isEmpty()) sections.add(mutableListOf())
                     val line = listOfNotNull(
                         ingredient.quantity?.let(Portions::format),
                         ingredient.unit?.takeIf { it.isNotBlank() },
                         ingredient.name,
                     ).joinToString(" ")
-                    pages.item("•", line, width)
+                    sections.last().add(subheading to line)
                 }
+                val columnWidth = if (sections.size < 2) width else (width - COLUMN_GAP) / 2
+                val blocks = sections.map { section ->
+                    section.map { (subheading, line) -> pages.ingredient(subheading, line, columnWidth) }
+                }
+                val heights = blocks.map { block -> block.sumOf { it.height.toDouble() }.toFloat() }
+                pages.columns(
+                    IngredientColumns.split(heights).map { column -> column.flatMap { blocks[it] } },
+                    columnWidth + COLUMN_GAP,
+                )
             }
 
             // --- full width, below both columns ---
@@ -179,6 +198,12 @@ object RecipePdf {
         return BitmapFactory.decodeFile(file.path, BitmapFactory.Options().apply { inSampleSize = sample })
     }
 
+    /** An ingredient line, with the subheading it must not be separated from. */
+    private class Ingredient(val subheading: StaticLayout?, val line: StaticLayout) {
+        val subheadingBefore = if (subheading == null) 0f else 8f
+        val height = subheadingBefore + (subheading?.height ?: 0) + 2f + line.height
+    }
+
     /** Writes text top to bottom and starts a new page between lines when one is full. */
     private class Pages(private val document: PdfDocument) {
         private var number = 0
@@ -207,7 +232,7 @@ object RecipePdf {
             if (number == 1 && y < bottom) y = bottom
         }
 
-        fun heading(text: String, width: Float) = text(text, headingStyle, width, before = 16f, keep = 40f)
+        fun heading(text: String, width: Float) = text(text, headingStyle, width, before = 16f, keep = 60f)
 
         fun item(marker: String, text: String, width: Float, before: Float = 2f) {
             y += before
@@ -215,6 +240,44 @@ object RecipePdf {
             if (y + layout.getLineBottom(0) > PAGE_HEIGHT - MARGIN) turn()
             canvas.drawText(marker, MARGIN, y + layout.getLineBaseline(0), bodyStyle)
             lines(layout, MARGIN + INDENT)
+        }
+
+        fun ingredient(subheading: String?, line: String, width: Float) = Ingredient(
+            subheading?.let { layout(it, subheadingStyle, width) },
+            layout(line, bodyStyle, width - INDENT),
+        )
+
+        /** Fills the columns side by side, page by page, [step] points apart. */
+        fun columns(columns: List<List<Ingredient>>, step: Float) {
+            val waiting = columns.map { ArrayDeque(it) }
+            while (true) {
+                val start = y
+                var bottom = y
+                waiting.forEachIndexed { i, queue ->
+                    y = start
+                    val x = MARGIN + i * step
+                    while (queue.isNotEmpty()) {
+                        val next = queue.first()
+                        // On a fresh page it is drawn even if it is taller than the page.
+                        if (y + next.height > PAGE_HEIGHT - MARGIN && y > MARGIN) break
+                        draw(queue.removeFirst(), x)
+                    }
+                    bottom = maxOf(bottom, y)
+                }
+                y = bottom
+                if (waiting.all { it.isEmpty() }) return
+                turn()
+            }
+        }
+
+        private fun draw(ingredient: Ingredient, x: Float) {
+            ingredient.subheading?.let {
+                y += ingredient.subheadingBefore
+                lines(it, x)
+            }
+            y += 2f
+            canvas.drawText("•", x, y + ingredient.line.getLineBaseline(0), bodyStyle)
+            lines(ingredient.line, x + INDENT)
         }
 
         /** [keep] is the room that must be left below, so a heading is not stranded. */

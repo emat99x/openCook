@@ -51,4 +51,36 @@
     <string name="mk_recipe_title">Einzelrezept importieren</string>
     <string name="mk_recipe_subtitle">Eine .rcp-Datei</string>
     <string name="mk_running">%1$d von %2$d wird importiert. Bitte diese Seite offen lassen.</string>
+
+    <!-- Folder actions and symbols -->
+    <string name="folder_icon">Symbol wählen</string>
+    <string name="folder_icon_default">Ordner</string>
+    <string name="folder_delete">Ordner löschen</string>
+    <string name="folder_delete_title">Ordner samt Rezepten löschen?</string>
+    <string name="folder_delete_text">Ordner: %1$d · Rezepte: %2$d\n\nAlle diese Rezepte werden endgültig gelöscht, auch die durch Filter ausgeblendeten, und auf allen Geräten des Haushalts.</string>
+    <string name="folder_delete_confirm">Alles löschen</string>
+    <string name="folders_marked">%1$d ausgewählt</string>
+    <string name="folder_icon_bread">Brot</string>
+    <string name="folder_icon_croissant">Croissant</string>
+    <string name="folder_icon_cake_slice">Kuchenstück</string>
+    <string name="folder_icon_cake">Torte</string>
+    <string name="folder_icon_cupcake">Muffin</string>
+    <string name="folder_icon_waffle">Waffel</string>
+    <string name="folder_icon_ice_cream">Eis</string>
+    <string name="folder_icon_cookie">Keks</string>
+    <string name="folder_icon_pot">Topf</string>
+    <string name="folder_icon_pan">Pfanne</string>
+    <string name="folder_icon_oven">Backrohr</string>
+    <string name="folder_icon_soup">Suppe</string>
+    <string name="folder_icon_pasta">Nudelteller</string>
+    <string name="folder_icon_salad">Salat</string>
+    <string name="folder_icon_pizza">Pizza</string>
+    <string name="folder_icon_burger">Burger</string>
+    <string name="folder_icon_meat">Fleisch</string>
+    <string name="folder_icon_fish">Fisch</string>
+    <string name="folder_icon_jar">Glas / Saucen</string>
+    <string name="folder_icon_cocktail">Cocktail</string>
+    <string name="folder_icon_coffee">Kaffee</string>
+    <string name="folder_icon_star">Stern</string>
+    <string name="folder_icon_heart">Herz</string>
 </resources>

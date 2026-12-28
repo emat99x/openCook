@@ -39,6 +39,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -54,6 +55,7 @@ internal fun RecipeFolderCard(
     layout: RecipeLayout,
     onClick: () -> Unit,
     selected: Boolean = false,
+    icon: ImageVector = Icons.Outlined.Folder,
     /** Null for the folder of recipes without a collection, which cannot be marked. */
     onLongClick: (() -> Unit)? = null,
 ) {
@@ -68,16 +70,16 @@ internal fun RecipeFolderCard(
     ) {
         when (layout) {
             RecipeLayout.LIST -> Row(verticalAlignment = Alignment.CenterVertically) {
-                FolderImage(Modifier.size(72.dp), iconSize = 36.dp)
+                FolderImage(icon, Modifier.size(72.dp), iconSize = 36.dp)
                 FolderText(name, count, Modifier.weight(1f))
             }
             RecipeLayout.COMPACT -> Column {
-                FolderImage(Modifier.fillMaxWidth().height(105.dp), iconSize = 52.dp)
+                FolderImage(icon, Modifier.fillMaxWidth().height(105.dp), iconSize = 52.dp)
                 // Always two lines, so the tiles of a grid row end at the same height.
                 FolderText(name, count, minTitleLines = 2)
             }
             RecipeLayout.PHOTO -> Column {
-                FolderImage(Modifier.fillMaxWidth().height(150.dp), iconSize = 72.dp)
+                FolderImage(icon, Modifier.fillMaxWidth().height(150.dp), iconSize = 72.dp)
                 FolderText(name, count)
             }
         }
@@ -85,13 +87,13 @@ internal fun RecipeFolderCard(
 }
 
 @Composable
-private fun FolderImage(modifier: Modifier, iconSize: Dp) {
+private fun FolderImage(icon: ImageVector, modifier: Modifier, iconSize: Dp) {
     Box(
         modifier.background(MaterialTheme.colorScheme.surfaceContainerHighest),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            Icons.Outlined.Folder,
+            icon,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.primary,
             modifier = Modifier.size(iconSize),

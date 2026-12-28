@@ -4,6 +4,24 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [emat99x/openCook](https://github.com/emat99x/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
+## 0.5.2-dev(3) – 2026-12-28
+
+### Added
+- Collection folders: mark one or several (long press, then tap) to share all their recipes as
+  one ZIP, or to delete the folders with every recipe in them (with a confirmation).
+- Collection folders: with one folder marked, choose a symbol for it (bread, croissant, cake,
+  pot, pan, pasta, waffle, ice cream, oven and more). Symbols are kept per device and are part
+  of a full backup.
+
+### Changed
+- PDF and printing: the photo is at most 7 cm wide and 10 cm high, in its own proportions.
+- PDF and printing: ingredients with subheadings are set in two columns.
+- Inside a folder, recipe cards no longer repeat the collection name.
+
+### Fixed
+- PDF and printing: the number of portions appears only once, at the ingredients.
+- "Persons" and "portions" were mixed: a recipe's yield is now worded as portions everywhere.
+
 ## 0.5.2-dev(2) – 2026-12-28
 
 ### Fixed

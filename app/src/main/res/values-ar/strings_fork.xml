@@ -44,4 +44,36 @@
     <string name="mk_recipe_title">استيراد وصفة واحدة</string>
     <string name="mk_recipe_subtitle">ملف ‎.rcp</string>
     <string name="mk_running">استيراد %1$d من %2$d. يرجى إبقاء هذه الصفحة مفتوحة.</string>
+
+    <!-- Folder actions and symbols -->
+    <string name="folder_icon">اختيار رمز</string>
+    <string name="folder_icon_default">مجلد</string>
+    <string name="folder_delete">حذف المجلدات</string>
+    <string name="folder_delete_title">حذف المجلدات مع وصفاتها؟</string>
+    <string name="folder_delete_text">المجلدات: %1$d · الوصفات: %2$d\n\nسيتم حذف كل هذه الوصفات نهائيًا، حتى المخفية بعامل تصفية، وعلى جميع أجهزة المنزل.</string>
+    <string name="folder_delete_confirm">حذف الكل</string>
+    <string name="folders_marked">المحدد: %1$d</string>
+    <string name="folder_icon_bread">خبز</string>
+    <string name="folder_icon_croissant">كرواسون</string>
+    <string name="folder_icon_cake_slice">قطعة كعك</string>
+    <string name="folder_icon_cake">كعكة</string>
+    <string name="folder_icon_cupcake">مافن</string>
+    <string name="folder_icon_waffle">وافل</string>
+    <string name="folder_icon_ice_cream">مثلجات</string>
+    <string name="folder_icon_cookie">بسكويت</string>
+    <string name="folder_icon_pot">قدر</string>
+    <string name="folder_icon_pan">مقلاة</string>
+    <string name="folder_icon_oven">فرن</string>
+    <string name="folder_icon_soup">حساء</string>
+    <string name="folder_icon_pasta">طبق معكرونة</string>
+    <string name="folder_icon_salad">سلطة</string>
+    <string name="folder_icon_pizza">بيتزا</string>
+    <string name="folder_icon_burger">برغر</string>
+    <string name="folder_icon_meat">لحم</string>
+    <string name="folder_icon_fish">سمك</string>
+    <string name="folder_icon_jar">مرطبان / صلصات</string>
+    <string name="folder_icon_cocktail">كوكتيل</string>
+    <string name="folder_icon_coffee">قهوة</string>
+    <string name="folder_icon_star">نجمة</string>
+    <string name="folder_icon_heart">قلب</string>
 </resources>

@@ -40,4 +40,36 @@
     <string name="mk_recipe_title">Importar una receta</string>
     <string name="mk_recipe_subtitle">Un archivo .rcp</string>
     <string name="mk_running">Importando %1$d de %2$d. Deja esta página abierta.</string>
+
+    <!-- Folder actions and symbols -->
+    <string name="folder_icon">Elegir símbolo</string>
+    <string name="folder_icon_default">Carpeta</string>
+    <string name="folder_delete">Eliminar carpetas</string>
+    <string name="folder_delete_title">¿Eliminar las carpetas con sus recetas?</string>
+    <string name="folder_delete_text">Carpetas: %1$d · Recetas: %2$d\n\nTodas estas recetas se eliminan definitivamente, también las ocultas por un filtro, y en todos los dispositivos del hogar.</string>
+    <string name="folder_delete_confirm">Eliminar todo</string>
+    <string name="folders_marked">Seleccionadas: %1$d</string>
+    <string name="folder_icon_bread">Pan</string>
+    <string name="folder_icon_croissant">Cruasán</string>
+    <string name="folder_icon_cake_slice">Porción de tarta</string>
+    <string name="folder_icon_cake">Tarta</string>
+    <string name="folder_icon_cupcake">Magdalena</string>
+    <string name="folder_icon_waffle">Gofre</string>
+    <string name="folder_icon_ice_cream">Helado</string>
+    <string name="folder_icon_cookie">Galleta</string>
+    <string name="folder_icon_pot">Olla</string>
+    <string name="folder_icon_pan">Sartén</string>
+    <string name="folder_icon_oven">Horno</string>
+    <string name="folder_icon_soup">Sopa</string>
+    <string name="folder_icon_pasta">Plato de pasta</string>
+    <string name="folder_icon_salad">Ensalada</string>
+    <string name="folder_icon_pizza">Pizza</string>
+    <string name="folder_icon_burger">Hamburguesa</string>
+    <string name="folder_icon_meat">Carne</string>
+    <string name="folder_icon_fish">Pescado</string>
+    <string name="folder_icon_jar">Tarro / salsas</string>
+    <string name="folder_icon_cocktail">Cóctel</string>
+    <string name="folder_icon_coffee">Café</string>
+    <string name="folder_icon_star">Estrella</string>
+    <string name="folder_icon_heart">Corazón</string>
 </resources>
