@@ -88,7 +88,13 @@ internal fun OvenFields(
     onMode: (String) -> Unit,
 ) {
     Text(stringResource(R.string.oven_title), style = MaterialTheme.typography.titleSmall)
-    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+    NumberField(temperature, stringResource(R.string.oven_temperature), Modifier.width(180.dp), onTemperature)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+        FilterChip(
+            selected = temperature.isEmpty(),
+            onClick = { onTemperature("") },
+            label = { Text(stringResource(R.string.wizard_time_none)) },
+        )
         TEMPERATURE_PRESETS.forEach { preset ->
             FilterChip(
                 selected = temperature == preset,
@@ -97,7 +103,6 @@ internal fun OvenFields(
             )
         }
     }
-    NumberField(temperature, stringResource(R.string.oven_temperature), Modifier.width(180.dp), onTemperature)
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
         modifier = Modifier.padding(top = Spacing.xs),

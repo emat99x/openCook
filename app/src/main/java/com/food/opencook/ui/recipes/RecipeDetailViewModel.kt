@@ -18,6 +18,9 @@
 
 package com.food.opencook.ui.recipes
 
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import com.food.opencook.data.export.scaledTo
 import com.food.opencook.util.portions
 import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
@@ -87,8 +90,22 @@ class RecipeDetailViewModel @Inject constructor(
     /** Write this recipe into the document the user just created via the file picker. */
     fun export(target: Uri, format: ExportFormat, onResult: (Boolean) -> Unit) = viewModelScope.launch {
         val details = repository.getRecipeOnce(recipeId)
-        val ok = details != null && runCatching { exporter.export(details, target, format) }.isSuccess
+        val ok = details != null && runCatching {
+            // The PDF is for cooking from, so it shows the portions chosen on screen; the
+            // other formats are the recipe as stored.
+            val shown = if (format == ExportFormat.PDF) details.scaledTo(_targetServings.value) else details
+            exporter.export(shown, target, format)
+        }.isSuccess
         onResult(ok)
+    }
+
+    /** The recipe as PDF with the chosen portions; [onResult] gets null if that failed. */
+    fun buildPdf(onResult: (name: String, pdf: ByteArray?) -> Unit) = viewModelScope.launch {
+        val details = repository.getRecipeOnce(recipeId)
+        val pdf = details?.let {
+            withContext(Dispatchers.Default) { runCatching { exporter.pdf(it.scaledTo(_targetServings.value)) }.getOrNull() }
+        }
+        onResult(suggestedFileName(ExportFormat.PDF), pdf)
     }
 
     /**

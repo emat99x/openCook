@@ -835,6 +835,7 @@ private fun TimeStepper(
         color = MaterialTheme.colorScheme.primary,
         modifier = Modifier.padding(vertical = Spacing.xs),
     )
+    HoursMinutesFields(currentMinutes) { onChange(formatHumanMinutes(it)) }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         TIME_PRESETS.forEach { mins ->
             FilterChip(
@@ -844,7 +845,6 @@ private fun TimeStepper(
             )
         }
     }
-    HoursMinutesFields(currentMinutes) { onChange(formatHumanMinutes(it)) }
     Row(
         Modifier.padding(top = Spacing.xs),
         horizontalArrangement = Arrangement.spacedBy(Spacing.xs),

@@ -30,4 +30,7 @@
     <string name="backup_restore_skipped">تم تخطي %1$d: توجد وصفة بالاسم نفسه.</string>
     <string name="share_selection">مشاركة الوصفات المحددة</string>
     <string name="share_selection_failed">تعذر إنشاء الملف.</string>
+    <string name="recipe_export_pdf_title">PDF</string>
+    <string name="recipe_export_pdf_desc">للطباعة أو المشاركة: المكونات والتفاصيل مع الصورة</string>
+    <string name="recipe_print">طباعة</string>
 </resources>

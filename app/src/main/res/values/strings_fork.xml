@@ -37,4 +37,7 @@
     <string name="backup_restore_skipped">%1$d skipped: a recipe with the same name already exists.</string>
     <string name="share_selection">Share selected recipes</string>
     <string name="share_selection_failed">Could not create the file.</string>
+    <string name="recipe_export_pdf_title">PDF</string>
+    <string name="recipe_export_pdf_desc">To print or pass on: ingredients and details with the photo</string>
+    <string name="recipe_print">Print</string>
 </resources>

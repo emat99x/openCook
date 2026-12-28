@@ -17,6 +17,9 @@ import com.food.opencook.data.remote.dto.RecipeDto
 import com.food.opencook.data.remote.mapper.MappedRecipe
 import com.food.opencook.data.remote.mapper.toMappedRecipe
 import kotlinx.serialization.json.Json
+import com.food.opencook.data.export.scaledTo
+import com.food.opencook.util.portions
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -89,6 +92,40 @@ class ForkBackupTest {
         val read = RecipeBundle.read(file.encodeToByteArray(), json)
         assertEquals(1, read.size)
         assertSame(full, map(read[0].dto))
+    }
+
+    @Test
+    fun singleJsonExportKeepsEverything() {
+        val rich = full.copy(
+            recipe = full.recipe.copy(
+                description = "Saftig", notes = "Kalt servieren", tags = "süß\nschnell", mealTypes = "snack",
+                category = "dessert", cookbook = "Oma", lastCookedAt = "2026-12-01",
+                sourceUrl = "https://example.org/kuchen",
+            ),
+        )
+        val photo = byteArrayOf(1, 2, 3, 4)
+        val uri = "data:image/jpeg;base64," + java.util.Base64.getEncoder().encodeToString(photo)
+        val text = Json(from = json) { prettyPrint = true }
+            .encodeToString(RecipeDto.serializer(), RecipeDtoEncoder.encode(rich, uri))
+
+        val read = RecipeBundle.read(text.encodeToByteArray(), json).single()
+        assertArrayEquals(photo, read.imageBytes)
+        val out = map(read.dto)
+        assertSame(rich, out)
+        val e = rich.recipe
+        val a = out.recipe
+        assertEquals(
+            listOf(e.description, e.notes, e.tags, e.mealTypes, e.category, e.cookbook, e.lastCookedAt, e.sourceUrl),
+            listOf(a.description, a.notes, a.tags, a.mealTypes, a.category, a.cookbook, a.lastCookedAt, a.sourceUrl),
+        )
+    }
+
+    @Test
+    fun pdfShowsTheChosenPortions() {
+        val scaled = full.scaledTo(5.0)
+        assertEquals(5.0, scaled.recipe.portions)
+        assertEquals(listOf(5.0, null), scaled.ingredients.map { it.quantity })
+        assertEquals(full, full.scaledTo(null))
     }
 
     @Test

@@ -37,4 +37,7 @@
     <string name="backup_restore_skipped">%1$d übersprungen: Ein Rezept mit gleichem Namen ist schon vorhanden.</string>
     <string name="share_selection">Ausgewählte Rezepte teilen</string>
     <string name="share_selection_failed">Die Datei konnte nicht erstellt werden.</string>
+    <string name="recipe_export_pdf_title">PDF</string>
+    <string name="recipe_export_pdf_desc">Zum Drucken oder Weitergeben: Zutaten und Angaben mit Foto</string>
+    <string name="recipe_print">Drucken</string>
 </resources>

@@ -70,6 +70,8 @@ import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Group
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.outlined.PictureAsPdf
+import androidx.compose.material.icons.outlined.Print
 import androidx.compose.material.icons.outlined.Restaurant
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Share
@@ -292,6 +294,16 @@ fun RecipeDetailScreen(
     val exportJsonLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument(ExportFormat.SCHEMA_ORG_JSON.mime),
     ) { uri -> if (uri != null) viewModel.export(uri, ExportFormat.SCHEMA_ORG_JSON, onExportResult) }
+    val exportPdfLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument(ExportFormat.PDF.mime),
+    ) { uri -> if (uri != null) viewModel.export(uri, ExportFormat.PDF, onExportResult) }
+    val onPrint: () -> Unit = {
+        viewModel.buildPdf { name, pdf ->
+            if (pdf == null || !printPdf(context, name, pdf)) {
+                scope.launch { snackbarHostState.showSnackbar(exportFailedMessage) }
+            }
+        }
+    }
     val planAddedFormat = stringResource(R.string.recipe_plan_added)
     val planned by viewModel.plannedDishes.collectAsStateWithLifecycle()
     val plannedMeals by viewModel.plannedMeals.collectAsStateWithLifecycle()
@@ -424,7 +436,7 @@ fun RecipeDetailScreen(
                     ) {
                         // Quick actions sit above the steps (the cooking focus), reachable without
                         // scrolling through the ingredients on the left.
-                        ActionButtons(data, cooked, confirmsOtherDay, liked, onAddToShopping, onPlan, onToggleCooked, onToggleLiked, onOwnTimer)
+                        ActionButtons(data, cooked, confirmsOtherDay, liked, onAddToShopping, onPlan, onToggleCooked, onToggleLiked, onOwnTimer, onPrint)
                         InstructionsSection(data, onStepTimer, startedTimers, doneSteps, viewModel::toggleStep, hasProximity)
                         NotesSection(data)
                         NutritionSection(data)
@@ -439,7 +451,7 @@ fun RecipeDetailScreen(
                     Text(data.recipe.name ?: "—", style = MaterialTheme.typography.headlineSmall)
                     RecipeMeta(data, cookedCount)
                     TagChips(data.recipe.tags)
-                    ActionButtons(data, cooked, confirmsOtherDay, liked, onAddToShopping, onPlan, onToggleCooked, onToggleLiked, onOwnTimer)
+                    ActionButtons(data, cooked, confirmsOtherDay, liked, onAddToShopping, onPlan, onToggleCooked, onToggleLiked, onOwnTimer, onPrint)
                     IngredientsSection(
                         data, targetServings, viewModel::setServings, gathered, viewModel::toggleIngredient,
                         Modifier.onGloballyPositioned { ingredientsBottom = (it.positionInParent().y + it.size.height).toInt() },
@@ -483,6 +495,10 @@ fun RecipeDetailScreen(
                 showExportSheet = false
                 exportMarkdownLauncher.launch(viewModel.suggestedFileName(ExportFormat.MARKDOWN))
             },
+            onPdf = {
+                showExportSheet = false
+                exportPdfLauncher.launch(viewModel.suggestedFileName(ExportFormat.PDF))
+            },
             onJson = {
                 showExportSheet = false
                 exportJsonLauncher.launch(viewModel.suggestedFileName(ExportFormat.SCHEMA_ORG_JSON))
@@ -523,7 +539,7 @@ fun RecipeDetailScreen(
 /** The recipe's share sheet: as a chat message, or as a file (Markdown, schema.org JSON). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ExportSheet(onDismiss: () -> Unit, onMessage: () -> Unit, onMarkdown: () -> Unit, onJson: () -> Unit) {
+private fun ExportSheet(onDismiss: () -> Unit, onMessage: () -> Unit, onMarkdown: () -> Unit, onPdf: () -> Unit, onJson: () -> Unit) {
     ModalBottomSheet(onDismissRequest = onDismiss) {
         ShareSheetTitle(stringResource(R.string.recipe_export_title))
         MessageShareRow(onMessage)
@@ -532,6 +548,12 @@ private fun ExportSheet(onDismiss: () -> Unit, onMessage: () -> Unit, onMarkdown
             title = R.string.recipe_export_markdown_title,
             description = R.string.recipe_export_markdown_desc,
             onClick = onMarkdown,
+        )
+        ShareOptionRow(
+            icon = Icons.Outlined.PictureAsPdf,
+            title = R.string.recipe_export_pdf_title,
+            description = R.string.recipe_export_pdf_desc,
+            onClick = onPdf,
         )
         ShareOptionRow(
             icon = Icons.Outlined.DataObject,
@@ -587,6 +609,7 @@ private fun ImageHeader(model: Any?, liked: Boolean, cooked: Boolean, modifier: 
 }
 
 /** Shopping / plan / cooked / like quick actions. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ActionButtons(
     data: RecipeWithDetails,
@@ -598,6 +621,7 @@ private fun ActionButtons(
     onToggleCooked: () -> Unit,
     onToggleLiked: () -> Unit,
     onTimer: () -> Unit,
+    onPrint: () -> Unit,
 ) {
     // Local spring-pop on the icon, fired from the tap (not the flow) and only when turning ON,
     // so it never plays on opening an already-liked/cooked recipe.
@@ -613,7 +637,8 @@ private fun ActionButtons(
         onToggleLiked()
     }
 
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+    // Wraps on very narrow screens instead of cutting off the last button.
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         if (data.ingredients.isNotEmpty()) {
             // Neutral (not green) — "add to the shopping list".
             OutlinedIconButton(onClick = onAddToShopping) {
@@ -670,6 +695,9 @@ private fun ActionButtons(
             OutlinedIconButton(onClick = onLike) {
                 Icon(Icons.Outlined.FavoriteBorder, contentDescription = stringResource(R.string.recipe_like), modifier = Modifier.scale(likeScale.value))
             }
+        }
+        OutlinedIconButton(onClick = onPrint) {
+            Icon(Icons.Outlined.Print, contentDescription = stringResource(R.string.recipe_print))
         }
     }
 }

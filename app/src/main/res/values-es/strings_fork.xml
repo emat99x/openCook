@@ -26,4 +26,7 @@
     <string name="backup_restore_skipped">%1$d omitidas: ya existe una receta con el mismo nombre.</string>
     <string name="share_selection">Compartir las recetas seleccionadas</string>
     <string name="share_selection_failed">No se pudo crear el archivo.</string>
+    <string name="recipe_export_pdf_title">PDF</string>
+    <string name="recipe_export_pdf_desc">Para imprimir o compartir: ingredientes y datos con la foto</string>
+    <string name="recipe_print">Imprimir</string>
 </resources>

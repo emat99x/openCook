@@ -49,6 +49,8 @@ enum class ExportFormat(val mime: String, val extension: String) {
 
     /** schema.org/Recipe JSON-LD — the interchange format other tools understand. */
     SCHEMA_ORG_JSON("application/json", "json"),
+
+    PDF("application/pdf", "pdf"),
 }
 
 /**
@@ -72,14 +74,15 @@ class RecipeExporter @Inject constructor(
     /** Render and write into [target]; a failed write deletes the half-written document. */
     suspend fun export(details: RecipeWithDetails, target: Uri, format: ExportFormat) =
         withContext(Dispatchers.IO) {
-            val text = when (format) {
-                ExportFormat.MARKDOWN -> renderMarkdown(details)
-                ExportFormat.SCHEMA_ORG_JSON -> renderJson(details)
+            val bytes = when (format) {
+                ExportFormat.MARKDOWN -> renderMarkdown(details).toByteArray()
+                ExportFormat.SCHEMA_ORG_JSON -> renderJson(details).toByteArray()
+                ExportFormat.PDF -> pdf(details)
             }
             try {
                 val out = context.contentResolver.openOutputStream(target)
                     ?: error("Cannot open $target")
-                out.use { it.write(text.toByteArray()) }
+                out.use { it.write(bytes) }
             } catch (e: Exception) {
                 // Never leave a truncated file behind — same rule as LocalBackupManager.
                 runCatching { DocumentsContract.deleteDocument(context.contentResolver, target) }
@@ -95,6 +98,10 @@ class RecipeExporter @Inject constructor(
      * .json is a complete recipe again instead of one that silently loses its picture.
      * Null when there are no local bytes — then the field simply stays absent.
      */
+    /** The print layout; also what the print button sends to the system print dialog. */
+    fun pdf(details: RecipeWithDetails): ByteArray =
+        RecipePdf.render(details, labels(), primaryImageFile(details))
+
     private fun renderJson(details: RecipeWithDetails): String =
         prettyJson.encodeToString(
             RecipeDto.serializer(),
