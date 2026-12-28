@@ -33,4 +33,8 @@
     <string name="oven_top">Top heat</string>
     <string name="oven_bottom">Bottom heat</string>
     <string name="oven_grill">Grill</string>
+    <string name="import_file_no_recipe">No openCook recipe found in this file.</string>
+    <string name="backup_restore_skipped">%1$d skipped: a recipe with the same name already exists.</string>
+    <string name="share_selection">Share selected recipes</string>
+    <string name="share_selection_failed">Could not create the file.</string>
 </resources>

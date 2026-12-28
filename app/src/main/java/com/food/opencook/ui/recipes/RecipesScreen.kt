@@ -224,6 +224,7 @@ fun RecipesScreen(
                     onSelectAll = viewModel::selectAll,
                     onEdit = { bulkEditing = true },
                     onDelete = { confirmDelete = true },
+                    shareAction = { SelectionShareButton(selection) },
                 )
             } else if (markedFolder != null) {
                 FolderTopBar(
@@ -551,6 +552,7 @@ private fun SelectionTopBar(
     onSelectAll: () -> Unit,
     onEdit: () -> Unit,
     onDelete: () -> Unit,
+    shareAction: @Composable () -> Unit,
 ) {
     val all = count == total
     val boxLabel = stringResource(if (all) R.string.recipes_select_none else R.string.recipes_select_all)
@@ -578,6 +580,7 @@ private fun SelectionTopBar(
         actions = {
             // Cookbook, meals and category have no icon anyone reads without a label, so
             // they share the app's one edit pencil and sit, labelled, in its sheet.
+            shareAction()
             IconButton(onClick = onEdit) {
                 Icon(Icons.Outlined.Edit, contentDescription = stringResource(R.string.recipe_edit))
             }

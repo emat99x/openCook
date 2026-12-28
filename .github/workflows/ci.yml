@@ -49,6 +49,10 @@ jobs:
       - name: Build APK
         run: ./gradlew assembleDebug
 
+      # openCook fork: nothing is published if the unit tests (backup round trips) fail.
+      - name: Unit tests
+        run: ./gradlew testDebugUnitTest
+
       # Tag, release title, APK and the version inside the app all carry the same version.
       - name: Publish release
         env:

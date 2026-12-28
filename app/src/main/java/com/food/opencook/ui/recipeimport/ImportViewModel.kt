@@ -167,7 +167,11 @@ class ImportViewModel @Inject constructor(
             _state.value = ImportState.Running(0, 0)
             _state.value = runCatching {
                 val bytes = withContext(Dispatchers.IO) { read() }
-                var recipes = withContext(Dispatchers.Default) { RecipeBundle.read(bytes, json) }
+                var recipes = withContext(Dispatchers.Default) {
+                    runCatching { RecipeBundle.read(bytes, json) }.getOrDefault(emptyList())
+                }
+                // Say so instead of reporting "0 imported, 0 skipped".
+                if (recipes.isEmpty()) error(context.getString(R.string.import_file_no_recipe))
                 if (limit != null && limit > 0) recipes = recipes.take(limit)
                 val total = recipes.size
                 var imported = 0
@@ -176,7 +180,12 @@ class ImportViewModel @Inject constructor(
                 recipes.forEachIndexed { index, imp ->
                     val result = runCatching { saveOne(imp, now) }.getOrNull()
                     // Saved → counted; Duplicate or a parse/save error → skipped.
-                    if (result?.result == SaveResult.Saved) imported++ else skipped++
+                    if (result?.result == SaveResult.Saved) {
+                        repository.reviveRecipe(result.recipeId)
+                        imported++
+                    } else {
+                        skipped++
+                    }
                     if ((index + 1) % 20 == 0 || index + 1 == total) {
                         _state.value = ImportState.Running(index + 1, total)
                     }

@@ -180,7 +180,12 @@ class BackupImporter @Inject constructor(
             val outcome = recipeRepository.saveRecipe(
                 mapped.recipe, mapped.ingredients, mapped.instructions, mapped.nutrition, images,
             )
-            if (outcome == SaveResult.Saved) imported++ else skipped++
+            if (outcome == SaveResult.Saved) {
+                recipeRepository.reviveRecipe(recipeId)
+                imported++
+            } else {
+                skipped++
+            }
             onProgress(BackupPhase.RECIPES, (index + 1).toFloat() / dtos.size)
         }
         return imported to skipped

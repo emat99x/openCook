@@ -27,6 +27,7 @@ import android.provider.DocumentsContract
 import android.util.Base64
 import com.food.opencook.R
 import com.food.opencook.data.backup.RecipeDtoEncoder
+import com.food.opencook.data.recipeimport.MarkdownRecipeData
 import com.food.opencook.data.local.relation.RecipeWithDetails
 import com.food.opencook.data.remote.dto.RecipeDto
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -59,7 +60,7 @@ enum class ExportFormat(val mime: String, val extension: String) {
 @Singleton
 class RecipeExporter @Inject constructor(
     @ApplicationContext private val context: Context,
-    json: Json,
+    private val json: Json,
 ) {
     // Same tolerant settings as everywhere else, but indented so an exported file
     // opens like a document, not like a wire payload.
@@ -101,6 +102,16 @@ class RecipeExporter @Inject constructor(
         ) + "\n"
 
     private fun renderMarkdown(details: RecipeWithDetails): String =
+        MarkdownRecipeData.append(readableMarkdown(details), dataJson(details))
+
+    /** The lossless form of the recipe, photo uncropped, hidden at the end of the Markdown. */
+    private fun dataJson(details: RecipeWithDetails): String =
+        json.encodeToString(
+            RecipeDto.serializer(),
+            RecipeDtoEncoder.encode(details, imageRef = imageDataUri(details, cropRatio = null)),
+        )
+
+    private fun readableMarkdown(details: RecipeWithDetails): String =
         RecipeMarkdown.render(
             details = details,
             labels = labels(),

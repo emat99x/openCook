@@ -22,4 +22,8 @@
     <string name="oven_top">Calor arriba</string>
     <string name="oven_bottom">Calor abajo</string>
     <string name="oven_grill">Grill</string>
+    <string name="import_file_no_recipe">No se encontró ninguna receta en este archivo.</string>
+    <string name="backup_restore_skipped">%1$d omitidas: ya existe una receta con el mismo nombre.</string>
+    <string name="share_selection">Compartir las recetas seleccionadas</string>
+    <string name="share_selection_failed">No se pudo crear el archivo.</string>
 </resources>

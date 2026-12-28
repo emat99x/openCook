@@ -54,6 +54,17 @@
             </intent-filter>
         </activity>
 
+        <!-- openCook fork: hands the ZIP of selected recipes to the share sheet. -->
+        <provider
+            android:name=".share.ForkFileProvider"
+            android:authorities="${applicationId}.forkfiles"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/fork_file_paths" />
+        </provider>
+
         <!-- On-demand WorkManager init: remove the default initializer so the
              Hilt-aware factory in OpenCookApplication is used instead. -->
         <provider

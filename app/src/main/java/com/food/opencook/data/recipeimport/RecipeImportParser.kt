@@ -107,7 +107,10 @@ object RecipeImportParser {
         // into quantity/unit/name so the recipe can still be scaled.
         val structured = extractStructuredIngredients(obj)
             ?: extractIngredients(obj).map { IngredientLineParser.parse(it) }
-        if (name.isNullOrBlank() || (structured.isEmpty() && instructions.isEmpty())) return null
+        // Our own exports are restored as they are, even a recipe that only has a name, a time
+        // or an oven setting so far. Only foreign data has to look like a recipe.
+        val ownExport = obj.containsKey("openCookCreatedAt")
+        if (!ownExport && (name.isNullOrBlank() || (structured.isEmpty() && instructions.isEmpty()))) return null
 
         val yieldStr = obj.firstString("recipeYield", "yield", "Portionen", "servings")
         // Our own backup key first, then the site's schema.org category (see [schemaCategory]).
@@ -155,6 +158,7 @@ object RecipeImportParser {
                 unit = o.firstString("unit"),
                 name = n,
                 openCookId = o.firstString("openCookId"),
+                openCookSection = o.firstString("openCookSection"),
             )
         }
         return items.ifEmpty { null }

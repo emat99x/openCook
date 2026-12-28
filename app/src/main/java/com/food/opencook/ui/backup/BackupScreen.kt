@@ -258,11 +258,15 @@ private fun ResultCard(state: BackupState, onDismiss: () -> Unit) {
             state.manifest.counts.recipes,
             state.manifest.counts.images,
         )
-        is BackupState.Restored -> stringResource(
-            R.string.backup_restore_done,
-            state.result.recipesImported,
-            state.result.imagesRestored,
-        )
+        is BackupState.Restored -> {
+            val done = stringResource(
+                R.string.backup_restore_done,
+                state.result.recipesImported,
+                state.result.imagesRestored,
+            )
+            val skipped = state.result.recipesSkipped
+            if (skipped > 0) done + "\n" + stringResource(R.string.backup_restore_skipped, skipped) else done
+        }
         is BackupState.Failed -> when (val reason = state.reason) {
             is BackupRejected.TooNew -> stringResource(R.string.backup_error_too_new)
             is BackupRejected.Unsafe -> stringResource(R.string.backup_error_unsafe)

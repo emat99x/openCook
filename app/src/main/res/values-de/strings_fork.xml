@@ -33,4 +33,8 @@
     <string name="oven_top">Oberhitze</string>
     <string name="oven_bottom">Unterhitze</string>
     <string name="oven_grill">Grill</string>
+    <string name="import_file_no_recipe">In dieser Datei wurde kein Rezept gefunden.</string>
+    <string name="backup_restore_skipped">%1$d übersprungen: Ein Rezept mit gleichem Namen ist schon vorhanden.</string>
+    <string name="share_selection">Ausgewählte Rezepte teilen</string>
+    <string name="share_selection_failed">Die Datei konnte nicht erstellt werden.</string>
 </resources>

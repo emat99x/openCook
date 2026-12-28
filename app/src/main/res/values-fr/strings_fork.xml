@@ -22,4 +22,8 @@
     <string name="oven_top">Voûte</string>
     <string name="oven_bottom">Sole</string>
     <string name="oven_grill">Gril</string>
+    <string name="import_file_no_recipe">Aucune recette trouvée dans ce fichier.</string>
+    <string name="backup_restore_skipped">%1$d ignorées : une recette du même nom existe déjà.</string>
+    <string name="share_selection">Partager les recettes sélectionnées</string>
+    <string name="share_selection_failed">Impossible de créer le fichier.</string>
 </resources>

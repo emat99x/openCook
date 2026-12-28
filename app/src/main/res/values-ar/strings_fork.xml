@@ -26,4 +26,8 @@
     <string name="oven_top">تسخين علوي</string>
     <string name="oven_bottom">تسخين سفلي</string>
     <string name="oven_grill">شواية</string>
+    <string name="import_file_no_recipe">لم يتم العثور على وصفة في هذا الملف.</string>
+    <string name="backup_restore_skipped">تم تخطي %1$d: توجد وصفة بالاسم نفسه.</string>
+    <string name="share_selection">مشاركة الوصفات المحددة</string>
+    <string name="share_selection_failed">تعذر إنشاء الملف.</string>
 </resources>

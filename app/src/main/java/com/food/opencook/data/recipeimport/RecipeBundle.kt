@@ -41,7 +41,14 @@ data class ImportedRecipe(
 object RecipeBundle {
 
     fun read(bytes: ByteArray, json: Json): List<ImportedRecipe> =
-        if (isZip(bytes)) readZip(bytes, json) else readJson(bytes.decodeToString(), json)
+        if (isZip(bytes)) {
+            readZip(bytes, json)
+        } else {
+            val text = bytes.decodeToString()
+            // A Markdown file exported by openCook carries the recipe as a hidden data block.
+            val embedded = MarkdownRecipeData.extract(text)
+            readJson(embedded ?: text, json)
+        }
 
     private fun isZip(b: ByteArray): Boolean =
         b.size >= 4 && b[0] == 0x50.toByte() && b[1] == 0x4B.toByte() &&

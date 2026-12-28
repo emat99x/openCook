@@ -4,6 +4,21 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [emat99x/openCook](https://github.com/emat99x/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
+## 0.5.1-dev(12) – 2026-12-28
+
+### Fixed
+- Ingredient subheadings were lost when restoring a backup or importing a recipe file.
+- A recipe with neither ingredients nor steps was silently dropped on restore.
+- A deleted and then restored recipe could be removed again by the next sync.
+- The restore result now also reports skipped recipes; importing a file without a recipe says so
+  instead of "0 imported".
+
+### Added
+- Exported Markdown files can be imported again (the recipe data is stored invisibly in the file).
+  Files exported by earlier builds do not contain it.
+- Share button for selected recipes: a ZIP in the backup format with just those recipes.
+- CI runs the unit tests before publishing.
+
 ## 0.5.1-dev(11) – 2026-12-27
 
 **New package name: this build installs as a separate, empty app.** To move your data, make a

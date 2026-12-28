@@ -434,6 +434,14 @@ class RecipeRepository @Inject constructor(
         mealPlanRepository.deleteEntriesForRecipe(recipeId)
     }
 
+    /**
+     * Cancels an earlier deletion of [recipeId] in the sync log. A restored recipe keeps its id;
+     * without this the old deletion would still win and remove it again at the next sync.
+     */
+    suspend fun reviveRecipe(recipeId: String) {
+        recordChanges(listOf(FieldChange(SyncDatasets.RECIPES, recipeId, SyncDatasets.COLUMN_DELETED, "false")))
+    }
+
     /** [deleteRecipe] for each of [recipeIds] — the recipe list's multi-select delete. */
     suspend fun deleteRecipes(recipeIds: Collection<String>) {
         recipeIds.forEach { deleteRecipe(it) }
