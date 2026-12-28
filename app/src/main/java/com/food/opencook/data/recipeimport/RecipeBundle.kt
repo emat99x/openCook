@@ -41,7 +41,9 @@ data class ImportedRecipe(
 object RecipeBundle {
 
     fun read(bytes: ByteArray, json: Json): List<ImportedRecipe> =
-        if (isZip(bytes)) {
+        if (MeinKochbuchImport.isGzip(bytes)) {
+            MeinKochbuchImport.read(bytes, json)
+        } else if (isZip(bytes)) {
             readZip(bytes, json)
         } else {
             val text = bytes.decodeToString()

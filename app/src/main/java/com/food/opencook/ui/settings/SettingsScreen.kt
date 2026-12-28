@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material.icons.outlined.Backup
 import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.material.icons.outlined.Home
@@ -54,6 +55,7 @@ fun SettingsScreen(
     onOpenAppearance: () -> Unit = {},
     onOpenBackup: () -> Unit = {},
     onOpenAbout: () -> Unit = {},
+    onOpenExperimental: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -128,6 +130,13 @@ fun SettingsScreen(
                 title = stringResource(R.string.settings_backup),
                 subtitle = lastBackup ?: stringResource(R.string.settings_backup_subtitle),
                 onClick = onOpenBackup,
+                showChevron = true,
+            )
+            SettingsRow(
+                icon = Icons.Outlined.Science,
+                title = stringResource(R.string.experimental_title),
+                subtitle = stringResource(R.string.experimental_subtitle),
+                onClick = onOpenExperimental,
                 showChevron = true,
             )
             SettingsRow(

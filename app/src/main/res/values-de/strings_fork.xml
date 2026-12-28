@@ -43,4 +43,12 @@
     <string name="review_source">Quelle</string>
     <string name="review_source_hint">z. B. Oma oder ein Link</string>
     <string name="recipe_source">Quelle: %1$s</string>
+    <string name="experimental_title">Experimentelle Funktionen</string>
+    <string name="experimental_subtitle">Import aus „Mein Kochbuch“</string>
+    <string name="mk_intro">Übernimmt Rezepte aus der App „Mein Kochbuch“ (T. Schwarz). Deren Gesamtzeit wird als Kochzeit übernommen. Bilder einzelner Schritte, Speiseplan und Einkaufsliste werden nicht importiert. Rezepte, deren Name schon vorhanden ist, werden übersprungen.</string>
+    <string name="mk_backup_title">Backup importieren</string>
+    <string name="mk_backup_subtitle">Eine .bckp-Datei mit allen Rezepten. Für Fotos, die nur als Web-Link gespeichert sind, ist Internet nötig.</string>
+    <string name="mk_recipe_title">Einzelrezept importieren</string>
+    <string name="mk_recipe_subtitle">Eine .rcp-Datei</string>
+    <string name="mk_running">%1$d von %2$d wird importiert. Bitte diese Seite offen lassen.</string>
 </resources>

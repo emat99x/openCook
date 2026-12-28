@@ -32,4 +32,12 @@
     <string name="review_source">Fuente</string>
     <string name="review_source_hint">p. ej. la abuela o un enlace</string>
     <string name="recipe_source">Fuente: %1$s</string>
+    <string name="experimental_title">Funciones experimentales</string>
+    <string name="experimental_subtitle">Importar desde «Mein Kochbuch»</string>
+    <string name="mk_intro">Importa las recetas de la aplicación «Mein Kochbuch» (T. Schwarz). Su tiempo total se usa como tiempo de cocción. No se importan las fotos de los pasos, el plan de comidas ni la lista de la compra. Las recetas cuyo nombre ya existe se omiten.</string>
+    <string name="mk_backup_title">Importar copia de seguridad</string>
+    <string name="mk_backup_subtitle">Un archivo .bckp con todas las recetas. Las fotos guardadas como enlaces web necesitan Internet.</string>
+    <string name="mk_recipe_title">Importar una receta</string>
+    <string name="mk_recipe_subtitle">Un archivo .rcp</string>
+    <string name="mk_running">Importando %1$d de %2$d. Deja esta página abierta.</string>
 </resources>

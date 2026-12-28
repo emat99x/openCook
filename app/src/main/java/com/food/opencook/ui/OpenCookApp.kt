@@ -74,6 +74,8 @@ import com.food.opencook.BuildConfig
 import com.food.opencook.R
 import com.food.opencook.data.notification.JobNotifier
 import com.food.opencook.sync.SyncStatus
+import com.food.opencook.ui.settings.EXPERIMENTAL_ROUTE
+import com.food.opencook.ui.settings.ForkExperimentalScreen
 import com.food.opencook.ui.backup.BackupScreen
 import com.food.opencook.ui.barcode.BarcodeScanScreen
 import com.food.opencook.ui.capture.CameraCaptureScreen
@@ -383,6 +385,7 @@ private fun AppNavHost(
                 onOpenAppearance = { navController.navigate(Routes.SETTINGS_APPEARANCE) },
                 onOpenBackup = { navController.navigate(Routes.BACKUP) },
                 onOpenAbout = { navController.navigate(Routes.SETTINGS_ABOUT) },
+                onOpenExperimental = { navController.navigate(EXPERIMENTAL_ROUTE) },
             )
         }
         composable(Routes.SETTINGS_HOUSEHOLD) {
@@ -396,6 +399,9 @@ private fun AppNavHost(
         }
         composable(Routes.SETTINGS_ABOUT) {
             AboutScreen(onBack = { navController.popBackStack() })
+        }
+        composable(EXPERIMENTAL_ROUTE) {
+            ForkExperimentalScreen(onBack = { navController.popBackStack() })
         }
         composable(Routes.BACKUP) {
             BackupScreen(onBack = { navController.popBackStack() })

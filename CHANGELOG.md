@@ -4,6 +4,12 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [emat99x/openCook](https://github.com/emat99x/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
+## 0.5.2-dev(1) – 2026-12-28
+
+### Added
+- More → Experimental features: import a backup (.bckp) or a single recipe (.rcp) of the app
+  "Mein Kochbuch". Its total time becomes the cooking time.
+
 ## 0.5.2 – 2026-12-28
 
 ### Changed

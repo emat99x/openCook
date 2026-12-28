@@ -36,4 +36,12 @@
     <string name="review_source">المصدر</string>
     <string name="review_source_hint">مثلاً الجدة أو رابط</string>
     <string name="recipe_source">المصدر: %1$s</string>
+    <string name="experimental_title">ميزات تجريبية</string>
+    <string name="experimental_subtitle">الاستيراد من «Mein Kochbuch»</string>
+    <string name="mk_intro">ينقل الوصفات من تطبيق «Mein Kochbuch» (T. Schwarz). يصبح الوقت الإجمالي هو وقت الطهي. لا يتم استيراد صور الخطوات ولا خطة الوجبات ولا قائمة التسوق. يتم تخطي الوصفات الموجودة بالاسم نفسه.</string>
+    <string name="mk_backup_title">استيراد نسخة احتياطية</string>
+    <string name="mk_backup_subtitle">ملف ‎.bckp يحتوي على جميع الوصفات. الصور المحفوظة كروابط تحتاج إلى الإنترنت.</string>
+    <string name="mk_recipe_title">استيراد وصفة واحدة</string>
+    <string name="mk_recipe_subtitle">ملف ‎.rcp</string>
+    <string name="mk_running">استيراد %1$d من %2$d. يرجى إبقاء هذه الصفحة مفتوحة.</string>
 </resources>
