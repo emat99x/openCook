@@ -85,10 +85,16 @@ object MeinKochbuchImport {
             // An id keeps the importer from splitting a single step into sentences.
             .map { HowToStepDto(text = it, openCookId = UUID.randomUUID().toString()) }
 
-        // The primary folder first; openCook has one collection, further folders become tags.
-        val folderIds = listOfNotNull(recipe.text("fol")) +
-            (recipe["folders"] as? JsonArray).orEmpty().mapNotNull { (it as? JsonPrimitive)?.contentOrNull }
-        val folderNames = folderIds.distinct().mapNotNull { folders[it] }
+        // "Folders" work like tags there: a recipe can be in several. Only an unambiguous one
+        // becomes the collection. `fol` is a leftover from earlier versions of that app and often
+        // outdated, so it only counts when the list is empty.
+        val listed = (recipe["folders"] as? JsonArray).orEmpty()
+            .mapNotNull { (it as? JsonPrimitive)?.contentOrNull }
+            .distinct()
+            .mapNotNull { folders[it] }
+        val folderNames = listed.ifEmpty { listOfNotNull(recipe.text("fol")?.let { folders[it] }) }
+        // Several folders: kept as tags, except those already shown as a category.
+        val tags = if (folderNames.size > 1) folderNames.filter { categoryOf(it) == null } else emptyList()
 
         val portions = recipe.text("prs")?.toDoubleOrNull()?.takeIf { it > 0 }
         val unit = recipe.text("prsTp")
@@ -109,9 +115,9 @@ object MeinKochbuchImport {
                 openCookCategory = RecipeCategories.toStored(folderNames.mapNotNull(::categoryOf)),
                 openCookIngredients = ingredients,
                 recipeInstructions = steps,
-                openCookTags = folderNames.drop(1),
+                openCookTags = tags,
                 cookTime = minutes?.let { "PT${it}M" },
-                cookbook = folderNames.firstOrNull(),
+                cookbook = folderNames.singleOrNull(),
                 url = source?.takeIf { SourceLink.isWebUrl(it) },
                 openCookSource = source?.takeUnless { SourceLink.isWebUrl(it) },
             ),

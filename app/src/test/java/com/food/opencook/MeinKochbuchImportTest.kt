@@ -42,7 +42,7 @@ class MeinKochbuchImportTest {
         val read = RecipeBundle.read(file, json).single()
         assertArrayEquals(photo, read.imageBytes)
         val out = read.dto.toMappedRecipe(sourcePhotoId = null, now = 0)
-        assertEquals("Dessert", out.recipe.cookbook)
+        assertNull("several folders: no collection", out.recipe.cookbook)
         assertEquals("Extra", out.recipe.tags)
         assertEquals("dessert", out.recipe.category)
         assertEquals("Stück", out.recipe.servingsUnit)
@@ -54,6 +54,26 @@ class MeinKochbuchImportTest {
         assertEquals(listOf("Teig", "Teig"), out.ingredients.map { it.section })
         assertEquals(listOf(500.0, null), out.ingredients.map { it.quantity })
         assertEquals(listOf("Kneten. Ruhen lassen."), out.instructions.map { it.text })
+    }
+
+    @Test
+    fun aSingleFolderBecomesTheCollectionEvenIfTheOldFieldSaysOtherwise() {
+        val one = recipe.replace("\"folders\":[\"f1\",\"f2\"]", "\"folders\":[\"f1\"]")
+        val file = gzip("""{"recipes":{"a":$one},"folders":{"f1":{"nm":"Extra"},"f2":{"nm":"Dessert"}}}""")
+        val out = RecipeBundle.read(file, json).single().dto.toMappedRecipe(sourcePhotoId = null, now = 0)
+        assertEquals("Extra", out.recipe.cookbook)
+        assertNull(out.recipe.tags)
+        assertNull(out.recipe.category)
+    }
+
+    @Test
+    fun portionUnitsAreKept() {
+        fun unit(stored: String) = RecipeBundle.read(gzip(recipe.replace("\"Stück\"", "\"$stored\"")), json)
+            .single().dto.toMappedRecipe(sourcePhotoId = null, now = 0).recipe.servingsUnit
+        // The default word stays unset, so openCook shows it in the device's language.
+        assertNull(unit("Portionen"))
+        assertNull(unit("Portion"))
+        listOf("Stück", "Stk.", "Backbleche", "Muffins").forEach { assertEquals(it, unit(it)) }
     }
 
     @Test
