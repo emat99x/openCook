@@ -250,7 +250,6 @@ fun RecipesScreen(
                     name = singleMarked,
                     count = markedFolders.size,
                     onClose = unmarkFolders,
-                    onIcon = { choosingIcon = true },
                     onRename = { renamingFolder = true },
                     onDelete = { deletingFolders = true },
                     shareAction = {
@@ -500,6 +499,11 @@ fun RecipesScreen(
         RenameFolderDialog(
             name = key,
             folderKeys = folderKeys,
+            iconKey = folderIcons[key],
+            onIcon = {
+                renamingFolder = false
+                choosingIcon = true
+            },
             onRename = { newName ->
                 renamingFolder = false
                 unmarkFolders()

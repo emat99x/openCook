@@ -21,6 +21,8 @@ into `strings_fork.xml`; touch upstream files only where a call or a field has t
 - **Removed on purpose:** the dev launcher icon in `app/src/debug/res`, the recipe language
   row in the household settings (now under Appearance).
 - **Version.** Raise `baseVersionName` for every normal release; pre-releases then count from 1 again.
+- **Updater.** `ForkUpdate.kt` reads the releases of `emat99x/openCook`; tags must stay
+  `<release>` or `<release>-dev(<n>)`, and pre-releases must stay marked as such.
 - **Source field.** `recipes.sourceUrl` holds free text or a web address (`openCookSource` in
   exports for text).
 - **Application id** `com.food.opencook.emat99x`, so the fork installs next to the original.

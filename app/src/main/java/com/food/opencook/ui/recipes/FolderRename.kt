@@ -21,6 +21,8 @@ package com.food.opencook.ui.recipes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
@@ -28,7 +30,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.material.icons.outlined.Category
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.ui.Alignment
@@ -68,7 +69,6 @@ internal fun FolderTopBar(
     name: String?,
     count: Int,
     onClose: () -> Unit,
-    onIcon: () -> Unit,
     onRename: () -> Unit,
     onDelete: () -> Unit,
     shareAction: @Composable () -> Unit,
@@ -88,9 +88,6 @@ internal fun FolderTopBar(
         },
         actions = {
             if (name != null) {
-                IconButton(onClick = onIcon) {
-                    Icon(Icons.Outlined.Category, contentDescription = stringResource(R.string.folder_icon))
-                }
                 IconButton(onClick = onRename) {
                     Icon(Icons.Outlined.Edit, contentDescription = stringResource(R.string.recipes_folder_rename))
                 }
@@ -176,6 +173,8 @@ internal fun FolderIconDialog(selected: String?, onPick: (String?) -> Unit, onDi
 internal fun RenameFolderDialog(
     name: String,
     folderKeys: Set<String>,
+    iconKey: String?,
+    onIcon: () -> Unit,
     onRename: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -185,6 +184,7 @@ internal fun RenameFolderDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.recipes_folder_rename)) },
         text = {
+            Column {
             OutlinedTextField(
                 value = value,
                 onValueChange = { value = it.replace("\n", " ") },
@@ -194,6 +194,11 @@ internal fun RenameFolderDialog(
                 },
                 modifier = Modifier.fillMaxWidth(),
             )
+            TextButton(onClick = onIcon, modifier = Modifier.padding(top = 8.dp)) {
+                Icon(folderIcon(iconKey), contentDescription = null, modifier = Modifier.size(24.dp))
+                Text(stringResource(R.string.folder_icon), modifier = Modifier.padding(start = 8.dp))
+            }
+            }
         },
         confirmButton = {
             TextButton(

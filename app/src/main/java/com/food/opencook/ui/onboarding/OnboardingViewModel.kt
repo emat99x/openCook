@@ -105,7 +105,7 @@ class OnboardingViewModel @Inject constructor(
      * household. A known server URL is only cached here; it's used to skip discovery in
      * [chooseServerMode], not to skip the mode picker.
      */
-    fun onEnter() {
+    fun onEnter(then: () -> Unit = {}) {
         viewModelScope.launch {
             val url = settings.serverUrlOnce()
             _state.update {
@@ -119,6 +119,7 @@ class OnboardingViewModel @Inject constructor(
                     step = OnboardingStep.MODE,
                 )
             }
+            then()
         }
     }
 

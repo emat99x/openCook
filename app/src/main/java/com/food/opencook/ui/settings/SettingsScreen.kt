@@ -56,6 +56,7 @@ fun SettingsScreen(
     onOpenBackup: () -> Unit = {},
     onOpenAbout: () -> Unit = {},
     onOpenExperimental: () -> Unit = {},
+    onOpenConnect: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -107,8 +108,8 @@ fun SettingsScreen(
                 SettingsRow(
                     icon = Icons.Outlined.Dns,
                     title = stringResource(R.string.settings_connect_server),
-                    subtitle = stringResource(R.string.settings_connect_server_hint),
-                    onClick = { viewModel.connectToServer() },
+                    subtitle = stringResource(R.string.connect_current),
+                    onClick = onOpenConnect,
                     showChevron = true,
                 )
             }
@@ -139,6 +140,7 @@ fun SettingsScreen(
                 onClick = onOpenExperimental,
                 showChevron = true,
             )
+            ForkUpdateRow()
             SettingsRow(
                 icon = Icons.Outlined.Info,
                 title = stringResource(R.string.settings_about),

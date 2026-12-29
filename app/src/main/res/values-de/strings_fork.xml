@@ -44,7 +44,7 @@
     <string name="review_source_hint">z. B. Oma oder ein Link</string>
     <string name="recipe_source">Quelle: %1$s</string>
     <string name="experimental_title">Experimentelle Funktionen</string>
-    <string name="experimental_subtitle">Import aus „Mein Kochbuch“</string>
+    <string name="experimental_subtitle">Update-Kanal</string>
     <string name="mk_intro">Übernimmt Rezepte aus der App „Mein Kochbuch“ (T. Schwarz). Deren Gesamtzeit wird als Kochzeit übernommen. Bilder einzelner Schritte, Speiseplan und Einkaufsliste werden nicht importiert. Rezepte, deren Name schon vorhanden ist, werden übersprungen.</string>
     <string name="mk_backup_title">Backup importieren</string>
     <string name="mk_backup_subtitle">Eine .bckp-Datei mit allen Rezepten. Für Fotos, die nur als Web-Link gespeichert sind, ist Internet nötig.</string>
@@ -83,4 +83,25 @@
     <string name="folder_icon_coffee">Kaffee</string>
     <string name="folder_icon_star">Stern</string>
     <string name="folder_icon_heart">Herz</string>
+    <string name="mk_section">„Mein Kochbuch“ (experimentell)</string>
+    <string name="connect_current">Aktuell: nur auf diesem Handy</string>
+    <string name="update_check">Nach Update suchen</string>
+    <string name="update_check_hint">Installiert: %1$s</string>
+    <string name="update_title">Update</string>
+    <string name="update_checking">Frage GitHub ab …</string>
+    <string name="update_none">Es gibt keine neuere Version.</string>
+    <string name="update_available">Version %1$s ist verfügbar (%2$d MB).</string>
+    <string name="update_download">Herunterladen</string>
+    <string name="update_downloading">Wird heruntergeladen …</string>
+    <string name="update_ready">Heruntergeladen. Android fragt vor der Installation nach; beim ersten Mal musst du openCook auch erlauben, Apps zu installieren, und danach erneut auf Installieren tippen.</string>
+    <string name="update_install">Installieren</string>
+    <string name="update_failed">Das hat nicht geklappt. Prüfe die Internetverbindung und versuche es erneut.</string>
+    <string name="update_prereleases">Pre-Releases als Update laden</string>
+    <string name="update_prereleases_hint">Aus: nur stabile Versionen. Eine ältere Version wird nie angeboten.</string>
+    <string name="incoming_title">Rezepte importieren</string>
+    <string name="incoming_single">„%1$s“ importieren?</string>
+    <string name="incoming_all">Alle</string>
+    <string name="incoming_import">Importieren</string>
+    <string name="incoming_import_count">Importieren (%1$d)</string>
+    <string name="incoming_unsupported">openCook kann diese Datei nicht importieren. Möglich sind JSON-, Markdown- und ZIP-Dateien.</string>
 </resources>

@@ -56,6 +56,8 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -90,12 +92,28 @@ import com.food.opencook.ui.components.rememberLocalNetworkRequest
 import com.food.opencook.ui.theme.Spacing
 
 @Composable
-fun OnboardingScreen(viewModel: OnboardingViewModel = hiltViewModel()) {
+fun OnboardingScreen(
+    viewModel: OnboardingViewModel = hiltViewModel(),
+    /** openCook fork: opened from the settings, start at this step and offer a way back. */
+    start: OnboardingStep? = null,
+    onExit: (() -> Unit)? = null,
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     // Reset transient state each time onboarding appears (the VM is host-scoped and
     // reused after leaving a household).
-    LaunchedEffect(Unit) { viewModel.onEnter() }
+    var started by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        viewModel.onEnter {
+            if (start == OnboardingStep.SERVER) viewModel.chooseServerMode()
+            if (start == OnboardingStep.PEERS) viewModel.chooseServerlessMode()
+            started = start != null
+        }
+    }
+    // Back to the mode picker means back to the settings page the setup was opened from.
+    LaunchedEffect(started, state.step) {
+        if (started && viewModel.state.value.step == OnboardingStep.MODE) onExit?.invoke()
+    }
 
     // Android 17: the server and peer paths need LAN access. Ask when such a mode is
     // picked, then continue either way — a denial shows the explanation in that step.
@@ -131,6 +149,11 @@ fun OnboardingScreen(viewModel: OnboardingViewModel = hiltViewModel()) {
                 .padding(horizontal = Spacing.xl, vertical = Spacing.xl),
             verticalArrangement = Arrangement.spacedBy(Spacing.xl),
         ) {
+            if (onExit != null) {
+                IconButton(onClick = viewModel::back) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
+                }
+            }
             Hero()
 
             when (state.step) {

@@ -44,7 +44,7 @@
     <string name="review_source_hint">e.g. Grandma or a link</string>
     <string name="recipe_source">Source: %1$s</string>
     <string name="experimental_title">Experimental features</string>
-    <string name="experimental_subtitle">Import from “Mein Kochbuch”</string>
+    <string name="experimental_subtitle">Update channel</string>
     <string name="mk_intro">Takes over recipes from the app “Mein Kochbuch” (T. Schwarz). Their total time becomes the cooking time. Photos of single steps, the meal plan and the shopping list are not imported. Recipes whose name already exists are skipped.</string>
     <string name="mk_backup_title">Import backup</string>
     <string name="mk_backup_subtitle">A .bckp file with all recipes. Photos stored as web links need an internet connection.</string>
@@ -83,4 +83,25 @@
     <string name="folder_icon_coffee">Coffee</string>
     <string name="folder_icon_star">Star</string>
     <string name="folder_icon_heart">Heart</string>
+    <string name="mk_section">“Mein Kochbuch” (experimental)</string>
+    <string name="connect_current">Currently: only on this phone</string>
+    <string name="update_check">Check for update</string>
+    <string name="update_check_hint">Installed: %1$s</string>
+    <string name="update_title">Update</string>
+    <string name="update_checking">Asking GitHub…</string>
+    <string name="update_none">There is no newer version.</string>
+    <string name="update_available">Version %1$s is available (%2$d MB).</string>
+    <string name="update_download">Download</string>
+    <string name="update_downloading">Downloading…</string>
+    <string name="update_ready">Downloaded. Android asks you to confirm the installation; the first time you also have to allow openCook to install apps, then tap Install again.</string>
+    <string name="update_install">Install</string>
+    <string name="update_failed">That did not work. Check the internet connection and try again.</string>
+    <string name="update_prereleases">Update to pre-releases</string>
+    <string name="update_prereleases_hint">Off: only stable releases. An older version is never offered.</string>
+    <string name="incoming_title">Import recipes</string>
+    <string name="incoming_single">Import “%1$s”?</string>
+    <string name="incoming_all">All</string>
+    <string name="incoming_import">Import</string>
+    <string name="incoming_import_count">Import (%1$d)</string>
+    <string name="incoming_unsupported">openCook cannot import this file. It takes JSON, Markdown and ZIP files.</string>
 </resources>

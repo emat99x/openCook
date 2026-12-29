@@ -30,6 +30,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.food.opencook.share.ForkImportActivity
 import com.food.opencook.share.ShareImportBus
 import com.food.opencook.ui.OpenCookApp
 import com.food.opencook.ui.ThemeViewModel
@@ -79,6 +80,15 @@ class MainActivity : ComponentActivity() {
     /** Pull the recipe URL out of a "share text" intent and hand it to the import flow. */
     private fun handleShareIntent(intent: Intent?) {
         if (intent?.action != Intent.ACTION_SEND || intent.type != "text/plain") return
+        // openCook fork: some apps share a Markdown or JSON file as plain text.
+        if (intent.hasExtra(Intent.EXTRA_STREAM)) {
+            startActivity(
+                Intent(intent).setClass(this, ForkImportActivity::class.java)
+                    .setFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),
+            )
+            intent.removeExtra(Intent.EXTRA_STREAM)
+            return
+        }
         val text = intent.getStringExtra(Intent.EXTRA_TEXT) ?: return
         // EXTRA_TEXT may be "Title https://…" — take the first http(s) URL.
         val url = Regex("""https?://\S+""").find(text)?.value ?: return

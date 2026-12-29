@@ -89,6 +89,13 @@ import com.food.opencook.ui.mealplan.MealPlanScreen
 import com.food.opencook.ui.navigation.Routes
 import com.food.opencook.ui.navigation.TopLevelDestination
 import com.food.opencook.ui.onboarding.OnboardingScreen
+import com.food.opencook.ui.onboarding.OnboardingStep
+import com.food.opencook.ui.recipeimport.ForkIncomingImport
+import com.food.opencook.ui.settings.CONNECT_ROUTE
+import com.food.opencook.ui.settings.CONNECT_SETUP_ROUTE
+import com.food.opencook.ui.settings.ForkConnectScreen
+import com.food.opencook.ui.settings.ForkConnectSetup
+import com.food.opencook.ui.settings.connectSetupRoute
 import com.food.opencook.ui.recipeimport.ImportViewModel
 import com.food.opencook.ui.recipeimport.ShareImportState
 import com.food.opencook.ui.recipes.RecipeDetailScreen
@@ -161,7 +168,7 @@ private fun MainScaffold() {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
     val currentRoute = currentDestination?.route
-    val showShell = currentRoute !in Routes.fullScreenRoutes
+    val showShell = currentRoute !in Routes.fullScreenRoutes && currentRoute != CONNECT_SETUP_ROUTE
 
     val navigateToTab: (String) -> Unit = { route ->
         navController.navigate(route) {
@@ -291,6 +298,9 @@ private fun MainScaffold() {
         }
     }
 
+    // openCook fork: files shared to or opened with openCook, and the choice of recipes.
+    ForkIncomingImport(importViewModel, snackbarHostState)
+
     // Adaptive: bar (compact) / rail (medium) / drawer (expanded); hidden on full-screen flows.
     val layoutType = if (showShell) {
         NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo(currentWindowAdaptiveInfoV2())
@@ -386,6 +396,7 @@ private fun AppNavHost(
                 onOpenBackup = { navController.navigate(Routes.BACKUP) },
                 onOpenAbout = { navController.navigate(Routes.SETTINGS_ABOUT) },
                 onOpenExperimental = { navController.navigate(EXPERIMENTAL_ROUTE) },
+                onOpenConnect = { navController.navigate(CONNECT_ROUTE) },
             )
         }
         composable(Routes.SETTINGS_HOUSEHOLD) {
@@ -402,6 +413,19 @@ private fun AppNavHost(
         }
         composable(EXPERIMENTAL_ROUTE) {
             ForkExperimentalScreen(onBack = { navController.popBackStack() })
+        }
+        composable(CONNECT_ROUTE) {
+            ForkConnectScreen(
+                onBack = { navController.popBackStack() },
+                onSetUp = { navController.navigate(connectSetupRoute(it)) },
+            )
+        }
+        composable(CONNECT_SETUP_ROUTE) { entry ->
+            ForkConnectSetup(
+                step = OnboardingStep.valueOf(entry.arguments?.getString("mode").orEmpty()),
+                onBack = { navController.popBackStack(CONNECT_SETUP_ROUTE, inclusive = true) },
+                onJoined = { navController.popBackStack(TopLevelDestination.SETTINGS.route, inclusive = false) },
+            )
         }
         composable(Routes.BACKUP) {
             BackupScreen(onBack = { navController.popBackStack() })

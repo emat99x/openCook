@@ -4,6 +4,22 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [emat99x/openCook](https://github.com/emat99x/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
+## 0.5.2-dev(4) – 2026-12-28
+
+### Added
+- Share or open JSON, Markdown and ZIP files with openCook to import their recipes. Opening a
+  file asks first.
+- A file with several recipes shows a list to choose which to import, or all.
+- More → Check for update: looks for a newer version on GitHub, downloads and installs it. Only
+  on a tap, and never an older version.
+- More → Experimental features: update to pre-releases (off by default: stable releases only).
+
+### Changed
+- Collection folders: the symbol is now chosen in the dialog that the pencil opens.
+- "Connect to a server" is a page with a back arrow that shows the current choice. The setup
+  steps opened from there have a way back too.
+- The experimental "Mein Kochbuch" import moved to Backup & restore.
+
 ## 0.5.2-dev(3) – 2026-12-28
 
 ### Added

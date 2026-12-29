@@ -28,6 +28,9 @@ import com.food.opencook.data.image.ImageStore
 import com.food.opencook.data.local.entity.ImageEntity
 import com.food.opencook.data.recipeimport.ImportedRecipe
 import com.food.opencook.data.recipeimport.JsonLdExtractor
+import com.food.opencook.data.recipeimport.MeinKochbuchImport
+import com.food.opencook.data.recipeimport.RecipeChoice
+import com.food.opencook.share.ForkImportBus
 import com.food.opencook.data.recipeimport.RecipeBundle
 import com.food.opencook.data.recipeimport.SourceCookbook
 import com.food.opencook.data.remote.mapper.toMappedRecipe
@@ -78,6 +81,8 @@ class ImportViewModel @Inject constructor(
     private val imageStore: ImageStore,
     private val shareImportBus: ShareImportBus,
     @ApplicationContext private val context: Context,
+    private val importBus: ForkImportBus,
+    private val recipeChoice: RecipeChoice,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<ImportState>(ImportState.Idle)
@@ -92,6 +97,16 @@ class ImportViewModel @Inject constructor(
     fun importFromUri(uri: Uri, limit: Int?) = launchImport(limit) {
         context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
             ?: error(context.getString(R.string.import_read_failed))
+    }
+
+    /** openCook fork: a file shared to or opened with the app, and the open choice of recipes. */
+    val incoming = importBus.file
+    val choice = recipeChoice.request
+
+    fun importIncoming() {
+        val file = importBus.file.value ?: return
+        importBus.clear()
+        launchImport(limit = null, ask = file.ask) { file.bytes }
     }
 
     fun reset() { _state.value = ImportState.Idle }
@@ -161,11 +176,11 @@ class ImportViewModel @Inject constructor(
     private fun failed(t: Throwable) =
         ShareImportState.Error(t.message ?: context.getString(R.string.import_generic_failed))
 
-    private fun launchImport(limit: Int?, read: suspend () -> ByteArray) {
+    private fun launchImport(limit: Int?, ask: Boolean = false, read: suspend () -> ByteArray) {
         if (_state.value is ImportState.Running) return
         viewModelScope.launch {
             _state.value = ImportState.Running(0, 0)
-            _state.value = runCatching {
+            _state.value = runCatching<ImportState> {
                 val bytes = withContext(Dispatchers.IO) { read() }
                 var recipes = withContext(Dispatchers.Default) {
                     runCatching { RecipeBundle.read(bytes, json) }.getOrDefault(emptyList())
@@ -173,6 +188,10 @@ class ImportViewModel @Inject constructor(
                 // Say so instead of reporting "0 imported, 0 skipped".
                 if (recipes.isEmpty()) error(context.getString(R.string.import_file_no_recipe))
                 if (limit != null && limit > 0) recipes = recipes.take(limit)
+                // A "Mein Kochbuch" file is taken over as a whole.
+                if (!MeinKochbuchImport.isGzip(bytes)) {
+                    recipes = recipeChoice.choose(recipes, ask) ?: return@runCatching ImportState.Idle
+                }
                 val total = recipes.size
                 var imported = 0
                 var skipped = 0
