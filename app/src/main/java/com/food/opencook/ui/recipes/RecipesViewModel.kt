@@ -313,7 +313,7 @@ class RecipesViewModel @Inject constructor(
 
     /** Delete the folders [keys] with all their recipes. */
     fun deleteFolders(keys: Set<String>) {
-        val ids = recipeIdsInFolders(keys - RecipeFolders.NONE)
+        val ids = recipeIdsInFolders(keys)
         viewModelScope.launch {
             repository.deleteRecipes(ids)
             folderIconStore.remove(keys)

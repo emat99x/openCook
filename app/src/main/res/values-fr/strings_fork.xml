@@ -104,4 +104,9 @@
     <string name="settings_theme_system">Comme le système</string>
     <string name="settings_theme_light">Clair</string>
     <string name="settings_theme_dark">Sombre</string>
+    <string name="review_bake_time">Temps de cuisson au four</string>
+    <string name="review_grill_time">Temps de gril</string>
+    <string name="recipe_meta_bake">Au four %1$s</string>
+    <string name="recipe_meta_grill">Gril %1$s</string>
+    <string name="folder_icon_grill">Barbecue</string>
 </resources>

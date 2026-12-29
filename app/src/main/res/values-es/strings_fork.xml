@@ -104,4 +104,9 @@
     <string name="settings_theme_system">Según el sistema</string>
     <string name="settings_theme_light">Claro</string>
     <string name="settings_theme_dark">Oscuro</string>
+    <string name="review_bake_time">Tiempo de horneado</string>
+    <string name="review_grill_time">Tiempo de asado</string>
+    <string name="recipe_meta_bake">Horneado: %1$s</string>
+    <string name="recipe_meta_grill">Asado: %1$s</string>
+    <string name="folder_icon_grill">Parrilla</string>
 </resources>

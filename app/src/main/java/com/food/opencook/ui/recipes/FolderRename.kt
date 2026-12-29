@@ -172,6 +172,7 @@ internal fun FolderIconDialog(selected: String?, onPick: (String?) -> Unit, onDi
 @Composable
 internal fun RenameFolderDialog(
     name: String,
+    renamable: Boolean,
     folderKeys: Set<String>,
     iconKey: String?,
     onIcon: () -> Unit,
@@ -182,10 +183,15 @@ internal fun RenameFolderDialog(
     val target = RecipeFolders.mergeTarget(folderKeys, name, value)
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.recipes_folder_rename)) },
+        title = {
+            Text(
+                if (renamable) stringResource(R.string.recipes_folder_rename)
+                else stringResource(R.string.recipes_folder_none),
+            )
+        },
         text = {
             Column {
-            OutlinedTextField(
+            if (renamable) OutlinedTextField(
                 value = value,
                 onValueChange = { value = it.replace("\n", " ") },
                 singleLine = true,
@@ -201,7 +207,7 @@ internal fun RenameFolderDialog(
             }
         },
         confirmButton = {
-            TextButton(
+            if (renamable) TextButton(
                 onClick = { onRename(target ?: value.trim()) },
                 enabled = value.isNotBlank() && value.trim() != name,
             ) {

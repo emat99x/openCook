@@ -4,6 +4,23 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [emat99x/openCook](https://github.com/emat99x/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
+## 0.5.2-dev(5) – 2026-12-29
+
+### Added
+- Folder symbol "Grill".
+- "No collection" can be marked like a folder: share, delete, choose a symbol.
+- "Mein Kochbuch" import: "Quelle: …" in the steps becomes the recipe's source.
+
+### Changed
+- The cooking time is called baking time when the oven is set, grilling time with the grill
+  (recipe view, editor, PDF, print, Markdown).
+- The pages under "More" keep the navigation bar; its "More" tab leads back to the menu.
+  (The server/device setup wizard stays full screen.)
+
+### Fixed
+- The ingredient bullets sit in the middle of their text.
+- A step starting with a decimal number ("1.5 l") no longer loses the digits before the point.
+
 ## 0.5.2-dev(4) – 2026-12-28
 
 ### Added

@@ -166,6 +166,7 @@ import com.food.opencook.ui.components.HeartBurstFull
 import com.food.opencook.ui.components.LikedBadge
 import com.food.opencook.ui.theme.Spacing
 import com.food.opencook.util.DateLabels
+import com.food.opencook.util.CookTimeKind
 import com.food.opencook.util.DurationFormat
 import com.food.opencook.util.Numbers
 import java.time.LocalDate
@@ -751,20 +752,7 @@ private fun IngredientsSection(
                         .toggleable(value = done, role = Role.Checkbox, onValueChange = { onToggle(ing.id) }),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    // Ticked off the way a step is: a check in the same green circle, text dimmed.
-                    Box(Modifier.padding(end = Spacing.sm).size(24.dp), contentAlignment = Alignment.Center) {
-                        if (done) {
-                            DoneCheck(Modifier.size(22.dp))
-                        } else {
-                            Text("•", style = MaterialTheme.typography.bodyLarge)
-                        }
-                    }
-                    // Larger text: you read ingredients from an arm's length while cooking.
-                    Text(
-                        Numbers.displayIngredient(q, ing.unit, ing.name),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = if (done) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
-                    )
+                    IngredientLine(Numbers.displayIngredient(q, ing.unit, ing.name), done)
                 }
             }
         }
@@ -869,7 +857,7 @@ private fun StepBadge(number: Int, done: Boolean, current: Boolean) {
 
 /** "Done" — one look for a ticked-off step and a ticked-off ingredient: a check in a green circle. */
 @Composable
-private fun DoneCheck(modifier: Modifier) {
+internal fun DoneCheck(modifier: Modifier) {
     Box(
         modifier.clip(CircleShape).background(MaterialTheme.colorScheme.secondaryContainer),
         contentAlignment = Alignment.Center,
@@ -1023,7 +1011,14 @@ private fun RecipeMeta(data: RecipeWithDetails, cookedCount: Int = 0) {
         r.prepTime?.let { DurationFormat.toHuman(it) }?.takeIf { it.isNotBlank() }
             ?.let { stringResource(R.string.recipe_meta_prep, it) },
         r.cookTime?.let { DurationFormat.toHuman(it) }?.takeIf { it.isNotBlank() }
-            ?.let { stringResource(R.string.recipe_meta_cook, it) },
+            ?.let {
+                val template = when (CookTimeKind.of(r.ovenTemperature, r.ovenMode)) {
+                    CookTimeKind.COOK -> R.string.recipe_meta_cook
+                    CookTimeKind.BAKE -> R.string.recipe_meta_bake
+                    CookTimeKind.GRILL -> R.string.recipe_meta_grill
+                }
+                stringResource(template, it)
+            },
     ).joinToString(" · ").takeIf { it.isNotEmpty() }
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(16.dp),

@@ -80,8 +80,11 @@ object MeinKochbuchImport {
                 ingredients += ingredient(amount, ingredient).copy(openCookSection = section)
             }
         }
-        val steps = recipe.objects("stps")
-            .mapNotNull { it.text("txt") }
+        val (stepTexts, source) = takeSource(
+            recipe.objects("stps").mapNotNull { it.text("txt") },
+            SourceLink.normalize(recipe.text("src")),
+        )
+        val steps = stepTexts
             // An id keeps the importer from splitting a single step into sentences.
             .map { HowToStepDto(text = it, openCookId = UUID.randomUUID().toString()) }
 
@@ -102,7 +105,6 @@ object MeinKochbuchImport {
         // Only the total time exists there; it is taken as the cooking time.
         val minutes = recipe.text("time")?.toDoubleOrNull()?.roundToInt()?.takeIf { it > 0 }
 
-        val source = SourceLink.normalize(recipe.text("src"))
         val image = recipe.text("img")
         val webImage = image?.takeIf { it.startsWith("http") }
 
@@ -126,6 +128,31 @@ object MeinKochbuchImport {
             imageUrl = webImage,
         )
     }
+
+    /**
+     * A source written into the steps as "Quelle: …" moves to the recipe's source field and is
+     * cut from the step. If the recipe already names another source, the step stays as it is.
+     */
+    private fun takeSource(steps: List<String>, known: String?): Pair<List<String>, String?> {
+        var source = known
+        val cleaned = steps.mapNotNull { step ->
+            SOURCE_LINE.replace(step) { match ->
+                val bracketed = match.groupValues[1].isNotEmpty()
+                var value = match.groupValues[2].trim()
+                if (bracketed) value = value.removeSuffix(".").removeSuffix(")")
+                val found = SourceLink.normalize(value.trim().trimEnd('.', ',', ';'))
+                if (found != null && (source == null || source == found)) {
+                    source = found
+                    ""
+                } else {
+                    match.value
+                }
+            }.trim().ifEmpty { null }
+        }
+        return cleaned to source
+    }
+
+    private val SOURCE_LINE = Regex("""(\()?\bQuelle[ \t]*:\s*([^\n]+)""", RegexOption.IGNORE_CASE)
 
     private fun categoryOf(folder: String): String? = when (folder.lowercase()) {
         "suppen" -> "soup"

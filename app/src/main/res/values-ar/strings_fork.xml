@@ -108,4 +108,9 @@
     <string name="settings_theme_system">حسب النظام</string>
     <string name="settings_theme_light">فاتح</string>
     <string name="settings_theme_dark">داكن</string>
+    <string name="review_bake_time">وقت الخبز</string>
+    <string name="review_grill_time">وقت الشواء</string>
+    <string name="recipe_meta_bake">الخبز %1$s</string>
+    <string name="recipe_meta_grill">الشواء %1$s</string>
+    <string name="folder_icon_grill">الشواء</string>
 </resources>

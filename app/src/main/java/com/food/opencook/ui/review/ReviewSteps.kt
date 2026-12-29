@@ -717,7 +717,7 @@ fun DetailsStep(
         )
         Spacer(Modifier.height(Spacing.lg))
         TimeStepper(
-            label = stringResource(R.string.review_cook_time),
+            label = cookTimeLabel(recipe.ovenTemperature, recipe.ovenMode),
             humanValue = recipe.cookTime,
             onChange = { v -> viewModel.updateRecipe(index) { it.copy(cookTime = v) } },
         )
@@ -1009,7 +1009,8 @@ fun SummaryStep(
             Text(
                 listOfNotNull(
                     recipe.prepTime.takeIf { it.isNotBlank() }?.let { "Vorb. $it" },
-                    recipe.cookTime.takeIf { it.isNotBlank() }?.let { "Kochen $it" },
+                    recipe.cookTime.takeIf { it.isNotBlank() }
+                        ?.let { "${cookTimeLabel(recipe.ovenTemperature, recipe.ovenMode)}: $it" },
                 ).joinToString(" · "),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

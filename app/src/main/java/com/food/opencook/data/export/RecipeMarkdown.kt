@@ -24,6 +24,7 @@ import com.food.opencook.util.portions
 import com.food.opencook.data.local.entity.headingAt
 import com.food.opencook.data.backup.RecipeDtoEncoder
 import com.food.opencook.data.local.relation.RecipeWithDetails
+import com.food.opencook.util.CookTimeKind
 import com.food.opencook.util.DurationFormat
 import com.food.opencook.util.ServingsUnit
 import com.food.opencook.util.SourceLink
@@ -65,7 +66,15 @@ data class MarkdownLabels(
     /** OvenMode key → localized name. */
     val ovenModeNames: Map<String, String> = emptyMap(),
     val sourceTemplate: String = "Source: %1\$s",
-)
+    val bake: String = "Baking",
+    val grill: String = "Grilling",
+) {
+    fun cookLabel(temperature: Int?, mode: String?): String = when (CookTimeKind.of(temperature, mode)) {
+        CookTimeKind.COOK -> cook
+        CookTimeKind.BAKE -> bake
+        CookTimeKind.GRILL -> grill
+    }
+}
 
 /**
  * Renders a recipe as a standalone Markdown document. The file has to work in three
@@ -129,7 +138,7 @@ object RecipeMarkdown {
             r.category?.takeIf { it.isNotBlank() }?.let { labels.category to it.lines().filter(String::isNotBlank).joinToString(", ") },
             servings?.let { (ServingsUnit.custom(r.servingsUnit) ?: labels.servings) to it },
             time(r.prepTime)?.let { labels.prep to it },
-            time(r.cookTime)?.let { labels.cook to it },
+            time(r.cookTime)?.let { labels.cookLabel(r.ovenTemperature, r.ovenMode) to it },
             time(r.totalTime)?.let { labels.total to it },
             OvenText.format(r.ovenTemperature, labels.ovenModeNames[r.ovenMode])?.let { labels.oven to it },
         )

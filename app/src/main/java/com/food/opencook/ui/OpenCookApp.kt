@@ -168,7 +168,10 @@ private fun MainScaffold() {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
     val currentRoute = currentDestination?.route
-    val showShell = currentRoute !in Routes.fullScreenRoutes && currentRoute != CONNECT_SETUP_ROUTE
+    // openCook fork: the pages under "More" keep the navigation bar.
+    val inMoreMenu = currentRoute in FORK_MORE_PAGES
+    val showShell = inMoreMenu ||
+        (currentRoute !in Routes.fullScreenRoutes && currentRoute != CONNECT_SETUP_ROUTE)
 
     val navigateToTab: (String) -> Unit = { route ->
         navController.navigate(route) {
@@ -316,12 +319,18 @@ private fun MainScaffold() {
             layoutType = layoutType,
             navigationSuiteItems = {
                 TopLevelDestination.entries.forEach { destination ->
-                    val selected = currentDestination?.hierarchy?.any { it.route == destination.route } == true
+                    val selected = currentDestination?.hierarchy?.any { it.route == destination.route } == true ||
+                        (inMoreMenu && destination == TopLevelDestination.SETTINGS)
                     item(
                         selected = selected,
                         onClick = {
                             if (destination == TopLevelDestination.RECIPES) recipesTabTaps.intValue++
-                            navigateToTab(destination.route)
+                            // On a page under "More", its tab leads back to the menu.
+                            if (!(inMoreMenu && destination == TopLevelDestination.SETTINGS &&
+                                    navController.popBackStack(destination.route, inclusive = false))
+                            ) {
+                                navigateToTab(destination.route)
+                            }
                         },
                         icon = { Icon(destination.icon, contentDescription = stringResource(destination.labelRes)) },
                         label = { Text(stringResource(destination.labelRes)) },
@@ -348,6 +357,15 @@ private fun MainScaffold() {
         }
     }
 }
+
+/**
+ * openCook fork: the pages reached from "More". The connect wizard is not one of them: leaving
+ * it must go through its own back, which puts a server address typed on the way back.
+ */
+private val FORK_MORE_PAGES = setOf(
+    Routes.SETTINGS_HOUSEHOLD, Routes.SETTINGS_SYNC, Routes.SETTINGS_APPEARANCE, Routes.SETTINGS_ABOUT,
+    Routes.BACKUP, EXPERIMENTAL_ROUTE, CONNECT_ROUTE,
+)
 
 @Composable
 private fun AppNavHost(

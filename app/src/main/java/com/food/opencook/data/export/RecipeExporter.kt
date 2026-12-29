@@ -149,6 +149,8 @@ class RecipeExporter @Inject constructor(
         fromCookbookTemplate = context.getString(R.string.recipe_export_md_from_cookbook),
         exportedTemplate = context.getString(R.string.recipe_export_md_footer),
         oven = context.getString(R.string.oven_title),
+        bake = context.getString(R.string.review_bake_time),
+        grill = context.getString(R.string.review_grill_time),
         sourceTemplate = context.getString(R.string.recipe_source),
         ovenModeNames = OvenMode.entries.associate { it.key to context.getString(it.label) },
     )

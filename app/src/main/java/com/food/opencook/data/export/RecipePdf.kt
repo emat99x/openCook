@@ -96,7 +96,7 @@ object RecipePdf {
                 r.category?.takeIf { it.isNotBlank() }
                     ?.let { labels.category to it.lines().filter(String::isNotBlank).joinToString(", ") },
                 time(r.prepTime)?.let { labels.prep to it },
-                time(r.cookTime)?.let { labels.cook to it },
+                time(r.cookTime)?.let { labels.cookLabel(r.ovenTemperature, r.ovenMode) to it },
                 time(r.totalTime)?.let { labels.total to it },
                 OvenText.format(r.ovenTemperature, labels.ovenModeNames[r.ovenMode])?.let { labels.oven to it },
             )

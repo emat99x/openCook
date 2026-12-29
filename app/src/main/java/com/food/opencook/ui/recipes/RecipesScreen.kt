@@ -189,9 +189,7 @@ fun RecipesScreen(
     var deletingFolders by rememberSaveable { mutableStateOf(false) }
     val folderIcons by viewModel.folderIcons.collectAsStateWithLifecycle()
     val toggleFolder = { key: String ->
-        if (key != RecipeFolders.NONE) {
-            markedFolders = ArrayList(if (key in markedFolders) markedFolders - key else markedFolders + key)
-        }
+        markedFolders = ArrayList(if (key in markedFolders) markedFolders - key else markedFolders + key)
     }
     val unmarkFolders = { markedFolders = ArrayList() }
     val singleMarked = markedFolders.singleOrNull()
@@ -247,7 +245,7 @@ fun RecipesScreen(
                 )
             } else if (markedFolders.isNotEmpty()) {
                 FolderTopBar(
-                    name = singleMarked,
+                    name = singleMarked?.let { it.ifEmpty { stringResource(R.string.recipes_folder_none) } },
                     count = markedFolders.size,
                     onClose = unmarkFolders,
                     onRename = { renamingFolder = true },
@@ -435,9 +433,7 @@ fun RecipesScreen(
                                 },
                                 selected = key in markedFolders,
                                 icon = folderIcon(folderIcons[key]),
-                                onLongClick = if (key == RecipeFolders.NONE) null else {
-                                    { toggleFolder(key) }
-                                },
+                                onLongClick = { toggleFolder(key) },
                             )
                         }
                     }
@@ -498,6 +494,8 @@ fun RecipesScreen(
     singleMarked?.takeIf { renamingFolder }?.let { key ->
         RenameFolderDialog(
             name = key,
+            // "No collection" is not a collection, so it has a symbol but no name to change.
+            renamable = key != RecipeFolders.NONE,
             folderKeys = folderKeys,
             iconKey = folderIcons[key],
             onIcon = {

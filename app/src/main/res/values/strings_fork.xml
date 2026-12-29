@@ -104,4 +104,9 @@
     <string name="incoming_import">Import</string>
     <string name="incoming_import_count">Import (%1$d)</string>
     <string name="incoming_unsupported">openCook cannot import this file. It takes JSON, Markdown and ZIP files.</string>
+    <string name="review_bake_time">Baking time</string>
+    <string name="review_grill_time">Grilling time</string>
+    <string name="recipe_meta_bake">Bake %1$s</string>
+    <string name="recipe_meta_grill">Grill %1$s</string>
+    <string name="folder_icon_grill">Grill</string>
 </resources>

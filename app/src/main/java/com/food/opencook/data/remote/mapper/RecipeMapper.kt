@@ -136,7 +136,8 @@ fun RecipeDto.toMappedRecipe(
     )
 }
 
-private val STEP_NUMBER_REGEX = Regex("""^\s*\d{1,2}\s*[.)]\s*""")
+// openCook fork: not before a digit, or "1.5 l water" would become "5 l water".
+private val STEP_NUMBER_REGEX = Regex("""^\s*\d{1,2}\s*[.)](?!\d)\s*""")
 
 /**
  * Drop a leading printed step number ("1.", "2)") from an instruction. The UI

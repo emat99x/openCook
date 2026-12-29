@@ -56,7 +56,6 @@ internal fun RecipeFolderCard(
     onClick: () -> Unit,
     selected: Boolean = false,
     icon: ImageVector = Icons.Outlined.Folder,
-    /** Null for the folder of recipes without a collection, which cannot be marked. */
     onLongClick: (() -> Unit)? = null,
 ) {
     Card(
