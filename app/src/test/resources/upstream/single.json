@@ -1,0 +1,47 @@
+{
+    "@context": "https://schema.org",
+    "@type": "Recipe",
+    "identifier": "up-1",
+    "name": "Pfannkuchen",
+    "description": "Dünn und golden.",
+    "recipeYield": "4 Portionen",
+    "openCookServings": 4,
+    "openCookCategory": "Dessert",
+    "recipeIngredient": [
+        "250 g Mehl",
+        "Salz"
+    ],
+    "recipeInstructions": [
+        {
+            "@type": "HowToStep",
+            "text": "Alles verrühren.",
+            "openCookId": "up-1-s1"
+        }
+    ],
+    "openCookIngredients": [
+        {
+            "quantity": 250.0,
+            "unit": "g",
+            "name": "Mehl",
+            "openCookId": "up-1-i1"
+        },
+        {
+            "name": "Salz",
+            "openCookId": "up-1-i2"
+        }
+    ],
+    "openCookNotes": [
+        "Teig ruhen lassen"
+    ],
+    "openCookTags": [
+        "süß",
+        "schnell"
+    ],
+    "prepTime": "PT10M",
+    "cookTime": "PT1H20M",
+    "totalTime": "PT90M",
+    "cookbook": "Omas Küche",
+    "url": "https://example.org/p",
+    "openCookCreatedAt": 1700000000000,
+    "openCookUpdatedAt": 1700000500000
+}

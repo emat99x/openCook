@@ -61,7 +61,7 @@ import com.food.opencook.R
 
 /**
  * Replaces the top bar while collection folders are marked. [name] is the only marked folder,
- * or null when there are several: renaming and choosing a symbol need exactly one.
+ * or null when there are several: editing (name, symbol) needs exactly one.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -69,7 +69,7 @@ internal fun FolderTopBar(
     name: String?,
     count: Int,
     onClose: () -> Unit,
-    onRename: () -> Unit,
+    onEdit: () -> Unit,
     onDelete: () -> Unit,
     shareAction: @Composable () -> Unit,
 ) {
@@ -88,7 +88,7 @@ internal fun FolderTopBar(
         },
         actions = {
             if (name != null) {
-                IconButton(onClick = onRename) {
+                IconButton(onClick = onEdit) {
                     Icon(Icons.Outlined.Edit, contentDescription = stringResource(R.string.recipes_folder_rename))
                 }
             }
@@ -170,7 +170,7 @@ internal fun FolderIconDialog(selected: String?, onPick: (String?) -> Unit, onDi
 
 /** Asks for the new name; a name that is already taken needs a second tap to merge. */
 @Composable
-internal fun RenameFolderDialog(
+internal fun EditFolderDialog(
     name: String,
     renamable: Boolean,
     folderKeys: Set<String>,

@@ -26,7 +26,7 @@ val sharedDebugKeystore: File? = run {
 
 // CI passes its run number (BUILD_NUMBER) and whether this is a normal release
 // (OPENCOOK_RELEASE). Pre-releases are versioned "<release>-dev(<number>)".
-val baseVersionName = "0.5.3"
+val baseVersionName = "0.5.3.1"
 val buildNumber = providers.environmentVariable("BUILD_NUMBER").orNull?.toIntOrNull()
 val isNormalRelease = providers.environmentVariable("OPENCOOK_RELEASE").orNull == "true"
 // Pre-releases count from 1 again after each normal release; CI works the number out.

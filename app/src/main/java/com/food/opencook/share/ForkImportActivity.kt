@@ -10,6 +10,7 @@ import android.os.Bundle
 import android.provider.OpenableColumns
 import android.widget.Toast
 import androidx.activity.ComponentActivity
+import androidx.core.content.IntentCompat
 import androidx.lifecycle.lifecycleScope
 import com.food.opencook.MainActivity
 import com.food.opencook.R
@@ -31,7 +32,7 @@ class ForkImportActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val ask = intent.action == Intent.ACTION_VIEW
-        val uri = if (ask) intent.data else intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
+        val uri = if (ask) intent.data else IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
         lifecycleScope.launch {
             val bytes = uri?.let { withContext(Dispatchers.IO) { read(it) } }
             if (bytes == null) {

@@ -4,13 +4,21 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [emat99x/openCook](https://github.com/emat99x/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
-## Unreleased
+## 0.5.3.1 – 2026-12-29
 
 ### Added
 - Check for update: without Wi-Fi, the download first asks for confirmation.
 - README describes this version, with its own screenshots.
+- `docs/upstream-pull-requests.md`: how the changes can be offered to the original project.
+- Tests that read export files written by the original app's code.
+
+### Changed
+- Internal names that no longer fitted: the collection folders setting is no longer called
+  "experimental" (the choice already made is kept), and the folder dialog is now "edit folder".
+  Recipe data, backups and sync are unchanged.
 
 ### Fixed
+- Android 11 and 12: sharing a file to openCook crashed the app.
 - Texts: the time summary before saving is translated, household size reads correctly for one
   person, and a few Spanish, Arabic and German wordings.
 

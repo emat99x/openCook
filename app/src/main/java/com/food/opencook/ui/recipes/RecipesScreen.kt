@@ -184,7 +184,7 @@ fun RecipesScreen(
     }
     // Folders marked by long press: to share or delete them, or (a single one) to edit it.
     var markedFolders by rememberSaveable { mutableStateOf(ArrayList<String>()) }
-    var renamingFolder by rememberSaveable { mutableStateOf(false) }
+    var editingFolder by rememberSaveable { mutableStateOf(false) }
     var choosingIcon by rememberSaveable { mutableStateOf(false) }
     var deletingFolders by rememberSaveable { mutableStateOf(false) }
     val folderIcons by viewModel.folderIcons.collectAsStateWithLifecycle()
@@ -201,7 +201,7 @@ fun RecipesScreen(
         }
         if (markedFolders.isEmpty()) deletingFolders = false
         if (markedFolders.size != 1) {
-            renamingFolder = false
+            editingFolder = false
             choosingIcon = false
         }
     }
@@ -248,7 +248,7 @@ fun RecipesScreen(
                     name = singleMarked?.let { it.ifEmpty { stringResource(R.string.recipes_folder_none) } },
                     count = markedFolders.size,
                     onClose = unmarkFolders,
-                    onRename = { renamingFolder = true },
+                    onEdit = { editingFolder = true },
                     onDelete = { deletingFolders = true },
                     shareAction = {
                         SelectionShareButton(viewModel.recipeIdsInFolders(markedFolders))
@@ -491,23 +491,23 @@ fun RecipesScreen(
         onOpenSettings = onOpenSettings,
     )
 
-    singleMarked?.takeIf { renamingFolder }?.let { key ->
-        RenameFolderDialog(
+    singleMarked?.takeIf { editingFolder }?.let { key ->
+        EditFolderDialog(
             name = key,
             // "No collection" is not a collection, so it has a symbol but no name to change.
             renamable = key != RecipeFolders.NONE,
             folderKeys = folderKeys,
             iconKey = folderIcons[key],
             onIcon = {
-                renamingFolder = false
+                editingFolder = false
                 choosingIcon = true
             },
             onRename = { newName ->
-                renamingFolder = false
+                editingFolder = false
                 unmarkFolders()
                 viewModel.renameFolder(key, newName)
             },
-            onDismiss = { renamingFolder = false },
+            onDismiss = { editingFolder = false },
         )
     }
 

@@ -122,7 +122,7 @@ class SettingsRepository @Inject constructor(
     }
 
     /** Experimental: the recipe tab shows one folder per cookbook/collection. Device-local. */
-    val collectionFolders: Flow<Boolean> = pref { it[COLLECTION_FOLDERS] ?: false }
+    val collectionFolders: Flow<Boolean> = pref { it[COLLECTION_FOLDERS] ?: it[COLLECTION_FOLDERS_UNTIL_0_5_3] ?: false }
 
     suspend fun setCollectionFolders(enabled: Boolean) {
         dataStore.edit { it[COLLECTION_FOLDERS] = enabled }
@@ -366,7 +366,9 @@ class SettingsRepository @Inject constructor(
         val DISCOVER_CUSTOM = stringPreferencesKey("discover_custom")
         val RECIPE_SORT = stringPreferencesKey("recipe_sort")
         val RECIPE_LAYOUT = stringPreferencesKey("recipe_layout")
-        val COLLECTION_FOLDERS = booleanPreferencesKey("experimental_collection_folders")
+        val COLLECTION_FOLDERS = booleanPreferencesKey("collection_folders")
+        // openCook fork: the name from the time the folders were experimental.
+        val COLLECTION_FOLDERS_UNTIL_0_5_3 = booleanPreferencesKey("experimental_collection_folders")
     }
 }
 
