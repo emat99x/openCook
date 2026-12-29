@@ -91,7 +91,7 @@ class ActiveJobsViewModel @Inject constructor(
         repository.observeFailedJobs(),
         repository.observeUnreviewedRecipes(),
     ) { active, failed, unreviewed ->
-        statusStripState(active, failed, unreviewed.map { it.recipe.name?.takeIf(String::isNotBlank) ?: "Rezept" })
+        statusStripState(active, failed, unreviewed.map { it.recipe.name?.takeIf(String::isNotBlank) ?: "…" })
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), StatusStripUiState())
 
     init {

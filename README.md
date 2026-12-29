@@ -1,3 +1,76 @@
+# openCook – emat99x version
+
+An extended version of **[openCook](https://github.com/oliexdev/openCook)** by olie.xdev. The original app is
+the foundation; this version adds features and changes parts of the look. It is maintained at
+[emat99x/openCook](https://github.com/emat99x/openCook) and is **not** an official release of the original
+project. Please report problems with this version here, not to the original author.
+
+### ⬇️ [Download the latest release](https://github.com/emat99x/openCook/releases/latest)
+
+[All releases, including pre-releases](https://github.com/emat99x/openCook/releases) · [Changelog](CHANGELOG.md)
+
+Install the APK from the release page (Android 11 or newer; Android asks you to allow the installation).
+It installs next to the original app. To move your recipes over, create a backup in the original app and
+restore it in this one. This version is not on F-Droid or Google Play.
+
+> All code changes in this version were written **100% with [Claude](https://claude.ai)**, Anthropic's AI,
+> following the wishes and tests of emat99x. Use at your own risk.
+
+## What this version adds
+
+**Recipes**
+- Collections as folders: rename, share or delete them, and give each a symbol
+- Subheadings for ingredients (dough, filling, …)
+- Oven temperature and mode; the time reads as cooking, baking or grilling time
+- Editable servings unit, decimal portions, times typed in hours and minutes
+- A recipe's source as free text ("Grandma") or a link
+
+**Import, export, sharing**
+- PDF export and printing with a two-column layout
+- Share selected recipes or folders as one ZIP
+- Open or share JSON, Markdown and ZIP files with openCook and choose which recipes to import
+- Experimental: import from the app "Mein Kochbuch"
+
+**Look and handling**
+- Light, dark or system theme, its own petrol icon, an Appearance page
+- The bottom bar stays visible in the pages under "More"
+- Different defaults (for example, no automatic meal planning)
+
+**Updates**
+- "Check for update" in the app, on request only; asks before downloading without Wi-Fi
+
+The interface is available in English, German, French, Spanish and Arabic.
+
+<p>
+  <img src="docs/screenshots/folders.png" width="260" alt="Collections shown as folders with symbols">
+  <img src="docs/screenshots/recipe.png" width="260" alt="Recipe with baking time and oven setting">
+  <img src="docs/screenshots/steps.png" width="260" alt="Ingredients and instructions">
+</p>
+
+<sub>Screenshots of this version with made-up sample data; recipe photos are CC0 from Wikimedia Commons.</sub>
+
+## Permissions and files
+
+The app has **no storage permission** and does not need one. To save or open a file it shows Android's own
+file picker, and gets access only to what you pick there. Files sent with "Share" or "Open with" are handed
+over by the other app for that one occasion.
+
+It may ask for the camera (scanning), notifications, access to devices on your local network (sync) and,
+for updates, permission to install apps.
+
+## Licence
+
+GNU GPL v3 or later, like the original (see [`LICENSE`](LICENSE)). Original work © 2026 olie.xdev;
+modifications 2026 by emat99x, listed with dates in [`CHANGELOG.md`](CHANGELOG.md). The source code of
+every release is available here under its version tag.
+
+---
+
+# The original openCook
+
+Everything below is the README of the original project. Its download links, F-Droid badge and donation
+links belong to the original app and its author.
+
 &nbsp; <img src="fastlane/metadata/android/en-US/images/icon.png" alt="openCook logo" height="60"/> &nbsp;openCook [![CI](https://github.com/oliexdev/openCook/actions/workflows/ci.yml/badge.svg)](https://github.com/oliexdev/openCook/actions/workflows/ci.yml)
 =========
 Open-source recipe app that turns cookbook photos into recipes, plans your week and shares the shopping list.
@@ -156,8 +229,6 @@ contribute code, fork the repository and send a pull request.
 # License :page_facing_up:
 
 openCook is licensed under the GPL v3 (see the `LICENSE` file for the full notice).
-
-This fork modifies openCook; see [`CHANGELOG.md`](CHANGELOG.md) for the changes and their dates.
 
     Copyright (C) 2026  olie.xdev <olie.xdeveloper@googlemail.com>
 

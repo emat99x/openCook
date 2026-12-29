@@ -198,7 +198,7 @@ class MealPlanViewModel @Inject constructor(
                                         entryId = entry.id,
                                         recipeId = entry.recipeId,
                                         slot = slot,
-                                        name = recipe?.recipe?.name ?: "Rezept",
+                                        name = recipe?.recipe?.name ?: "…",
                                         pinned = entry.pinned,
                                         imageModel = com.food.opencook.ui.recipes.imageModelFor(recipe?.images.orEmpty(), baseUrl),
                                         missing = missingItems.size,

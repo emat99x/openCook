@@ -12,7 +12,7 @@
         <item quantity="one">%1$d receta</item>
         <item quantity="other">%1$d recetas</item>
     </plurals>
-    <string name="settings_hub_household_summary_short">%1$s · %2$d personas</string>
+    <string name="settings_hub_household_summary_short">%1$s · Personas: %2$d</string>
     <string name="time_hours">Horas</string>
     <string name="time_minutes">Minutos</string>
     <string name="oven_title">Horno</string>
@@ -105,8 +105,10 @@
     <string name="settings_theme_light">Claro</string>
     <string name="settings_theme_dark">Oscuro</string>
     <string name="review_bake_time">Tiempo de horneado</string>
-    <string name="review_grill_time">Tiempo de asado</string>
+    <string name="review_grill_time">Tiempo de grill</string>
     <string name="recipe_meta_bake">Horneado: %1$s</string>
-    <string name="recipe_meta_grill">Asado: %1$s</string>
+    <string name="recipe_meta_grill">Grill: %1$s</string>
     <string name="folder_icon_grill">Parrilla</string>
+    <string name="update_mobile_warning">Estás usando datos móviles, no wifi. La descarga ocupa unos %1$d MB.</string>
+    <string name="update_mobile_confirm">Descargar igualmente</string>
 </resources>

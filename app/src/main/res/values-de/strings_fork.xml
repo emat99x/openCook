@@ -19,7 +19,7 @@
     <string name="recipes_folder_merge">Zusammenführen</string>
     <string name="recipes_folder_unmark">Markierung aufheben</string>
     <string name="recipes_folder_merge_hint">„%1$s“ gibt es schon. Beide Sammlungen werden zusammengeführt.</string>
-    <string name="settings_hub_household_summary_short">%1$s · %2$d Personen</string>
+    <string name="settings_hub_household_summary_short">%1$s · Personen: %2$d</string>
     <string name="settings_theme">Design</string>
     <string name="settings_theme_system">Wie System</string>
     <string name="settings_theme_light">Hell</string>
@@ -70,7 +70,7 @@
     <string name="folder_icon_cookie">Keks</string>
     <string name="folder_icon_pot">Topf</string>
     <string name="folder_icon_pan">Pfanne</string>
-    <string name="folder_icon_oven">Backrohr</string>
+    <string name="folder_icon_oven">Backofen</string>
     <string name="folder_icon_soup">Suppe</string>
     <string name="folder_icon_pasta">Nudelteller</string>
     <string name="folder_icon_salad">Salat</string>
@@ -109,4 +109,6 @@
     <string name="recipe_meta_bake">Backen %1$s</string>
     <string name="recipe_meta_grill">Grillen %1$s</string>
     <string name="folder_icon_grill">Grill</string>
+    <string name="update_mobile_warning">Du bist im mobilen Netz, nicht im WLAN. Der Download ist ca. %1$d MB groß.</string>
+    <string name="update_mobile_confirm">Trotzdem herunterladen</string>
 </resources>

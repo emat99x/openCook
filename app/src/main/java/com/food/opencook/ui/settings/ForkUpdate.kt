@@ -6,6 +6,8 @@ package com.food.opencook.ui.settings
 
 import android.content.Context
 import android.content.Intent
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.net.Uri
 import android.provider.Settings
 import androidx.activity.ComponentActivity
@@ -54,6 +56,8 @@ sealed interface UpdateState {
     data object Checking : UpdateState
     data object UpToDate : UpdateState
     data class Available(val release: Release) : UpdateState
+    /** Not on Wi-Fi: the download waits for a second, explicit yes. */
+    data class ConfirmMobile(val release: Release) : UpdateState
     data class Downloading(val fraction: Float) : UpdateState
     data class Ready(val apk: File) : UpdateState
     data object Failed : UpdateState
@@ -86,7 +90,11 @@ class ForkUpdateViewModel @Inject constructor(
         }
     }
 
-    fun download(release: Release) {
+    fun download(release: Release, onMobileConfirmed: Boolean = false) {
+        if (!onMobileConfirmed && !onWifi()) {
+            _state.value = UpdateState.ConfirmMobile(release)
+            return
+        }
         job?.cancel()
         _state.value = UpdateState.Downloading(0f)
         job = viewModelScope.launch {
@@ -94,6 +102,14 @@ class ForkUpdateViewModel @Inject constructor(
             ensureActive()
             _state.value = result.fold({ UpdateState.Ready(it) }, { UpdateState.Failed })
         }
+    }
+
+    /** Wi-Fi or cable. A VPN reports what it runs over, so it counts as that. */
+    private fun onWifi(): Boolean {
+        val manager = context.getSystemService(ConnectivityManager::class.java) ?: return false
+        val network = manager.getNetworkCapabilities(manager.activeNetwork) ?: return false
+        return network.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) ||
+            network.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)
     }
 
     fun dismiss() {
@@ -170,6 +186,10 @@ fun ForkUpdateRow() {
                             current.release.versionName,
                             (current.release.size / 1_000_000).toInt(),
                         )
+                        is UpdateState.ConfirmMobile -> stringResource(
+                            R.string.update_mobile_warning,
+                            (current.release.size / 1_000_000).toInt(),
+                        )
                         is UpdateState.Downloading -> stringResource(R.string.update_downloading)
                         is UpdateState.Ready -> stringResource(R.string.update_ready)
                         UpdateState.Failed -> stringResource(R.string.update_failed)
@@ -185,6 +205,11 @@ fun ForkUpdateRow() {
             when (current) {
                 is UpdateState.Available -> TextButton(onClick = { viewModel.download(current.release) }) {
                     Text(stringResource(R.string.update_download))
+                }
+                is UpdateState.ConfirmMobile -> TextButton(
+                    onClick = { viewModel.download(current.release, onMobileConfirmed = true) },
+                ) {
+                    Text(stringResource(R.string.update_mobile_confirm))
                 }
                 // The dialog stays, so the install can be started again after allowing it.
                 is UpdateState.Ready -> TextButton(onClick = { install(context, current.apk) }) {

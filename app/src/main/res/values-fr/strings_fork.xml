@@ -12,7 +12,7 @@
         <item quantity="one">%1$d recette</item>
         <item quantity="other">%1$d recettes</item>
     </plurals>
-    <string name="settings_hub_household_summary_short">%1$s · %2$d personnes</string>
+    <string name="settings_hub_household_summary_short">%1$s · Personnes : %2$d</string>
     <string name="time_hours">Heures</string>
     <string name="time_minutes">Minutes</string>
     <string name="oven_title">Four</string>
@@ -109,4 +109,6 @@
     <string name="recipe_meta_bake">Au four %1$s</string>
     <string name="recipe_meta_grill">Gril %1$s</string>
     <string name="folder_icon_grill">Barbecue</string>
+    <string name="update_mobile_warning">Vous utilisez les données mobiles, pas le Wi-Fi. Le téléchargement fait environ %1$d Mo.</string>
+    <string name="update_mobile_confirm">Télécharger quand même</string>
 </resources>

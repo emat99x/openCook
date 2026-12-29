@@ -1008,7 +1008,7 @@ fun SummaryStep(
         if (recipe.prepTime.isNotBlank() || recipe.cookTime.isNotBlank()) {
             Text(
                 listOfNotNull(
-                    recipe.prepTime.takeIf { it.isNotBlank() }?.let { "Vorb. $it" },
+                    recipe.prepTime.takeIf { it.isNotBlank() }?.let { stringResource(R.string.recipe_meta_prep, it) },
                     recipe.cookTime.takeIf { it.isNotBlank() }
                         ?.let { "${cookTimeLabel(recipe.ovenTemperature, recipe.ovenMode)}: $it" },
                 ).joinToString(" · "),

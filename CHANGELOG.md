@@ -4,6 +4,16 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [emat99x/openCook](https://github.com/emat99x/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
+## Unreleased
+
+### Added
+- Check for update: without Wi-Fi, the download first asks for confirmation.
+- README describes this version, with its own screenshots.
+
+### Fixed
+- Texts: the time summary before saving is translated, household size reads correctly for one
+  person, and a few Spanish, Arabic and German wordings.
+
 ## 0.5.3 – 2026-12-29
 
 Normal release with everything from 0.5.2-dev(1) to 0.5.2-dev(5) below.

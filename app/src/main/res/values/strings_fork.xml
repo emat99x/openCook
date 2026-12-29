@@ -19,7 +19,7 @@
     <string name="recipes_folder_merge">Merge</string>
     <string name="recipes_folder_unmark">Unmark folder</string>
     <string name="recipes_folder_merge_hint">“%1$s” already exists. Both collections will be merged.</string>
-    <string name="settings_hub_household_summary_short">%1$s · %2$d people</string>
+    <string name="settings_hub_household_summary_short">%1$s · People: %2$d</string>
     <string name="settings_theme">Theme</string>
     <string name="settings_theme_system">Follow system</string>
     <string name="settings_theme_light">Light</string>
@@ -109,4 +109,6 @@
     <string name="recipe_meta_bake">Bake %1$s</string>
     <string name="recipe_meta_grill">Grill %1$s</string>
     <string name="folder_icon_grill">Grill</string>
+    <string name="update_mobile_warning">You are on mobile data, not Wi-Fi. The download is about %1$d MB.</string>
+    <string name="update_mobile_confirm">Download anyway</string>
 </resources>

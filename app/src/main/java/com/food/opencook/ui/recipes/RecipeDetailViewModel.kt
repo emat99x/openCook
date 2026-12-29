@@ -448,7 +448,7 @@ class RecipeDetailViewModel @Inject constructor(
             entries.associate { entry ->
                 val r = byId[entry.recipeId]
                 cellKey(entry.date, MealPlanSlots.resolve(entry.slot, plannedSlots)) to PlannedDish(
-                    name = r?.recipe?.name ?: "Rezept",
+                    name = r?.recipe?.name ?: "…",
                     imageModel = imageModelFor(r?.images.orEmpty(), baseUrl),
                 )
             }
