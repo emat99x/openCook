@@ -119,5 +119,5 @@
     <string name="whats_new_setting">Show changes after an update</string>
     <string name="whats_new_setting_hint">A short list when the app first opens</string>
     <string name="folder_icon_cookie_bitten">Bitten cookie</string>
-    <string name="whats_new_text">• \"NEW\" marks recipes you have never cooked (replaces the \"Cooked\" banner)\n• Mark several selected recipes as cooked or not cooked\n• \"Household\" is now \"General\" under More\n• This list after updates, can be switched off\n• New folder symbol: bitten cookie</string>
+    <string name="whats_new_text">• Recipe sites added under Discover (German): Backen mit Christina, motioncooking\n• \"NEW\" marks recipes you have never cooked (replaces the \"Cooked\" banner)\n• Mark several selected recipes as cooked or not cooked\n• \"Household\" is now \"General\" under More\n• This list after updates, can be switched off\n• New folder symbol: bitten cookie</string>
 </resources>

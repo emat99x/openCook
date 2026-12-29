@@ -4,6 +4,12 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [emat99x/openCook](https://github.com/emat99x/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
+## 0.5.3.1-dev(2) – 2026-12-29
+
+### Added
+- Discover (German): tiles for Backen mit Christina and motioncooking. Importing from these two
+  sites has not yet been tested with real recipes.
+
 ## 0.5.3.1-dev(1) – 2026-12-29
 
 ### Added

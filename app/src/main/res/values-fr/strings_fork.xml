@@ -119,5 +119,5 @@
     <string name="whats_new_setting">Afficher les nouveautés après une mise à jour</string>
     <string name="whats_new_setting_hint">Une courte liste à la première ouverture</string>
     <string name="folder_icon_cookie_bitten">Biscuit croqué</string>
-    <string name="whats_new_text">• « NOUVEAU » indique les recettes jamais cuisinées (remplace la bannière « Cuisiné »)\n• Marquer plusieurs recettes comme cuisinées ou non\n• « Foyer » devient « Général » sous Plus\n• Cette liste après les mises à jour, désactivable\n• Nouveau symbole de dossier : biscuit croqué</string>
+    <string name="whats_new_text">• Nouveaux sites allemands dans Découvrir : Backen mit Christina, motioncooking\n• « NOUVEAU » indique les recettes jamais cuisinées (remplace la bannière « Cuisiné »)\n• Marquer plusieurs recettes comme cuisinées ou non\n• « Foyer » devient « Général » sous Plus\n• Cette liste après les mises à jour, désactivable\n• Nouveau symbole de dossier : biscuit croqué</string>
 </resources>

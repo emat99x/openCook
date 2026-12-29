@@ -239,11 +239,15 @@
         <item>https://www.springlane.de/magazin/</item>
         <item>https://www.brigitte.de/rezepte/</item>
         <item>https://www.ndr.de/ratgeber/kochen/</item>
+        <item>https://www.backenmitchristina.at/rezepte/</item>
+        <item>https://www.motioncooking.com/</item>
     </string-array>
 
     <string-array name="discover_site_names">
         <item>chefkoch|Chefkoch</item>
         <item>ndr|NDR</item>
+        <item>backenmitchristina|Backen mit Christina</item>
+        <item>motioncooking|motioncooking</item>
         <item>wdr|WDR</item>
         <item>kochbar|Kochbar</item>
         <item>lecker|Lecker</item>
