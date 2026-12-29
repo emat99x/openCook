@@ -351,6 +351,18 @@ class RecipesViewModel @Inject constructor(
 
     fun clearSelection() { _selection.value = emptySet() }
 
+    /**
+     * openCook fork: mark the selected recipes as cooked or never cooked. Unlike the button in
+     * the recipe view this is bookkeeping only: the meal plan and the pantry stay untouched.
+     */
+    fun setSelectedCooked(cooked: Boolean) {
+        val ids = selection.value
+        val changed = all.value.filter { it.recipe.id in ids && (it.recipe.lastCookedAt == null) == cooked }
+        val date = if (cooked) java.time.LocalDate.now().toString() else null
+        _selection.value = emptySet()
+        viewModelScope.launch { changed.forEach { repository.restoreLastCookedAt(it.recipe.id, date) } }
+    }
+
     /** Delete the selected recipes (each emits its own tombstone) and leave selection mode. */
     fun deleteSelected() {
         val ids = selection.value

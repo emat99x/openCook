@@ -72,6 +72,10 @@ internal val FOLDER_SYMBOLS = listOf(
         "M3.5 12a8.5 8.5 0 1 0 17.0 0a8.5 8.5 0 1 0 -17.0 0M9 8.5h.01M15 9.5h.01M8.5 14h.01M13 12.5h.01M14.5 16h.01",
     ),
     FolderSymbol(
+        "cookie_bitten", R.string.folder_icon_cookie_bitten,
+        "M12 3.5A8.5 8.5 0 1 0 20.5 12a3 3 0 0 1-4.2-4.3a3 3 0 0 1-4.3-4.2zM9 9h.01M8.500 14h.01M13 12.500h.01M13.500 17h.01",
+    ),
+    FolderSymbol(
         "pot", R.string.folder_icon_pot,
         "M5 10h14v7a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM3 10h18M2.5 13.5H5M19 13.5h2.5M9.5 7c-.9-1.2.9-2 0-3.2M14.5 7c-.9-1.2.9-2 0-3.2",
     ),

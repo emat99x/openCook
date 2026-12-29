@@ -81,7 +81,7 @@ fun SettingsScreen(
         ) {
             SettingsRow(
                 icon = Icons.Outlined.Home,
-                title = stringResource(R.string.settings_household_section_label),
+                title = stringResource(R.string.settings_general),
                 subtitle = if (joined) {
                     stringResource(
                         R.string.settings_hub_household_summary_short,

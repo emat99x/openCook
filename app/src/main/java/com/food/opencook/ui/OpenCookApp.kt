@@ -95,6 +95,7 @@ import com.food.opencook.ui.settings.CONNECT_ROUTE
 import com.food.opencook.ui.settings.CONNECT_SETUP_ROUTE
 import com.food.opencook.ui.settings.ForkConnectScreen
 import com.food.opencook.ui.settings.ForkConnectSetup
+import com.food.opencook.ui.settings.ForkWhatsNewDialog
 import com.food.opencook.ui.settings.connectSetupRoute
 import com.food.opencook.ui.recipeimport.ImportViewModel
 import com.food.opencook.ui.recipeimport.ShareImportState
@@ -303,6 +304,7 @@ private fun MainScaffold() {
 
     // openCook fork: files shared to or opened with openCook, and the choice of recipes.
     ForkIncomingImport(importViewModel, snackbarHostState)
+    ForkWhatsNewDialog()
 
     // Adaptive: bar (compact) / rail (medium) / drawer (expanded); hidden on full-screen flows.
     val layoutType = if (showShell) {

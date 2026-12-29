@@ -111,4 +111,13 @@
     <string name="folder_icon_grill">Parrilla</string>
     <string name="update_mobile_warning">Estás usando datos móviles, no wifi. La descarga ocupa unos %1$d MB.</string>
     <string name="update_mobile_confirm">Descargar igualmente</string>
+    <string name="recipe_new_badge">NUEVO</string>
+    <string name="selection_not_cooked">Marcar como no cocinado</string>
+    <string name="selection_not_cooked_text">Seleccionadas: %1$d. Se borra la fecha de la última vez que se cocinaron.</string>
+    <string name="settings_general">General</string>
+    <string name="whats_new_title">Novedades de %1$s</string>
+    <string name="whats_new_setting">Mostrar novedades tras actualizar</string>
+    <string name="whats_new_setting_hint">Una lista breve al abrir por primera vez</string>
+    <string name="folder_icon_cookie_bitten">Galleta mordida</string>
+    <string name="whats_new_text">• «NUEVO» marca las recetas nunca cocinadas (sustituye la banda «Cocinado»)\n• Marcar varias recetas como cocinadas o no\n• «Hogar» ahora es «General» en Más\n• Esta lista tras actualizar, se puede desactivar\n• Nuevo símbolo de carpeta: galleta mordida</string>
 </resources>

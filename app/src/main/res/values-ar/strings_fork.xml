@@ -115,4 +115,13 @@
     <string name="folder_icon_grill">الشواء</string>
     <string name="update_mobile_warning">أنت تستخدم بيانات الجوال وليس Wi-Fi. حجم التنزيل حوالي %1$d ميغابايت.</string>
     <string name="update_mobile_confirm">التنزيل على أي حال</string>
+    <string name="recipe_new_badge">جديد</string>
+    <string name="selection_not_cooked">وضع علامة غير مطبوخ</string>
+    <string name="selection_not_cooked_text">المحدد: %1$d. سيُحذف تاريخ آخر طهي من هذه الوصفات.</string>
+    <string name="settings_general">عام</string>
+    <string name="whats_new_title">الجديد في %1$s</string>
+    <string name="whats_new_setting">عرض التغييرات بعد التحديث</string>
+    <string name="whats_new_setting_hint">قائمة قصيرة عند أول فتح</string>
+    <string name="folder_icon_cookie_bitten">بسكويت مقضوم</string>
+    <string name="whats_new_text">• «جديد» للوصفات التي لم تطبخها بعد (بدل شريط «مطبوخ»)\n• وضع علامة مطبوخ أو غير مطبوخ على عدة وصفات\n• «المنزل» أصبح «عام» ضمن المزيد\n• هذه القائمة بعد التحديث، ويمكن إيقافها\n• رمز مجلد جديد: بسكويت مقضوم</string>
 </resources>

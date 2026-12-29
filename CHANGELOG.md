@@ -4,6 +4,17 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [emat99x/openCook](https://github.com/emat99x/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
+## 0.5.3.1-dev(1) – 2026-12-29
+
+### Added
+- Mark several selected recipes as cooked or not cooked. The meal plan and pantry stay as they are.
+- After an update, a short list of the changes; can be switched off under More → General.
+- Folder symbol "Bitten cookie".
+
+### Changed
+- Recipes never cooked carry a "NEW" banner, also on the cards; the "Cooked" banner is gone.
+- More → Household is now More → General.
+
 ## 0.5.3.1 – 2026-12-29
 
 ### Added

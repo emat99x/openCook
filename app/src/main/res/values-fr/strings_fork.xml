@@ -111,4 +111,13 @@
     <string name="folder_icon_grill">Barbecue</string>
     <string name="update_mobile_warning">Vous utilisez les données mobiles, pas le Wi-Fi. Le téléchargement fait environ %1$d Mo.</string>
     <string name="update_mobile_confirm">Télécharger quand même</string>
+    <string name="recipe_new_badge">NOUVEAU</string>
+    <string name="selection_not_cooked">Marquer comme non cuisiné</string>
+    <string name="selection_not_cooked_text">Sélection : %1$d. La date de dernière préparation de ces recettes est supprimée.</string>
+    <string name="settings_general">Général</string>
+    <string name="whats_new_title">Nouveautés de %1$s</string>
+    <string name="whats_new_setting">Afficher les nouveautés après une mise à jour</string>
+    <string name="whats_new_setting_hint">Une courte liste à la première ouverture</string>
+    <string name="folder_icon_cookie_bitten">Biscuit croqué</string>
+    <string name="whats_new_text">• « NOUVEAU » indique les recettes jamais cuisinées (remplace la bannière « Cuisiné »)\n• Marquer plusieurs recettes comme cuisinées ou non\n• « Foyer » devient « Général » sous Plus\n• Cette liste après les mises à jour, désactivable\n• Nouveau symbole de dossier : biscuit croqué</string>
 </resources>

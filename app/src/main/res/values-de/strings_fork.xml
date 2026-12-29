@@ -111,4 +111,13 @@
     <string name="folder_icon_grill">Grill</string>
     <string name="update_mobile_warning">Du bist im mobilen Netz, nicht im WLAN. Der Download ist ca. %1$d MB groß.</string>
     <string name="update_mobile_confirm">Trotzdem herunterladen</string>
+    <string name="recipe_new_badge">NEU</string>
+    <string name="selection_not_cooked">Als nicht gekocht markieren</string>
+    <string name="selection_not_cooked_text">Ausgewählt: %1$d. Bei diesen Rezepten wird das Datum vom letzten Kochen entfernt.</string>
+    <string name="settings_general">Allgemein</string>
+    <string name="whats_new_title">Neu in %1$s</string>
+    <string name="whats_new_setting">Änderungen nach Update anzeigen</string>
+    <string name="whats_new_setting_hint">Kurze Liste beim ersten Öffnen</string>
+    <string name="folder_icon_cookie_bitten">Angebissener Keks</string>
+    <string name="whats_new_text">• „NEU“ zeigt Rezepte, die du noch nie gekocht hast (statt des Banners „Gekocht“)\n• Mehrere markierte Rezepte als gekocht oder nicht gekocht markieren\n• „Haushalt“ heißt unter Mehr jetzt „Allgemein“\n• Diese Liste nach Updates, abschaltbar\n• Neues Ordnersymbol: angebissener Keks</string>
 </resources>

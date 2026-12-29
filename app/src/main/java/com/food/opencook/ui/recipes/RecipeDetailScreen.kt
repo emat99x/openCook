@@ -162,6 +162,7 @@ import com.food.opencook.R
 import com.food.opencook.data.export.ExportFormat
 import com.food.opencook.data.local.relation.RecipeWithDetails
 import com.food.opencook.ui.components.CookedCelebration
+import com.food.opencook.ui.components.NewRibbon
 import com.food.opencook.ui.components.HeartBurstFull
 import com.food.opencook.ui.components.LikedBadge
 import com.food.opencook.ui.theme.Spacing
@@ -426,7 +427,7 @@ fun RecipeDetailScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         // Name lives in the top bar already, so the left pane starts with the image.
-                        ImageHeader(model, liked, cooked)
+                        ImageHeader(model, liked, isNew = data.recipe.lastCookedAt == null)
                         RecipeMeta(data, cookedCount)
                         IngredientsSection(data, targetServings, viewModel::setServings, gathered, viewModel::toggleIngredient)
                         // Tags are secondary while cooking → bottom of the reference column.
@@ -450,7 +451,7 @@ fun RecipeDetailScreen(
                     Modifier.fillMaxSize().verticalScroll(scroll).padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    ImageHeader(model, liked, cooked)
+                    ImageHeader(model, liked, isNew = data.recipe.lastCookedAt == null)
                     Text(data.recipe.name ?: "—", style = MaterialTheme.typography.headlineSmall)
                     RecipeMeta(data, cookedCount)
                     TagChips(data.recipe.tags)
@@ -569,9 +570,9 @@ private fun ExportSheet(onDismiss: () -> Unit, onMessage: () -> Unit, onMarkdown
     }
 }
 
-/** The dish image (or a warm placeholder) with the liked/cooked status badges. */
+/** The dish image (or a warm placeholder) with the liked/new status badges. */
 @Composable
-private fun ImageHeader(model: Any?, liked: Boolean, cooked: Boolean, modifier: Modifier = Modifier) {
+private fun ImageHeader(model: Any?, liked: Boolean, isNew: Boolean, modifier: Modifier = Modifier) {
     Box(modifier.fillMaxWidth().height(220.dp).clip(RoundedCornerShape(12.dp))) {
         if (model != null) {
             AsyncImage(
@@ -601,14 +602,14 @@ private fun ImageHeader(model: Any?, liked: Boolean, cooked: Boolean, modifier: 
             modifier = Modifier.align(Alignment.TopStart),
         ) { LikedBadge() }
         AnimatedVisibility(
-            visible = cooked,
+            visible = isNew,
             enter = scaleIn(
                 spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow),
                 transformOrigin = TransformOrigin(1f, 0f), // grow out of the top-right corner
             ) + fadeIn(),
             exit = scaleOut() + fadeOut(),
             modifier = Modifier.align(Alignment.TopEnd),
-        ) { CookedRibbon() }
+        ) { NewRibbon() }
     }
 }
 
@@ -1087,29 +1088,6 @@ private fun SourceLinkItem(url: String, host: String) {
     ) {
         Icon(Icons.Outlined.Link, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
         Text(host, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
-    }
-}
-
-/** Diagonal green corner banner shown on the image (top-right) once the recipe is cooked.
- *  The bar is centred on the corner diagonal (symmetric offset) and the label is centred
- *  within the bar, so "Gekocht" sits in the middle of the visible banner. */
-@Composable
-private fun CookedRibbon(modifier: Modifier = Modifier) {
-    Box(modifier.size(130.dp).clipToBounds()) {
-        Text(
-            text = stringResource(R.string.recipe_cooked_badge),
-            color = MaterialTheme.colorScheme.onSecondaryContainer,
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center,
-            modifier = Modifier
-                .align(Alignment.Center)
-                .offset(x = 32.dp, y = (-32).dp)
-                .rotate(45f)
-                .width(200.dp)
-                .background(MaterialTheme.colorScheme.secondaryContainer)
-                .padding(vertical = 6.dp),
-        )
     }
 }
 

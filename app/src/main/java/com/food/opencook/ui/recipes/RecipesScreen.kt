@@ -242,6 +242,7 @@ fun RecipesScreen(
                     onEdit = { bulkEditing = true },
                     onDelete = { confirmDelete = true },
                     shareAction = { SelectionShareButton(selection) },
+                    cookedAction = { SelectionCookedButton(selection.size, viewModel::setSelectedCooked) },
                 )
             } else if (markedFolders.isNotEmpty()) {
                 FolderTopBar(
@@ -466,6 +467,7 @@ fun RecipesScreen(
                             },
                             imageModel = imageModelFor(recipe.images, baseUrl),
                             liked = recipe.recipe.id in likedIds,
+                            isNew = recipe.recipe.lastCookedAt == null,
                             // While selecting, a tap picks instead of opening — the usual
                             // Android pattern, entered by a long-press on any card.
                             onClick = {
@@ -612,6 +614,7 @@ private fun SelectionTopBar(
     onEdit: () -> Unit,
     onDelete: () -> Unit,
     shareAction: @Composable () -> Unit,
+    cookedAction: @Composable () -> Unit,
 ) {
     val all = count == total
     val boxLabel = stringResource(if (all) R.string.recipes_select_none else R.string.recipes_select_all)
@@ -639,6 +642,7 @@ private fun SelectionTopBar(
         actions = {
             // Cookbook, meals and category have no icon anyone reads without a label, so
             // they share the app's one edit pencil and sit, labelled, in its sheet.
+            cookedAction()
             shareAction()
             IconButton(onClick = onEdit) {
                 Icon(Icons.Outlined.Edit, contentDescription = stringResource(R.string.recipe_edit))

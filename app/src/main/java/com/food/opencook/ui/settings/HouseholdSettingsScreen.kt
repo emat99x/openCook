@@ -109,7 +109,7 @@ fun HouseholdSettingsScreen(
         )
     }
 
-    SettingsSubScreen(stringResource(R.string.settings_household_section_label), onBack) {
+    SettingsSubScreen(stringResource(R.string.settings_general), onBack) {
         val joined = state.householdCode.isNotBlank()
         if (joined) {
             SettingsRow(
@@ -165,6 +165,7 @@ fun HouseholdSettingsScreen(
             onClick = { viewModel.setAutoPlan(!autoPlan) },
             trailing = { Switch(checked = autoPlan, onCheckedChange = viewModel::setAutoPlan) },
         )
+        ForkWhatsNewRow()
         if (joined) {
             SettingsRow(
                 icon = Icons.AutoMirrored.Outlined.Logout,

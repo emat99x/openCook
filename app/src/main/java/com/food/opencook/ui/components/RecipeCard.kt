@@ -92,10 +92,12 @@ fun RecipeCard(
     /** Selection mode: null = off, otherwise whether this card is picked. */
     selected: Boolean? = null,
     style: RecipeCardStyle = RecipeCardStyle.PHOTO,
+    /** Never cooked: the photo says "new". */
+    isNew: Boolean = false,
 ) {
     val shape = CardDefaults.shape
     val content: @Composable () -> Unit = {
-        CardContent(title, subtitle, imageModel, liked, imageHeight, selected, style)
+        CardContent(title, subtitle, imageModel, liked, imageHeight, selected, style, isNew)
     }
     val colors = CardDefaults.cardColors(containerColor = containerColor)
     // A picked card is outlined in the primary colour, so the selection reads at a glance
@@ -130,20 +132,21 @@ private fun CardContent(
     imageHeight: Int,
     selected: Boolean?,
     style: RecipeCardStyle,
+    isNew: Boolean,
 ) {
     when (style) {
         RecipeCardStyle.ROW -> Row(verticalAlignment = Alignment.CenterVertically) {
-            CardImage(imageModel, liked, selected = null, Modifier.size(ROW_THUMBNAIL), smallBadge = true)
+            CardImage(imageModel, liked, selected = null, Modifier.size(ROW_THUMBNAIL), smallBadge = true, isNew = isNew)
             CardText(title, subtitle, Modifier.weight(1f), titleLines = 2)
             if (selected != null) SelectionMark(selected)
         }
         RecipeCardStyle.COMPACT -> Column {
-            CardImage(imageModel, liked, selected, Modifier.fillMaxWidth().height(COMPACT_IMAGE_HEIGHT.dp))
+            CardImage(imageModel, liked, selected, Modifier.fillMaxWidth().height(COMPACT_IMAGE_HEIGHT.dp), isNew = isNew)
             // Always two lines, so the tiles of a grid row end at the same height.
             CardText(title, subtitle, titleLines = 2, titleStyle = MaterialTheme.typography.titleSmall, minTitleLines = 2)
         }
         RecipeCardStyle.PHOTO -> Column {
-            CardImage(imageModel, liked, selected, Modifier.fillMaxWidth().height(imageHeight.dp))
+            CardImage(imageModel, liked, selected, Modifier.fillMaxWidth().height(imageHeight.dp), isNew = isNew)
             CardText(title, subtitle)
         }
     }
@@ -156,6 +159,7 @@ private fun CardImage(
     selected: Boolean?,
     modifier: Modifier,
     smallBadge: Boolean = false,
+    isNew: Boolean = false,
 ) {
     Box(modifier) {
         if (imageModel != null) {
@@ -180,6 +184,7 @@ private fun CardImage(
         }
         if (liked) LikedBadge(Modifier.align(Alignment.TopStart), small = smallBadge)
         if (selected != null) SelectionMark(selected, Modifier.align(Alignment.TopEnd))
+        if (isNew) NewBadge(Modifier.align(Alignment.BottomStart).padding(if (smallBadge) 2.dp else Spacing.sm))
     }
 }
 
