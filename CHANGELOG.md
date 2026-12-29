@@ -15,6 +15,9 @@ licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are lis
 - Recipes never cooked carry a "NEW" banner, also on the cards; the "Cooked" banner is gone.
 - More → Household is now More → General.
 
+### Documentation
+- `CLAUDE.md`: working rules for AI assistants.
+
 ## 0.5.3.1 – 2026-12-29
 
 ### Added

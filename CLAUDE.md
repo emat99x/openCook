@@ -1,0 +1,36 @@
+# Instructions for AI assistants working on this fork
+
+Read this file, `FORK.md` and the top of `CHANGELOG.md` before changing anything.
+The maintainer writes in German and works from a phone: answer in German, do the Git and
+GitHub steps yourself.
+
+## Rules
+
+- **Ask first** when something is unclear.
+- **Nothing new on your own.** New categories, fields, menu entries, settings or similar may be
+  proposed, but are added only after they were discussed and approved.
+- **Licence and copyright.** Before adding or changing an icon (and any other third-party
+  material such as images, fonts or code), make sure and state that it breaks no licence or
+  copyright. The app is GPL v3.
+- **Test every new feature** after adding it, and say what was and was not tested.
+- Document every change in `CHANGELOG.md`. Documentation and naming are in English.
+- Keep upstream updates easy to merge: new code in new files, new texts in `strings_fork.xml`
+  (`values`, `-de`, `-fr`, `-es`, `-ar`). See `FORK.md`.
+- New recipe fields start empty and are not shown while empty.
+- Recipes of the original app must stay readable. Breaking data of older fork versions is only
+  acceptable if the release notes say so.
+- Test recipes and backups given by the maintainer are private: neither the files nor recipe
+  names go into this repository.
+
+## Build and release
+
+- There is no local Android SDK. Workflow `CI` builds, runs the tests and publishes on every
+  push to `main`; wait for it and check the result.
+- A push creates the pre-release `<release>-dev(<n>)`; `n` starts at 1 after each release.
+- A normal release only when the maintainer asks (`[release]` in the commit message).
+- Text-only commits carry `[skip ci]`.
+- Releases cannot be edited or deleted. The signing key is the secret `DEBUG_KEYSTORE_BASE64`.
+- For each release rewrite `whats_new_text` in every `strings_fork.xml`.
+- The APK is about 98 MB: give the download link.
+- To try something without publishing, use a temporary branch with its own workflow that
+  builds, tests and takes emulator screenshots; keep that workflow out of `main`.
