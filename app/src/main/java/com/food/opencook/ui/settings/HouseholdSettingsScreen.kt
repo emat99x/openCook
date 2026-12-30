@@ -31,6 +31,7 @@ import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Group
 import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Sync
 import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.Restaurant
 import androidx.compose.material3.AlertDialog
@@ -60,7 +61,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.food.opencook.R
 import com.food.opencook.data.settings.ContentLanguages
 import com.food.opencook.ui.mealplan.MealPlanSlots
-import com.food.opencook.ui.onboarding.OnboardingStep
 import com.food.opencook.ui.theme.Spacing
 import com.food.opencook.util.MealTypes
 import kotlinx.coroutines.launch
@@ -69,7 +69,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun HouseholdSettingsScreen(
     onBack: () -> Unit,
-    onSetUpConnection: (OnboardingStep) -> Unit = {},
+    onOpenSync: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -113,7 +113,15 @@ fun HouseholdSettingsScreen(
 
     SettingsSubScreen(stringResource(R.string.settings_general), onBack) {
         val joined = state.householdCode.isNotBlank()
-        if (!joined) ForkConnectChoice(onSetUpConnection)
+        if (!joined) {
+            SettingsRow(
+                icon = Icons.Outlined.Sync,
+                title = stringResource(R.string.settings_sync_section),
+                subtitle = stringResource(R.string.connect_current),
+                onClick = onOpenSync,
+                showChevron = true,
+            )
+        }
         if (joined) {
             SettingsRow(
                 icon = Icons.Outlined.Home,
