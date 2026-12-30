@@ -29,15 +29,18 @@ enum class Accent(@StringRes val label: Int, val light: Color, val dark: Color) 
     SLATE(R.string.accent_slate, Color(0xFF4A5A66), Color(0xFFB8C8D6)),
 }
 
-/** The app's colours with another accent; the default one stays exactly as designed. */
+/**
+ * The app's colours in one accent: no second or third hue. The default accent keeps the
+ * designed neutrals; only the former green and gold roles follow it.
+ */
 fun ColorScheme.withAccent(accent: Accent, darkTheme: Boolean): ColorScheme {
-    if (accent == Accent.TERRACOTTA) return this
+    if (accent == Accent.TERRACOTTA) return oneHue()
     val main = if (darkTheme) accent.dark else accent.light
     val container = if (darkTheme) lerp(accent.light, Color.Black, 0.25f) else lerp(accent.light, Color.White, 0.85f)
     val onContainer = if (darkTheme) lerp(accent.dark, Color.White, 0.6f) else lerp(accent.light, Color.Black, 0.45f)
     // The warm neutrals take the accent's hue too, at the same lightness, so contrasts stay.
     fun Color.tinted() = withHueOf(accent.light)
-    return copy(
+    val tinted = copy(
         background = background.tinted(),
         onBackground = onBackground.tinted(),
         surface = surface.tinted(),
@@ -64,7 +67,20 @@ fun ColorScheme.withAccent(accent: Accent, darkTheme: Boolean): ColorScheme {
         onSecondaryContainer = onContainer,
         surfaceTint = main,
     )
+    return tinted.oneHue()
 }
+
+/** Secondary and tertiary as shades of the primary colour. */
+private fun ColorScheme.oneHue(): ColorScheme = copy(
+    secondary = primary,
+    onSecondary = onPrimary,
+    secondaryContainer = primaryContainer,
+    onSecondaryContainer = onPrimaryContainer,
+    tertiary = onPrimaryContainer,
+    onTertiary = primaryContainer,
+    tertiaryContainer = surfaceContainerHigh,
+    onTertiaryContainer = onSurface,
+)
 
 /**
  * This colour with the hue of [accent], in CIELAB: lightness stays, and a greyish accent

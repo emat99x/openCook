@@ -145,7 +145,8 @@ fun RecipesScreen(
     val tagOptions by viewModel.tagOptions.collectAsStateWithLifecycle()
     val cookbookOptions by viewModel.cookbookOptions.collectAsStateWithLifecycle()
     val sort by viewModel.sort.collectAsStateWithLifecycle()
-    val storedLayout by viewModel.layout.collectAsStateWithLifecycle()
+    val recipeViewLayout by viewModel.layout.collectAsStateWithLifecycle()
+    val folderViewLayout by viewModel.folderLayout.collectAsStateWithLifecycle()
     val gridState = rememberLazyGridState()
     // Set when the user picks another order: the next (re-sorted) list starts at the top,
     // otherwise the grid would keep following whichever recipe happened to be first.
@@ -178,6 +179,8 @@ fun RecipesScreen(
     val folderRootState = rememberLazyGridState()
     // A search on the top level lists matching recipes from all folders; filters alone keep the folders.
     val atFolderRoot = foldersEnabled == true && openFolder == null && query.isBlank()
+    // Folders and recipes each keep their own view.
+    val storedLayout = if (atFolderRoot) folderViewLayout else recipeViewLayout
     val shown = remember(recipes, openFolder) { viewModel.inFolder(recipes, openFolder) }
     val openFolderName = openFolder?.let { key ->
         key.ifEmpty { stringResource(R.string.recipes_folder_none) }
@@ -279,7 +282,9 @@ fun RecipesScreen(
                             RecipeLayout.COMPACT -> Icons.Outlined.GridView to R.string.recipes_layout_compact
                             RecipeLayout.LIST -> Icons.AutoMirrored.Outlined.ViewList to R.string.recipes_layout_list
                         }
-                        IconButton(onClick = { viewModel.setLayout(current.next()) }) {
+                        IconButton(onClick = {
+                            if (atFolderRoot) viewModel.setFolderLayout(current.next()) else viewModel.setLayout(current.next())
+                        }) {
                             Icon(layoutIcon, contentDescription = stringResource(layoutLabel))
                         }
                     }

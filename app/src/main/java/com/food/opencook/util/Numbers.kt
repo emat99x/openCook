@@ -67,7 +67,7 @@ object Numbers {
  */
 object RecipeCategories {
     /** Stable keys persisted in the DB + sync log. */
-    val KEYS = listOf("pasta", "meat", "fish", "soup", "vegetarian", "salad", "dessert", "other")
+    val KEYS = listOf("pasta", "meat", "fish", "soup", "vegetarian", "salad", "dessert", "dough", "other")
     const val DEFAULT = "other"
 
     @StringRes
@@ -79,6 +79,7 @@ object RecipeCategories {
         "vegetarian" -> R.string.cat_vegetarian
         "salad" -> R.string.cat_salad
         "dessert" -> R.string.cat_dessert
+        "dough" -> R.string.cat_dough
         else -> R.string.cat_other
     }
 
@@ -93,6 +94,7 @@ object RecipeCategories {
         "vegetarisch" to "vegetarian", "veggie" to "vegetarian", "vegan" to "vegetarian",
         "salat" to "salad",
         "nachtisch" to "dessert", "nachspeise" to "dessert",
+        "teig" to "dough", "teige" to "dough",
         "sonstiges" to "other", "misc" to "other",
     )
 

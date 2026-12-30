@@ -214,6 +214,9 @@
         <item>postre</item><item>postres</item><item>dulces</item><item>repostería</item><item>reposteria</item>
         <item>tartas</item><item>postres y dulces</item>
     </string-array>
+    <string-array name="cat_alias_dough">
+        <item>masa</item><item>masas</item>
+    </string-array>
     <string-array name="cat_alias_other">
         <item>otra</item><item>otro</item><item>otras</item><item>otros</item><item>varios</item>
     </string-array>

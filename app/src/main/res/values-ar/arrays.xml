@@ -161,6 +161,9 @@
     <string-array name="cat_alias_dessert">
         <item>حلوى</item><item>حلويات</item>
     </string-array>
+    <string-array name="cat_alias_dough">
+        <item>عجين</item><item>عجينة</item>
+    </string-array>
     <string-array name="cat_alias_other">
         <item>متنوع</item><item>منوعات</item>
     </string-array>

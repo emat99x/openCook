@@ -235,6 +235,14 @@ class RecipesViewModel @Inject constructor(
         .map(RecipeLayout::fromStored)
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
+    val folderLayout: StateFlow<RecipeLayout?> = settings.folderLayout
+        .map(RecipeLayout::fromStored)
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    fun setFolderLayout(value: RecipeLayout) {
+        viewModelScope.launch { settings.setFolderLayout(value.name) }
+    }
+
     fun setLayout(value: RecipeLayout) {
         viewModelScope.launch { settings.setRecipeLayout(value.name) }
     }

@@ -116,7 +116,7 @@
     <string name="whats_new_setting">Mostrar novedades tras actualizar</string>
     <string name="whats_new_setting_hint">Una lista breve al abrir por primera vez</string>
     <string name="folder_icon_cookie_bitten">Galleta mordida</string>
-    <string name="whats_new_text">• El color de acento también tiñe los fondos\n• Cocinado / no cocinado para las recetas marcadas está en el lápiz\n• Elige tu color de acento (Apariencia)\n• Marcar carpetas como cocinadas o no (lápiz)\n• La pantalla de inicio se adapta al modo oscuro\n• La fila de actualización muestra la última comprobación\n• Nuevo logotipo\n• Al importar de la web se pregunta la colección\n• La descarga de actualizaciones sigue en segundo plano\n• Los teléfonos solo se sincronizan con versiones compatibles\n• Informar de errores en Más\n• Nuevos sitios alemanes en Descubrir: Backen mit Christina, motioncooking\n• «NUEVO» marca las recetas nunca cocinadas (sustituye la banda «Cocinado»)\n• Marcar varias recetas como cocinadas o no\n• «Hogar» ahora es «General» en Más\n• Esta lista tras actualizar, se puede desactivar\n• Nuevo símbolo de carpeta: galleta mordida</string>
+    <string name="whats_new_text">• Descarga de actualizaciones rehecha: sigue en segundo plano y continúa tras cortes\n• Nueva categoría: Masa\n• Carpetas y recetas tienen su propia vista\n• Todos los colores siguen el color de acento\n• El color de acento también tiñe los fondos\n• Cocinado / no cocinado para las recetas marcadas está en el lápiz\n• Elige tu color de acento (Apariencia)\n• Marcar carpetas como cocinadas o no (lápiz)\n• La pantalla de inicio se adapta al modo oscuro\n• La fila de actualización muestra la última comprobación\n• Nuevo logotipo\n• Al importar de la web se pregunta la colección\n• La descarga de actualizaciones sigue en segundo plano\n• Los teléfonos solo se sincronizan con versiones compatibles\n• Informar de errores en Más\n• Nuevos sitios alemanes en Descubrir: Backen mit Christina, motioncooking\n• «NUEVO» marca las recetas nunca cocinadas (sustituye la banda «Cocinado»)\n• Marcar varias recetas como cocinadas o no\n• «Hogar» ahora es «General» en Más\n• Esta lista tras actualizar, se puede desactivar\n• Nuevo símbolo de carpeta: galleta mordida</string>
     <string name="import_collection_title">¿En qué colección guardar?</string>
     <string name="import_collection_none">Sin colección</string>
     <string name="import_collection_save">Guardar</string>
@@ -137,4 +137,5 @@
     <string name="update_last_checked">Última comprobación: %1$s</string>
     <string name="folders_not_cooked_hint">Borra la fecha en que se cocinaron estas recetas por última vez.</string>
     <string name="folders_not_cooked">No cocinado</string>
+    <string name="cat_dough">Masa</string>
 </resources>

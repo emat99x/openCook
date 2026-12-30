@@ -57,7 +57,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.boundsInRoot
@@ -247,7 +246,8 @@ fun SwipeConfirmLayer(
     if (alpha.value <= 0.01f) return
 
     val deleting = event.deleting
-    val accent = if (deleting) SwipeRed else SwipeGreen
+    val accent = if (deleting) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+    val onAccent = if (deleting) MaterialTheme.colorScheme.onError else MaterialTheme.colorScheme.onPrimary
     val density = LocalDensity.current
     val topPx = (event.boundsInRoot.top - boxOffsetInRoot.y).roundToInt()
 
@@ -266,26 +266,23 @@ fun SwipeConfirmLayer(
                 .offset { IntOffset(0, rise.value.dp.roundToPx()) }
                 .alpha(alpha.value)
                 .shadow(8.dp, CircleShape, ambientColor = accent, spotColor = accent) // soft glow
-                .background(accent.copy(alpha = 0.55f), CircleShape)
+                .background(accent.copy(alpha = 0.85f), CircleShape)
                 .padding(horizontal = 14.dp, vertical = 7.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
                 if (deleting) Icons.Rounded.Remove else Icons.Rounded.Add,
                 contentDescription = null,
-                tint = Color.White,
+                tint = onAccent,
                 modifier = Modifier.size(18.dp),
             )
             Spacer(Modifier.width(4.dp))
             Text(
                 if (deleting) deleteLabel else addLabel,
                 style = MaterialTheme.typography.labelLarge,
-                color = Color.White,
+                color = onAccent,
             )
         }
     }
 }
 
-// Semantic overlay colors (legible on both light and dark rows).
-private val SwipeRed = Color(0xFFE53935)
-private val SwipeGreen = Color(0xFF2E9E4F)

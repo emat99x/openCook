@@ -149,6 +149,7 @@ class LocalizedLists @Inject constructor(
                 "vegetarian" to R.array.cat_alias_vegetarian,
                 "salad" to R.array.cat_alias_salad,
                 "dessert" to R.array.cat_alias_dessert,
+                "dough" to R.array.cat_alias_dough,
                 "other" to R.array.cat_alias_other,
             ),
         )

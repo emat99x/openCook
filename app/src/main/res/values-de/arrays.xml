@@ -160,6 +160,9 @@
     <string-array name="cat_alias_dessert">
         <item>nachtisch</item><item>nachspeise</item><item>süßspeise</item>
     </string-array>
+    <string-array name="cat_alias_dough">
+        <item>teig</item><item>teige</item>
+    </string-array>
     <string-array name="cat_alias_other">
         <item>sonstiges</item><item>diverses</item>
     </string-array>

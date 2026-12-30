@@ -5,7 +5,6 @@
 package com.food.opencook.ui.settings
 
 import android.text.format.DateUtils
-import android.app.DownloadManager
 import android.content.Context
 import android.content.Intent
 import android.net.ConnectivityManager
@@ -34,14 +33,15 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.food.opencook.BuildConfig
 import com.food.opencook.R
+import com.food.opencook.data.update.DownloadState
 import com.food.opencook.data.update.Release
 import com.food.opencook.data.update.ReleaseFeed
 import com.food.opencook.data.update.UpdateChannelStore
+import com.food.opencook.data.update.UpdateDownloadService
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -82,9 +82,23 @@ class ForkUpdateViewModel @Inject constructor(
 
     init {
         _lastCheck.value = checks.getLong("at", 0L)
+        // The download runs in a service and reports here, also after the screen was left.
+        viewModelScope.launch {
+            UpdateDownloadService.downloadState.collect { download ->
+                when (download) {
+                    DownloadState.Idle -> Unit
+                    is DownloadState.Running -> _state.value = UpdateState.Downloading(download.fraction)
+                    is DownloadState.Done -> _state.value = UpdateState.Ready(download.apk)
+                    DownloadState.Failed -> _state.value = UpdateState.Failed
+                }
+            }
+        }
     }
 
     fun check() {
+        // A running download keeps its dialog; a finished or failed one is forgotten.
+        if (UpdateDownloadService.downloadState.value is DownloadState.Running) return
+        UpdateDownloadService.cancel(context)
         job?.cancel()
         _state.value = UpdateState.Checking
         job = viewModelScope.launch {
@@ -113,12 +127,7 @@ class ForkUpdateViewModel @Inject constructor(
             return
         }
         job?.cancel()
-        _state.value = UpdateState.Downloading(0f)
-        job = viewModelScope.launch {
-            val result = runCatching { withContext(Dispatchers.IO) { fetch(release) } }
-            ensureActive()
-            _state.value = result.fold({ UpdateState.Ready(it) }, { UpdateState.Failed })
-        }
+        UpdateDownloadService.start(context, release)
     }
 
     /** Wi-Fi or cable. A VPN reports what it runs over, so it counts as that. */
@@ -131,7 +140,7 @@ class ForkUpdateViewModel @Inject constructor(
 
     fun dismiss() {
         job?.cancel()
-        if (_state.value is UpdateState.Downloading) cancelDownload()
+        UpdateDownloadService.cancel(context)
         _state.value = UpdateState.Idle
     }
 
@@ -140,61 +149,6 @@ class ForkUpdateViewModel @Inject constructor(
         readTimeout = 30_000
         setRequestProperty("User-Agent", "openCook-emat99x")
         check(responseCode == 200) { "HTTP $responseCode" }
-    }
-
-    private val downloads get() = context.getSystemService(DownloadManager::class.java)
-    private val prefs get() = context.getSharedPreferences("fork_update", Context.MODE_PRIVATE)
-
-    /**
-     * Android's download service does the transfer, so it carries on while the app is in the
-     * background or the screen is locked. The same release is picked up again, not restarted.
-     */
-    private suspend fun fetch(release: Release): File {
-        val apk = File(context.getExternalFilesDir("updates"), "update.apk")
-        var id = prefs.getLong("id", -1L)
-        if (prefs.getString("url", null) != release.apkUrl || status(id) == null) {
-            cancelDownload()
-            apk.delete()
-            id = downloads.enqueue(
-                DownloadManager.Request(Uri.parse(release.apkUrl))
-                    .setTitle("openCook ${release.versionName}")
-                    .addRequestHeader("User-Agent", "openCook-emat99x")
-                    .setAllowedOverMetered(true)
-                    .setDestinationInExternalFilesDir(context, "updates", "update.apk"),
-            )
-            prefs.edit().putLong("id", id).putString("url", release.apkUrl).apply()
-        }
-        while (true) {
-            val (status, done) = status(id) ?: error("Download gone")
-            if (status == DownloadManager.STATUS_SUCCESSFUL) break
-            if (status == DownloadManager.STATUS_FAILED) {
-                cancelDownload()
-                error("Download failed")
-            }
-            _state.value = UpdateState.Downloading((done.toFloat() / release.size).coerceIn(0f, 1f))
-            delay(500)
-        }
-        // Only a complete build of this very app may be handed to the installer.
-        val info = context.packageManager.getPackageArchiveInfo(apk.path, 0)
-        if (apk.length() != release.size || info?.packageName != context.packageName) {
-            cancelDownload()
-            error("Not a usable APK")
-        }
-        return apk
-    }
-
-    /** Status and bytes so far; null if the system no longer knows the download. */
-    private fun status(id: Long): Pair<Int, Long>? =
-        downloads.query(DownloadManager.Query().setFilterById(id))?.use { c ->
-            if (!c.moveToFirst()) return@use null
-            c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS)) to
-                c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR))
-        }
-
-    private fun cancelDownload() {
-        val id = prefs.getLong("id", -1L)
-        if (id >= 0) downloads.remove(id)
-        prefs.edit().clear().apply()
     }
 }
 
@@ -253,6 +207,7 @@ fun ForkUpdateRow() {
                 )
                 if (current is UpdateState.Downloading) {
                     LinearProgressIndicator(progress = { current.fraction }, modifier = Modifier.fillMaxWidth())
+                    Text("${(current.fraction * 100).toInt()} %")
                 }
             }
         },

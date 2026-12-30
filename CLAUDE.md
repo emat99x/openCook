@@ -14,7 +14,11 @@ GitHub steps yourself.
 - **Licence and copyright.** Before adding or changing an icon (and any other third-party
   material such as images, fonts or code), make sure and state that it breaks no licence or
   copyright. The app is GPL v3.
-- **Test every new feature** after adding it, and say what was and was not tested.
+- **Test every change** (features, fixes, texts that affect the app) and say what was and was not tested.
+- **README:** everything below "The original openCook" (text, logo `docs/original-icon.png`,
+  screenshots) is the original project's. Change it only when an update from the original source is
+  merged into this fork. The fork's own part above it must stay complete then, and all features
+  of the fork must keep working.
 - Document every change in `CHANGELOG.md`. Documentation and naming are in English.
 - Keep upstream updates easy to merge: new code in new files, new texts in `strings_fork.xml`
   (`values`, `-de`, `-fr`, `-es`, `-ar`). See `FORK.md`.

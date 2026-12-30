@@ -161,6 +161,9 @@
     <string-array name="cat_alias_dessert">
         <item>desserts</item><item>sweets</item>
     </string-array>
+    <string-array name="cat_alias_dough">
+        <item>doughs</item><item>batter</item>
+    </string-array>
     <string-array name="cat_alias_other">
         <item>misc</item><item>miscellaneous</item>
     </string-array>

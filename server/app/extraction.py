@@ -50,7 +50,7 @@ def _fold(s: str) -> str:
 
 
 # Stable category keys (universal across languages; mirror of the app's RecipeCategories).
-_CATEGORY_KEYS = {"pasta", "meat", "fish", "soup", "vegetarian", "salad", "dessert", "other"}
+_CATEGORY_KEYS = {"pasta", "meat", "fish", "soup", "vegetarian", "salad", "dessert", "dough", "other"}
 
 # Stable meal-type keys (universal; mirror of the app's MealTypes). An empty result is
 # fine — the app then applies its own "lunch + dinner" default.

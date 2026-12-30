@@ -4,6 +4,23 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [emat99x/openCook](https://github.com/emat99x/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
+## 0.5.3.1-dev(6) – 2026-12-30
+
+### Added
+- Recipe category "Dough" (editor, filter, editing several recipes, web and file import, server).
+
+### Changed
+- Folders and recipes each keep their own tile size / list view.
+- All colours follow the accent colour: the former green and gold, and the swipe colour of "keep".
+  Red stays for deleting and errors.
+- Phones sync with each other only if both know the new category (recipe format 0.5.3.1).
+
+### Fixed
+- The pre-release switch was reset when an update download started, so no newer pre-release was found.
+- The update download could stop for good. The app now downloads itself, shows a notification, and
+  continues where it stopped after an interruption.
+- README: the original project's part shows the original logo again.
+
 ## 0.5.3.1-dev(5) – 2026-12-30
 
 ### Changed

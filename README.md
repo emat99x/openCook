@@ -31,9 +31,9 @@ own ideas were in it. And that is how we got here.
 The newest additions may only be in a pre-release so far.
 
 ### Collections and recipes
-- Collections as folders: rename, share or delete them, and give each a symbol
+- Collections as folders: rename, share or delete them, and give each a symbol; own tile size or list view
 - Mark several recipes, or whole folders, as cooked or not cooked through the pencil; never cooked recipes carry a "NEW" banner
-- Subheadings for ingredients (dough, filling, …)
+- Subheadings for ingredients (dough, filling, …) and a category "Dough"
 - Oven temperature and mode; the time reads as cooking, baking or grilling time
 - Editable servings unit, decimal portions, times typed in hours and minutes
 - A recipe's source as free text ("Grandma") or a link
@@ -103,7 +103,7 @@ every release is available here under its version tag.
 Everything below is the README of the original project. Its download links, F-Droid badge and donation
 links belong to the original app and its author.
 
-&nbsp; <img src="fastlane/metadata/android/en-US/images/icon.png" alt="openCook logo" height="60"/> &nbsp;openCook [![CI](https://github.com/oliexdev/openCook/actions/workflows/ci.yml/badge.svg)](https://github.com/oliexdev/openCook/actions/workflows/ci.yml)
+&nbsp; <img src="docs/original-icon.png" alt="openCook logo" height="60"/> &nbsp;openCook [![CI](https://github.com/oliexdev/openCook/actions/workflows/ci.yml/badge.svg)](https://github.com/oliexdev/openCook/actions/workflows/ci.yml)
 =========
 Open-source recipe app that turns cookbook photos into recipes, plans your week and shares the shopping list.
 
