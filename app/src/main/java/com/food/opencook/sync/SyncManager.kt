@@ -228,6 +228,7 @@ class SyncManager @Inject constructor(
             is SyncEngine.Result.Ok -> result.via == SyncVia.Server
             SyncEngine.Result.UnknownHousehold -> true
             is SyncEngine.Result.Failed -> false
+            SyncEngine.Result.OtherRecipeFormat -> false
             SyncEngine.Result.NoHousehold -> null
         }
         _status.value = when (result) {
@@ -245,6 +246,7 @@ class SyncManager @Inject constructor(
             }
             SyncEngine.Result.NoHousehold -> SyncStatus.NotConfigured
             SyncEngine.Result.UnknownHousehold -> SyncStatus.HouseholdMissing
+            SyncEngine.Result.OtherRecipeFormat -> SyncStatus.OtherRecipeFormat
             is SyncEngine.Result.Failed -> SyncStatus.Failed(result.message)
         }
     }

@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui
 
+import com.food.opencook.ui.recipeimport.ForkCollectionDialog
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.IntState
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -304,6 +305,7 @@ private fun MainScaffold() {
 
     // openCook fork: files shared to or opened with openCook, and the choice of recipes.
     ForkIncomingImport(importViewModel, snackbarHostState)
+    ForkCollectionDialog(importViewModel)
     ForkWhatsNewDialog()
 
     // Adaptive: bar (compact) / rail (medium) / drawer (expanded); hidden on full-screen flows.

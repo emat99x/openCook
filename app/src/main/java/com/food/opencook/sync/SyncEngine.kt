@@ -18,6 +18,7 @@
 
 package com.food.opencook.sync
 
+import com.food.opencook.data.peer.RECIPE_FORMAT
 import com.food.opencook.data.discovery.ServerDiscovery
 import com.food.opencook.data.image.ImageStore
 import com.food.opencook.data.local.dao.MessageDao
@@ -106,6 +107,8 @@ class SyncEngine @Inject constructor(
     sealed interface Result {
         data class Ok(val pulled: Int, val via: SyncVia) : Result
         data object NoHousehold : Result
+        /** openCook fork: a phone was found, but its app builds recipes differently. */
+        data object OtherRecipeFormat : Result
         data class Failed(val message: String) : Result
 
         /** The server returned 404: our household credential is unknown there
@@ -162,8 +165,16 @@ class SyncEngine @Inject constructor(
         // answering 404 simply doesn't know our household (someone else's openCook in
         // the same Wi-Fi) — skip it, never surface UnknownHousehold for peers.
         if (!settings.p2pEnabledOnce()) return Result.Failed("")
+        var otherFormat = false
         for (peer in serverDiscovery.discoverPeers()) {
             peerUrlInterceptor.setBaseUrl(peer.baseUrl())
+            // openCook fork: check before anything is sent. Older apps don't know the address (404).
+            val format = runCatching { peerSyncApi.recipeFormat().version }
+            val notFound = (format.exceptionOrNull() as? HttpException)?.code() == 404
+            if (notFound || format.getOrNull()?.let { it != RECIPE_FORMAT } == true) {
+                otherFormat = true
+                continue
+            }
             // Keyed by service name, not address: the ephemeral port changes with every
             // foreground session, the advertised name stays stable.
             val attempt = runCatching { exchange(peerSyncApi, code, isPeer = true, peer.name, onProgress, onTransfer) }
@@ -175,7 +186,7 @@ class SyncEngine @Inject constructor(
         }
 
         // Empty message → the UI renders a localized generic "sync failed" (see SettingsViewModel).
-        return Result.Failed("")
+        return if (otherFormat) Result.OtherRecipeFormat else Result.Failed("")
     }
 
     /**

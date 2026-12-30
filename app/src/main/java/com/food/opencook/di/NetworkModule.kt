@@ -18,6 +18,8 @@
 
 package com.food.opencook.di
 
+import com.food.opencook.data.peer.RECIPE_FORMAT_HEADER
+import com.food.opencook.data.peer.RECIPE_FORMAT
 import com.food.opencook.BuildConfig
 import com.food.opencook.data.remote.BaseUrlInterceptor
 import com.food.opencook.data.remote.ImportApi
@@ -107,6 +109,9 @@ object NetworkModule {
     fun providePeerRetrofit(@Named("peer") peerUrlInterceptor: BaseUrlInterceptor, json: Json): Retrofit {
         val client = OkHttpClient.Builder()
             .addInterceptor(peerUrlInterceptor)
+            .addInterceptor { chain ->
+                chain.proceed(chain.request().newBuilder().header(RECIPE_FORMAT_HEADER, RECIPE_FORMAT).build())
+            }
             // A peer is on the same LAN and either answers fast or is gone (app went to
             // background) — fail over to the next peer quickly instead of hanging.
             .connectTimeout(5, TimeUnit.SECONDS)

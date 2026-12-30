@@ -22,6 +22,17 @@ GitHub steps yourself.
 - Test recipes and backups given by the maintainer are private: neither the files nor recipe
   names go into this repository.
 
+## Compatibility between versions
+
+Recipes move between phones and app versions (sync, shared files, backups, web pages).
+
+- Never rename or reuse a stored or exported field, or change what it means. Only add fields.
+- An import ignores fields it does not know.
+- A field missing in older data stays empty; do not invent a value.
+- Phone-to-phone sync needs the same `RECIPE_FORMAT` (`data/peer/RecipeFormat.kt`). Set it to the
+  new app version whenever the recipe structure changes, and say so in the release notes.
+- Importing shared files has no version check; it is at the user's own risk.
+
 ## Build and release
 
 - There is no local Android SDK. Workflow `CI` builds, runs the tests and publishes on every

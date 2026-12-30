@@ -18,6 +18,8 @@
 
 package com.food.opencook.ui.recipeimport
 
+import kotlinx.coroutines.flow.first
+import com.food.opencook.data.recipeimport.WebRecipeFields
 import android.content.Context
 import android.net.Uri
 import com.food.opencook.R
@@ -150,6 +152,22 @@ class ImportViewModel @Inject constructor(
     }
 
     /** Fetch [pageUrl] and import whatever recipe its HTML carries. */
+    private val _collectionRequest = MutableStateFlow<CollectionRequest?>(null)
+    /** openCook fork: a web import waiting for its collection. */
+    val collectionRequest: StateFlow<CollectionRequest?> = _collectionRequest.asStateFlow()
+
+    private suspend fun askCollection(name: String, suggested: String?): CollectionChoice? {
+        val options = (listOfNotNull(suggested) + repository.observeCookbooks().first())
+            .filter { it.isNotBlank() }.distinct()
+        val request = CollectionRequest(name, options, suggested)
+        _collectionRequest.value = request
+        return try {
+            request.answer.await()
+        } finally {
+            _collectionRequest.value = null
+        }
+    }
+
     private suspend fun importUrl(pageUrl: String): ShareImportState {
         val html = fetchHtml(pageUrl)
             ?: return ShareImportState.Error(context.getString(R.string.import_share_error_load))
@@ -165,7 +183,10 @@ class ImportViewModel @Inject constructor(
         // real cookbook via schema.org isPartOf — that always wins.
         val cookbook = parsed.dto.cookbook?.takeIf { it.isNotBlank() }
             ?: SourceCookbook.fromUrl(pageUrl)
-        val imp = parsed.copy(dto = parsed.dto.copy(cookbook = cookbook, url = parsed.dto.url ?: pageUrl))
+        // openCook fork: ask where to file it; cancelling saves nothing.
+        val choice = askCollection(parsed.dto.name.orEmpty(), cookbook) ?: return ShareImportState.Idle
+        val dto = WebRecipeFields.fill(parsed.dto)
+        val imp = parsed.copy(dto = dto.copy(cookbook = choice.collection, url = dto.url ?: pageUrl))
         val info = saveOne(imp, System.currentTimeMillis())
         return when (info.result) {
             SaveResult.Saved -> ShareImportState.Saved(info.name, info.recipeId)

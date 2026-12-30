@@ -4,6 +4,22 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [emat99x/openCook](https://github.com/emat99x/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
+## 0.5.3.1-dev(3) – 2026-12-30
+
+### Added
+- Importing a recipe from the web or a shared link asks for the collection.
+- Web imports fill oven temperature and mode from the steps when stated clearly.
+- More → Report a bug or suggest a change.
+
+### Changed
+- New app icon, made by the maintainer with ChatGPT from their own description.
+- Phone-to-phone sync only between apps with the same recipe format. Both phones need this version.
+- About: the source code link leads to this repository; the original openCook stays credited.
+
+### Fixed
+- Servings given as a list (e.g. motioncooking) are imported; broken times are left empty.
+- The update download continues while the app is in the background or the screen is locked.
+
 ## 0.5.3.1-dev(2) – 2026-12-29
 
 ### Added

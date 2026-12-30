@@ -93,8 +93,8 @@
     <string name="incoming_import">Importer</string>
     <string name="incoming_import_count">Importer (%1$d)</string>
     <string name="incoming_unsupported">openCook ne peut pas importer ce fichier. Formats : JSON, Markdown et ZIP.</string>
-    <string name="about_fork">Ce fork</string>
-    <string name="about_fork_subtitle">Version modifiée : github.com/emat99x/openCook</string>
+    <string name="about_fork">Basé sur openCook</string>
+    <string name="about_fork_subtitle">Par olie.xdev, GPL v3 : github.com/oliexdev/openCook</string>
     <string name="recipes_folder_rename">Renommer la collection</string>
     <string name="recipes_folder_rename_confirm">Renommer</string>
     <string name="recipes_folder_merge">Fusionner</string>
@@ -119,5 +119,12 @@
     <string name="whats_new_setting">Afficher les nouveautés après une mise à jour</string>
     <string name="whats_new_setting_hint">Une courte liste à la première ouverture</string>
     <string name="folder_icon_cookie_bitten">Biscuit croqué</string>
-    <string name="whats_new_text">• Nouveaux sites allemands dans Découvrir : Backen mit Christina, motioncooking\n• « NOUVEAU » indique les recettes jamais cuisinées (remplace la bannière « Cuisiné »)\n• Marquer plusieurs recettes comme cuisinées ou non\n• « Foyer » devient « Général » sous Plus\n• Cette liste après les mises à jour, désactivable\n• Nouveau symbole de dossier : biscuit croqué</string>
+    <string name="whats_new_text">• Nouveau logo\n• L’import web demande la collection\n• Le téléchargement des mises à jour continue en arrière-plan\n• Synchronisation seulement entre versions compatibles\n• Signaler un bug sous Plus\n• Nouveaux sites allemands dans Découvrir : Backen mit Christina, motioncooking\n• « NOUVEAU » indique les recettes jamais cuisinées (remplace la bannière « Cuisiné »)\n• Marquer plusieurs recettes comme cuisinées ou non\n• « Foyer » devient « Général » sous Plus\n• Cette liste après les mises à jour, désactivable\n• Nouveau symbole de dossier : biscuit croqué</string>
+    <string name="import_collection_title">Enregistrer dans quelle collection ?</string>
+    <string name="import_collection_none">Aucune collection</string>
+    <string name="import_collection_save">Enregistrer</string>
+    <string name="feedback_title">Signaler un bug ou proposer un changement</string>
+    <string name="feedback_hint">Ouvre GitHub dans le navigateur</string>
+    <string name="sync_status_other_format">Non synchronisé : l’autre téléphone a une autre version. Mettez les deux à jour.</string>
+    <string name="about_source_fork_subtitle">github.com/emat99x/openCook</string>
 </resources>

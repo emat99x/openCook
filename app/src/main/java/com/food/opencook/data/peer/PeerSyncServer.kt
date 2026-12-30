@@ -156,8 +156,15 @@ class PeerSyncServer @Inject constructor(
                 )
             }
 
+            // openCook fork: see [RECIPE_FORMAT].
+            get("/recipe-format") { call.respond(RecipeFormatDto(RECIPE_FORMAT)) }
+
             post("/sync") {
                 if (!call.authorized()) return@post
+                if (call.request.headers[RECIPE_FORMAT_HEADER] != RECIPE_FORMAT) {
+                    call.respond(HttpStatusCode.Conflict)
+                    return@post
+                }
                 call.respond(responder.respond(call.receive<SyncRequestDto>()))
             }
 

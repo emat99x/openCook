@@ -141,6 +141,7 @@ fun SettingsScreen(
                 showChevron = true,
             )
             ForkUpdateRow()
+            ForkFeedbackRow()
             SettingsRow(
                 icon = Icons.Outlined.Info,
                 title = stringResource(R.string.settings_about),

@@ -18,6 +18,7 @@
 
 package com.food.opencook.data.remote
 
+import com.food.opencook.data.peer.RecipeFormatDto
 import com.food.opencook.data.remote.dto.CreateHouseholdRequest
 import com.food.opencook.data.remote.dto.HouseholdDto
 import com.food.opencook.data.remote.dto.HouseholdSummaryDto
@@ -59,6 +60,10 @@ interface SyncApi {
         @Header("X-Household-Code") code: String,
         @Body body: PatchHouseholdRequest,
     ): HouseholdDto
+
+    /** openCook fork: only phones answer this; see RECIPE_FORMAT. */
+    @GET("recipe-format")
+    suspend fun recipeFormat(): RecipeFormatDto
 
     @POST("sync")
     suspend fun sync(

@@ -12,8 +12,8 @@
         <item quantity="one">%1$d Rezept</item>
         <item quantity="other">%1$d Rezepte</item>
     </plurals>
-    <string name="about_fork">Dieser Fork</string>
-    <string name="about_fork_subtitle">Geänderte Version: github.com/emat99x/openCook</string>
+    <string name="about_fork">Basiert auf openCook</string>
+    <string name="about_fork_subtitle">Von olie.xdev, GPL v3: github.com/oliexdev/openCook</string>
     <string name="recipes_folder_rename">Sammlung umbenennen</string>
     <string name="recipes_folder_rename_confirm">Umbenennen</string>
     <string name="recipes_folder_merge">Zusammenführen</string>
@@ -119,5 +119,12 @@
     <string name="whats_new_setting">Änderungen nach Update anzeigen</string>
     <string name="whats_new_setting_hint">Kurze Liste beim ersten Öffnen</string>
     <string name="folder_icon_cookie_bitten">Angebissener Keks</string>
-    <string name="whats_new_text">• Neu unter Entdecken: Backen mit Christina und motioncooking\n• „NEU“ zeigt Rezepte, die du noch nie gekocht hast (statt des Banners „Gekocht“)\n• Mehrere markierte Rezepte als gekocht oder nicht gekocht markieren\n• „Haushalt“ heißt unter Mehr jetzt „Allgemein“\n• Diese Liste nach Updates, abschaltbar\n• Neues Ordnersymbol: angebissener Keks</string>
+    <string name="whats_new_text">• Neues App-Logo\n• Beim Import aus dem Netz wird nach der Sammlung gefragt\n• Update-Download läuft im Hintergrund weiter\n• Handys synchronisieren nur bei passender App-Version\n• Fehler melden unter Mehr\n• Neu unter Entdecken: Backen mit Christina und motioncooking\n• „NEU“ zeigt Rezepte, die du noch nie gekocht hast (statt des Banners „Gekocht“)\n• Mehrere markierte Rezepte als gekocht oder nicht gekocht markieren\n• „Haushalt“ heißt unter Mehr jetzt „Allgemein“\n• Diese Liste nach Updates, abschaltbar\n• Neues Ordnersymbol: angebissener Keks</string>
+    <string name="import_collection_title">In welche Sammlung speichern?</string>
+    <string name="import_collection_none">Keine Sammlung</string>
+    <string name="import_collection_save">Speichern</string>
+    <string name="feedback_title">Fehler melden oder Änderung vorschlagen</string>
+    <string name="feedback_hint">Öffnet GitHub im Browser</string>
+    <string name="sync_status_other_format">Nicht synchronisiert: Das andere Handy hat eine andere App-Version. Beide aktualisieren.</string>
+    <string name="about_source_fork_subtitle">github.com/emat99x/openCook</string>
 </resources>
