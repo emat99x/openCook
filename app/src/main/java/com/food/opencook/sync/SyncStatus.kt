@@ -58,6 +58,9 @@ sealed interface SyncStatus {
     /** The last sync attempt failed (server down / offline). */
     data class Failed(val reason: String) : SyncStatus
 
+    /** openCook fork: the other phone needs the same recipe format (update both apps). */
+    data object OtherRecipeFormat : SyncStatus
+
     /**
      * The phone isn't on a network that could reach the household at all — typically
      * mobile data with Wi-Fi off. Server and peers live on the LAN, so sync pauses

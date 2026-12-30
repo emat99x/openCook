@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.discover
 
+import com.food.opencook.ui.recipeimport.ForkCollectionDialog
 import android.annotation.SuppressLint
 import android.graphics.Bitmap
 import android.view.ViewGroup
@@ -173,6 +174,7 @@ private fun Browser(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val shareState by importViewModel.shareState.collectAsStateWithLifecycle()
+    ForkCollectionDialog(importViewModel)
 
     // Plain state holders (not `by`), because the WebViewClient below is built once inside
     // remember and has to write into the very same objects the composition reads.

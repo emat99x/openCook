@@ -2,4 +2,5 @@
 <paths>
     <cache-path name="shared_recipes" path="shared_recipes/" />
     <cache-path name="updates" path="updates/" />
+    <external-files-path name="update_downloads" path="updates/" />
 </paths>

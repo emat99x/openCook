@@ -132,6 +132,7 @@ fun SyncSettingsScreen(
 private fun syncStatusLabel(status: SyncStatus): String = when (status) {
     SyncStatus.NotConfigured -> stringResource(R.string.sync_status_not_configured)
     is SyncStatus.Syncing -> stringResource(R.string.sync_status_syncing)
+    SyncStatus.OtherRecipeFormat -> stringResource(R.string.sync_status_other_format)
     is SyncStatus.Failed -> stringResource(R.string.sync_status_failed)
     SyncStatus.OffHomeNetwork -> stringResource(R.string.sync_status_off_home_network)
     SyncStatus.LocalNetworkDenied -> stringResource(R.string.sync_status_local_network_denied)

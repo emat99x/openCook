@@ -193,6 +193,13 @@ fun SyncStatusIcon(status: SyncStatus, onSync: () -> Unit) {
                 tint = muted,
             )
         }
+        SyncStatus.OtherRecipeFormat -> IconButton(onClick = onClick) {
+            Icon(
+                Icons.Outlined.SyncProblem,
+                contentDescription = stringResource(R.string.sync_status_other_format),
+                tint = MaterialTheme.colorScheme.error,
+            )
+        }
         SyncStatus.HouseholdMissing -> IconButton(onClick = onClick) {
             // A real, actionable problem (server lost our household) → flag it red.
             Icon(
@@ -227,6 +234,7 @@ private fun syncErrorMessage(status: SyncStatus): String? = when (status) {
     SyncStatus.OffHomeNetwork -> stringResource(R.string.sync_error_off_home_network)
     is SyncStatus.Failed -> stringResource(R.string.sync_error_offline)
     SyncStatus.HouseholdMissing -> stringResource(R.string.sync_status_household_missing)
+    SyncStatus.OtherRecipeFormat -> stringResource(R.string.sync_status_other_format)
     else -> null
 }
 

@@ -4,6 +4,7 @@
 
 package com.food.opencook.ui.settings
 
+import android.app.DownloadManager
 import android.content.Context
 import android.content.Intent
 import android.net.ConnectivityManager
@@ -39,6 +40,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -114,6 +116,7 @@ class ForkUpdateViewModel @Inject constructor(
 
     fun dismiss() {
         job?.cancel()
+        if (_state.value is UpdateState.Downloading) cancelDownload()
         _state.value = UpdateState.Idle
     }
 
@@ -124,33 +127,59 @@ class ForkUpdateViewModel @Inject constructor(
         check(responseCode == 200) { "HTTP $responseCode" }
     }
 
-    private suspend fun fetch(release: Release): File = kotlinx.coroutines.coroutineScope {
-        val dir = File(context.cacheDir, "updates").apply { mkdirs() }
-        val apk = File(dir, "update.apk")
-        apk.delete()
-        open(release.apkUrl).inputStream.use { input ->
-            apk.outputStream().use { out ->
-                val buffer = ByteArray(64 * 1024)
-                var done = 0L
-                var shown = 0L
-                while (true) {
-                    ensureActive()
-                    val n = input.read(buffer)
-                    if (n < 0) break
-                    out.write(buffer, 0, n)
-                    done += n
-                    if (done - shown >= 512 * 1024) {
-                        shown = done
-                        _state.value = UpdateState.Downloading((done.toFloat() / release.size).coerceIn(0f, 1f))
-                    }
-                }
-            }
+    private val downloads get() = context.getSystemService(DownloadManager::class.java)
+    private val prefs get() = context.getSharedPreferences("fork_update", Context.MODE_PRIVATE)
+
+    /**
+     * Android's download service does the transfer, so it carries on while the app is in the
+     * background or the screen is locked. The same release is picked up again, not restarted.
+     */
+    private suspend fun fetch(release: Release): File {
+        val apk = File(context.getExternalFilesDir("updates"), "update.apk")
+        var id = prefs.getLong("id", -1L)
+        if (prefs.getString("url", null) != release.apkUrl || status(id) == null) {
+            cancelDownload()
+            apk.delete()
+            id = downloads.enqueue(
+                DownloadManager.Request(Uri.parse(release.apkUrl))
+                    .setTitle("openCook ${release.versionName}")
+                    .addRequestHeader("User-Agent", "openCook-emat99x")
+                    .setAllowedOverMetered(true)
+                    .setDestinationInExternalFilesDir(context, "updates", "update.apk"),
+            )
+            prefs.edit().putLong("id", id).putString("url", release.apkUrl).apply()
         }
-        check(apk.length() == release.size) { "Incomplete download" }
-        // Only a build of this very app may be handed to the installer.
+        while (true) {
+            val (status, done) = status(id) ?: error("Download gone")
+            if (status == DownloadManager.STATUS_SUCCESSFUL) break
+            if (status == DownloadManager.STATUS_FAILED) {
+                cancelDownload()
+                error("Download failed")
+            }
+            _state.value = UpdateState.Downloading((done.toFloat() / release.size).coerceIn(0f, 1f))
+            delay(500)
+        }
+        // Only a complete build of this very app may be handed to the installer.
         val info = context.packageManager.getPackageArchiveInfo(apk.path, 0)
-        check(info?.packageName == context.packageName) { "Not this app" }
-        apk
+        if (apk.length() != release.size || info?.packageName != context.packageName) {
+            cancelDownload()
+            error("Not a usable APK")
+        }
+        return apk
+    }
+
+    /** Status and bytes so far; null if the system no longer knows the download. */
+    private fun status(id: Long): Pair<Int, Long>? =
+        downloads.query(DownloadManager.Query().setFilterById(id))?.use { c ->
+            if (!c.moveToFirst()) return@use null
+            c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS)) to
+                c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR))
+        }
+
+    private fun cancelDownload() {
+        val id = prefs.getLong("id", -1L)
+        if (id >= 0) downloads.remove(id)
+        prefs.edit().clear().apply()
     }
 }
 

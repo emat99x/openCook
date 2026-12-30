@@ -289,6 +289,9 @@ class SettingsViewModel @Inject constructor(
                 SyncEngine.Result.UnknownHousehold -> _message.update {
                     context.getString(R.string.settings_msg_household_missing)
                 }
+                SyncEngine.Result.OtherRecipeFormat -> _message.update {
+                    context.getString(R.string.sync_status_other_format)
+                }
                 is SyncEngine.Result.Failed -> _message.update {
                     if (result.message.isBlank()) context.getString(R.string.settings_msg_sync_failed_generic)
                     else context.getString(R.string.settings_msg_sync_failed, result.message)

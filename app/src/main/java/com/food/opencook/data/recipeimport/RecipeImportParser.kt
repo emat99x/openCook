@@ -113,6 +113,9 @@ object RecipeImportParser {
         if (!ownExport && (name.isNullOrBlank() || (structured.isEmpty() && instructions.isEmpty()))) return null
 
         val yieldStr = obj.firstString("recipeYield", "yield", "Portionen", "servings")
+            // openCook fork: some sites give a list, e.g. ["8", "8 Portionen"]; take the most telling one.
+            ?: (obj.first("recipeYield", "yield") as? JsonArray)?.mapNotNull { it.str()?.trim() }
+                ?.maxByOrNull { it.length }
         // Our own backup key first, then the site's schema.org category (see [schemaCategory]).
         val category = obj.firstString("openCookCategory") ?: schemaCategory(obj)
         return RecipeDto(
@@ -133,9 +136,9 @@ object RecipeImportParser {
             openCookNotes = extractStringList(obj, "openCookNotes"),
             openCookTags = extractTags(obj, category),
             openCookMealTypes = extractStringList(obj, "openCookMealTypes"),
-            prepTime = obj.firstString("prepTime")?.takeIf { it.startsWith("PT") },
-            cookTime = obj.firstString("cookTime")?.takeIf { it.startsWith("PT") },
-            totalTime = obj.firstString("totalTime")?.takeIf { it.startsWith("PT") },
+            prepTime = obj.duration("prepTime"),
+            cookTime = obj.duration("cookTime"),
+            totalTime = obj.duration("totalTime"),
             nutrition = extractNutrition(obj),
             cookbook = extractCookbook(obj),
             url = extractPageUrl(obj),
@@ -343,6 +346,10 @@ object RecipeImportParser {
     }
 
     // --- small helpers ---
+
+    /** openCook fork: a "PT…" duration that really holds a number; sites also send e.g. "PTM". */
+    private fun JsonObject.duration(key: String): String? =
+        firstString(key)?.takeIf { it.startsWith("PT") && it.any(Char::isDigit) }
 
     private fun JsonObject.first(vararg keys: String): JsonElement? =
         keys.firstNotNullOfOrNull { this[it]?.takeUnless { e -> e is JsonNull } }

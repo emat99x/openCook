@@ -67,15 +67,15 @@ fun AboutScreen(onBack: () -> Unit) {
         SettingsRow(
             icon = Icons.Outlined.Code,
             title = stringResource(R.string.about_source),
-            subtitle = stringResource(R.string.about_source_subtitle),
-            onClick = { open(REPO_URL) },
+            subtitle = stringResource(R.string.about_source_fork_subtitle),
+            onClick = { open(FORK_URL) },
             showChevron = true,
         )
         SettingsRow(
             icon = Icons.Outlined.ForkRight,
             title = stringResource(R.string.about_fork),
             subtitle = stringResource(R.string.about_fork_subtitle),
-            onClick = { open(FORK_URL) },
+            onClick = { open(REPO_URL) },
             showChevron = true,
         )
         SettingsRow(
