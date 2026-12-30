@@ -193,7 +193,6 @@ class StoreScreenshotTest {
         shot("01_symbols")
         tapIcon(string(R.string.folder_icon_fries))
         shot("02_folder")
-        pressBack()
         click("Sunday cooking")
         click("Lasagna")
         tapIcon(string(R.string.recipe_delete))
