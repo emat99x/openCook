@@ -112,7 +112,7 @@ internal fun DeleteFoldersDialog(folders: Int, recipes: Int, onDelete: () -> Uni
         text = { Text(stringResource(R.string.folder_delete_text, folders, recipes)) },
         confirmButton = {
             TextButton(onClick = onDelete) {
-                Text(stringResource(R.string.folder_delete_confirm), color = MaterialTheme.colorScheme.error)
+                Text(stringResource(R.string.folder_delete_confirm))
             }
         },
         dismissButton = {

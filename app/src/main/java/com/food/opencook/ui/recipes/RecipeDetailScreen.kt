@@ -338,9 +338,6 @@ fun RecipeDetailScreen(
             confirmButton = {
                 Button(
                     onClick = { showDeleteConfirm = false; viewModel.delete(leave) },
-                    colors = androidx.compose.material3.ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.error,
-                    ),
                 ) { Text(stringResource(R.string.action_delete)) }
             },
             dismissButton = {

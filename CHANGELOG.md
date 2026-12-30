@@ -4,6 +4,14 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [ematlabs/openCook](https://github.com/ematlabs/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
+## 0.5.3.1-dev(8) – 2026-12-30
+
+### Added
+- Folder symbols for side dishes (fries), sauces and dough (own drawings).
+
+### Changed
+- The confirm buttons for deleting recipes and folders use the accent colour instead of red.
+
 ## 0.5.3.1-dev(7) – 2026-12-30
 
 ### Changed

@@ -132,6 +132,18 @@ internal val FOLDER_SYMBOLS = listOf(
         "M4 9.5h12V15a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 11h1.5a2.700 2.700 0 0 1 0 5.400H16M8 3.5v3M12 3.5v3",
     ),
     FolderSymbol(
+        "fries", R.string.folder_icon_fries,
+        "M5.5 11c2 2 11 2 13 0L17 21H7zM8 12V5.5h2.3v7M10.3 12.5V3.5h2.8v9M13.1 12.5V6h2.6v6.2",
+    ),
+    FolderSymbol(
+        "sauce", R.string.folder_icon_sauce,
+        "M2.5 8C5 10 7.5 10.5 10 10.5h8c0 3.8-2.8 6.5-6.5 6.5S6 14.5 5.5 12.5C5 10.8 4 9.5 2.5 8zM18 11.2c2-.7 3.5.2 3.5 1.6 0 1.6-2 2.5-4.6 1.900M11.5 17v3M7.5 20h8",
+    ),
+    FolderSymbol(
+        "dough", R.string.folder_icon_dough,
+        "M3 17c0-4.5 4-7.5 9-7.5s9 3 9 7.5c0 1-.8 1.5-2 1.5H5c-1.2 0-2-.5-2-1.5zM8 13.5c1-1 2.2-1.500 3.5-1.6M8.5 4.5h7a1.5 1.5 0 0 1 0 3h-7a1.5 1.5 0 0 1 0-3zM7 6H3.5M17 6h3.5",
+    ),
+    FolderSymbol(
         "star", R.string.folder_icon_star,
         "M12 3.5l2.600 5.400 5.900.8-4.3 4.100 1 5.8L12 16.8l-5.200 2.8 1-5.8-4.3-4.100 5.900-.8z",
     ),
