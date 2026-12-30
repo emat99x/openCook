@@ -92,9 +92,7 @@ import com.food.opencook.ui.navigation.TopLevelDestination
 import com.food.opencook.ui.onboarding.OnboardingScreen
 import com.food.opencook.ui.onboarding.OnboardingStep
 import com.food.opencook.ui.recipeimport.ForkIncomingImport
-import com.food.opencook.ui.settings.CONNECT_ROUTE
 import com.food.opencook.ui.settings.CONNECT_SETUP_ROUTE
-import com.food.opencook.ui.settings.ForkConnectScreen
 import com.food.opencook.ui.settings.ForkConnectSetup
 import com.food.opencook.ui.settings.ForkWhatsNewDialog
 import com.food.opencook.ui.settings.connectSetupRoute
@@ -368,7 +366,7 @@ private fun MainScaffold() {
  */
 private val FORK_MORE_PAGES = setOf(
     Routes.SETTINGS_HOUSEHOLD, Routes.SETTINGS_SYNC, Routes.SETTINGS_APPEARANCE, Routes.SETTINGS_ABOUT,
-    Routes.BACKUP, EXPERIMENTAL_ROUTE, CONNECT_ROUTE,
+    Routes.BACKUP, EXPERIMENTAL_ROUTE,
 )
 
 @Composable
@@ -418,11 +416,13 @@ private fun AppNavHost(
                 onOpenBackup = { navController.navigate(Routes.BACKUP) },
                 onOpenAbout = { navController.navigate(Routes.SETTINGS_ABOUT) },
                 onOpenExperimental = { navController.navigate(EXPERIMENTAL_ROUTE) },
-                onOpenConnect = { navController.navigate(CONNECT_ROUTE) },
             )
         }
         composable(Routes.SETTINGS_HOUSEHOLD) {
-            HouseholdSettingsScreen(onBack = { navController.popBackStack() })
+            HouseholdSettingsScreen(
+                onBack = { navController.popBackStack() },
+                onSetUpConnection = { navController.navigate(connectSetupRoute(it)) },
+            )
         }
         composable(Routes.SETTINGS_SYNC) {
             SyncSettingsScreen(onBack = { navController.popBackStack() })
@@ -435,12 +435,6 @@ private fun AppNavHost(
         }
         composable(EXPERIMENTAL_ROUTE) {
             ForkExperimentalScreen(onBack = { navController.popBackStack() })
-        }
-        composable(CONNECT_ROUTE) {
-            ForkConnectScreen(
-                onBack = { navController.popBackStack() },
-                onSetUp = { navController.navigate(connectSetupRoute(it)) },
-            )
         }
         composable(CONNECT_SETUP_ROUTE) { entry ->
             ForkConnectSetup(

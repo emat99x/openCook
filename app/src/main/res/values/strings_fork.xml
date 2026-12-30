@@ -116,14 +116,14 @@
     <string name="whats_new_setting">Show changes after an update</string>
     <string name="whats_new_setting_hint">A short list when the app first opens</string>
     <string name="folder_icon_cookie_bitten">Bitten cookie</string>
-    <string name="whats_new_text">• Update download rebuilt: keeps running in the background and continues after interruptions\n• New category: Dough\n• Folders and recipes have their own tile size / list view\n• All colours follow the accent colour\n• The accent colour now tints the backgrounds too\n• Cooked / not cooked for marked recipes is under the pencil\n• Pick your own accent colour (Appearance)\n• Mark whole folders as cooked or not cooked (pencil)\n• Splash screen adapts to dark mode\n• Update row shows the last check\n• New app logo\n• Importing from the web asks for the collection\n• Update download continues in the background\n• Phones only sync with a matching app version\n• Report bugs under More\n• Recipe sites added under Discover (German): Backen mit Christina, motioncooking\n• \"NEW\" marks recipes you have never cooked (replaces the \"Cooked\" banner)\n• Mark several selected recipes as cooked or not cooked\n• \"Household\" is now \"General\" under More\n• This list after updates, can be switched off\n• New folder symbol: bitten cookie</string>
+    <string name="whats_new_text">• My GitHub name is now ematlabs\n• \"Connect to a server\" moved to More > General\n• Update download rebuilt: keeps running in the background and continues after interruptions\n• New category: Dough\n• Folders and recipes have their own tile size / list view\n• All colours follow the accent colour\n• The accent colour now tints the backgrounds too\n• Cooked / not cooked for marked recipes is under the pencil\n• Pick your own accent colour (Appearance)\n• Mark whole folders as cooked or not cooked (pencil)\n• Splash screen adapts to dark mode\n• Update row shows the last check\n• New app logo\n• Importing from the web asks for the collection\n• Update download continues in the background\n• Phones only sync with a matching app version\n• Report bugs under More\n• Recipe sites added under Discover (German): Backen mit Christina, motioncooking\n• \"NEW\" marks recipes you have never cooked (replaces the \"Cooked\" banner)\n• Mark several selected recipes as cooked or not cooked\n• \"Household\" is now \"General\" under More\n• This list after updates, can be switched off\n• New folder symbol: bitten cookie</string>
     <string name="import_collection_title">Save to which collection?</string>
     <string name="import_collection_none">No collection</string>
     <string name="import_collection_save">Save</string>
     <string name="feedback_title">Report a bug or suggest a change</string>
     <string name="feedback_hint">Opens GitHub in the browser</string>
     <string name="sync_status_other_format">Not synced: the other phone has a different app version. Update both.</string>
-    <string name="about_source_fork_subtitle">github.com/emat99x/openCook</string>
+    <string name="about_source_fork_subtitle">github.com/ematlabs/openCook</string>
     <string name="accent_title">Accent colour</string>
     <string name="accent_terracotta">Terracotta</string>
     <string name="accent_petrol">Petrol</string>

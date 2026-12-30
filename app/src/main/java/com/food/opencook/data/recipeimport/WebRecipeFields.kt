@@ -1,5 +1,5 @@
 /*
- * openCook (modified fork, github.com/emat99x/openCook). Licensed under the GNU GPL v3 or later.
+ * openCook (modified fork, github.com/ematlabs/openCook). Licensed under the GNU GPL v3 or later.
  */
 
 package com.food.opencook.data.recipeimport

@@ -26,7 +26,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material.icons.outlined.Backup
-import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Palette
@@ -56,7 +55,6 @@ fun SettingsScreen(
     onOpenBackup: () -> Unit = {},
     onOpenAbout: () -> Unit = {},
     onOpenExperimental: () -> Unit = {},
-    onOpenConnect: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -102,14 +100,6 @@ fun SettingsScreen(
                     title = stringResource(R.string.settings_sync_section),
                     subtitle = syncSummary(state.serverUrl, p2pEnabled),
                     onClick = onOpenSync,
-                    showChevron = true,
-                )
-            } else {
-                SettingsRow(
-                    icon = Icons.Outlined.Dns,
-                    title = stringResource(R.string.settings_connect_server),
-                    subtitle = stringResource(R.string.connect_current),
-                    onClick = onOpenConnect,
                     showChevron = true,
                 )
             }

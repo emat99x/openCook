@@ -35,7 +35,7 @@ import com.food.opencook.BuildConfig
 import com.food.opencook.R
 
 private const val REPO_URL = "https://github.com/oliexdev/openCook"
-private const val FORK_URL = "https://github.com/emat99x/openCook"
+private const val FORK_URL = "https://github.com/ematlabs/openCook"
 private const val LICENSE_URL = "https://www.gnu.org/licenses/gpl-3.0.html"
 private const val SPONSOR_URL = "https://github.com/sponsors/oliexdev"
 

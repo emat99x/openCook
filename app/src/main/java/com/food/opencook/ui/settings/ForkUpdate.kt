@@ -52,7 +52,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 import javax.inject.Inject
 
-private const val RELEASES_URL = "https://api.github.com/repos/emat99x/openCook/releases?per_page=100"
+private const val RELEASES_URL = "https://api.github.com/repos/ematlabs/openCook/releases?per_page=100"
 
 sealed interface UpdateState {
     data object Idle : UpdateState
@@ -147,7 +147,7 @@ class ForkUpdateViewModel @Inject constructor(
     private fun open(url: String): HttpURLConnection = (URL(url).openConnection() as HttpURLConnection).apply {
         connectTimeout = 15_000
         readTimeout = 30_000
-        setRequestProperty("User-Agent", "openCook-emat99x")
+        setRequestProperty("User-Agent", "openCook-ematlabs")
         check(responseCode == 200) { "HTTP $responseCode" }
     }
 }

@@ -2,16 +2,16 @@
   <img src="fastlane/metadata/android/en-US/images/icon.png" width="160" alt="Logo: a cook writing in a notebook">
 </p>
 
-# openCook – emat99x version
+# openCook – ematlabs version
 
 At its core this is **[openCook](https://github.com/oliexdev/openCook)** by olie.xdev, essentially unchanged:
 open source, no tracking, no ads. I have extended it with my own ideas and features. It is not an official
 release of the original project, so please report problems with this version
-[here](https://github.com/emat99x/openCook/issues), not to the original author.
+[here](https://github.com/ematlabs/openCook/issues), not to the original author.
 
-### ⬇️ [Download the latest release](https://github.com/emat99x/openCook/releases/latest)
+### ⬇️ [Download the latest release](https://github.com/ematlabs/openCook/releases/latest)
 
-[All releases, including pre-releases](https://github.com/emat99x/openCook/releases) · [Changelog](CHANGELOG.md) · [Report a bug or suggest a change](https://github.com/emat99x/openCook/issues)
+[All releases, including pre-releases](https://github.com/ematlabs/openCook/releases) · [Changelog](CHANGELOG.md) · [Report a bug or suggest a change](https://github.com/ematlabs/openCook/issues)
 
 Install the APK from the release page (Android 11 or newer; Android asks you to allow the installation).
 It installs next to the original app. To move your recipes over, create a backup in the original app and
@@ -24,7 +24,7 @@ I was looking for: open source, no tracking, no ads. So I started to rework it u
 own ideas were in it. And that is how we got here.
 
 > All code changes in this version were written **100% with [Claude](https://claude.ai)**, Anthropic's AI,
-> following the wishes and tests of emat99x. Use at your own risk.
+> following the wishes and tests of ematlabs. Use at your own risk.
 
 ## What this version adds
 
@@ -93,7 +93,7 @@ for updates, permission to install apps.
 ## Licence
 
 GNU GPL v3 or later, like the original (see [`LICENSE`](LICENSE)). Original work © 2026 olie.xdev;
-modifications 2026 by emat99x, listed with dates in [`CHANGELOG.md`](CHANGELOG.md). The source code of
+modifications 2026 by ematlabs, listed with dates in [`CHANGELOG.md`](CHANGELOG.md). The source code of
 every release is available here under its version tag.
 
 ---

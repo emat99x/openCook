@@ -60,6 +60,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.food.opencook.R
 import com.food.opencook.data.settings.ContentLanguages
 import com.food.opencook.ui.mealplan.MealPlanSlots
+import com.food.opencook.ui.onboarding.OnboardingStep
 import com.food.opencook.ui.theme.Spacing
 import com.food.opencook.util.MealTypes
 import kotlinx.coroutines.launch
@@ -68,6 +69,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun HouseholdSettingsScreen(
     onBack: () -> Unit,
+    onSetUpConnection: (OnboardingStep) -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -111,6 +113,7 @@ fun HouseholdSettingsScreen(
 
     SettingsSubScreen(stringResource(R.string.settings_general), onBack) {
         val joined = state.householdCode.isNotBlank()
+        if (!joined) ForkConnectChoice(onSetUpConnection)
         if (joined) {
             SettingsRow(
                 icon = Icons.Outlined.Home,

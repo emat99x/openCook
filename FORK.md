@@ -22,7 +22,7 @@ into `strings_fork.xml`; touch upstream files only where a call or a field has t
   row in the household settings (now under Appearance).
 - **What's new.** Rewrite `whats_new_text` in every `strings_fork.xml` for each release.
 - **Version.** Raise `baseVersionName` for every normal release; pre-releases then count from 1 again.
-- **Updater.** `ForkUpdate.kt` reads the releases of `emat99x/openCook`; tags must stay
+- **Updater.** `ForkUpdate.kt` reads the releases of `ematlabs/openCook`; tags must stay
   `<release>` or `<release>-dev(<n>)`, and pre-releases must stay marked as such.
 - **Source field.** `recipes.sourceUrl` holds free text or a web address (`openCookSource` in
   exports for text).

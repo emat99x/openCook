@@ -1,5 +1,5 @@
 /*
- * openCook (modified fork, github.com/emat99x/openCook). Licensed under the GNU GPL v3 or later.
+ * openCook (modified fork, github.com/ematlabs/openCook). Licensed under the GNU GPL v3 or later.
  */
 
 package com.food.opencook.ui.settings
@@ -13,7 +13,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.food.opencook.R
 
-private const val ISSUES_URL = "https://github.com/emat99x/openCook/issues"
+private const val ISSUES_URL = "https://github.com/ematlabs/openCook/issues"
 
 /** More → Report a bug or suggest a change. */
 @Composable

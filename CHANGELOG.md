@@ -1,8 +1,15 @@
 # Changelog
 
 This is a modified version of [openCook](https://github.com/oliexdev/openCook) by olie.xdev,
-maintained at [emat99x/openCook](https://github.com/emat99x/openCook). Like the original it is
+maintained at [ematlabs/openCook](https://github.com/ematlabs/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
+
+## 0.5.3.1-dev(7) – 2026-12-30
+
+### Changed
+- The fork's GitHub account is now `ematlabs` (formerly `emat99x`): links, update check, issues,
+  README and APK file name. The application id stays `com.food.opencook.emat99x`.
+- "Connect to a server" moved from More into More > General.
 
 ## 0.5.3.1-dev(6) – 2026-12-30
 

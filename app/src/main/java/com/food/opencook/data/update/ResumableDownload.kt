@@ -54,7 +54,7 @@ object ResumableDownload {
         val connection = URL(url).openConnection() as HttpURLConnection
         connection.connectTimeout = 15_000
         connection.readTimeout = readTimeoutMillis
-        connection.setRequestProperty("User-Agent", "openCook-emat99x")
+        connection.setRequestProperty("User-Agent", "openCook-ematlabs")
         if (have > 0) connection.setRequestProperty("Range", "bytes=$have-")
         try {
             val append = when (connection.responseCode) {

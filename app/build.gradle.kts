@@ -147,7 +147,7 @@ ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
 }
 
-// APK filenames: openCook-emat99x-<version>.apk. GitHub renames assets containing
+// APK filenames: openCook-ematlabs-<version>.apk. GitHub renames assets containing
 // parentheses, so "0.5-dev(8)" becomes "0.5-dev-8" in the filename only.
 val debugFileVersion =
     (baseVersionName + devVersionSuffix).replace("(", "-").replace(")", "")
@@ -157,9 +157,9 @@ androidComponents {
             if (output is com.android.build.api.variant.impl.VariantOutputImpl) {
                 output.outputFileName.set(
                     when (variant.name) {
-                        "debug" -> "openCook-emat99x-$debugFileVersion.apk"
-                        "release" -> "openCook-emat99x-$baseVersionName-release.apk"
-                        else -> "openCook-emat99x-$debugFileVersion-${variant.name}.apk"
+                        "debug" -> "openCook-ematlabs-$debugFileVersion.apk"
+                        "release" -> "openCook-ematlabs-$baseVersionName-release.apk"
+                        else -> "openCook-ematlabs-$debugFileVersion-${variant.name}.apk"
                     },
                 )
             }
