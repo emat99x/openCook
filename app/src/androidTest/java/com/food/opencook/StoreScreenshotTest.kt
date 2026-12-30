@@ -206,6 +206,7 @@ class StoreScreenshotTest {
 
         longPress("Sunday cooking")
         tapIcon(string(R.string.recipes_folder_rename))
+        click(string(R.string.recipes_filter_cooked_group))
         shot("folder-cooked")
         click(string(R.string.processing_cancel))
         pressBack()
@@ -545,6 +546,7 @@ class StoreScreenshotTest {
                 cookbook = r.cookbook,
                 ovenTemperature = if (r.name == "Lasagna") 180 else null,
                 ovenMode = if (r.name == "Lasagna") "top_bottom" else null,
+                cookTime = if (r.name == "Lasagna") "PT90M" else null,
                 totalTime = "PT${r.minutes}M",
                 createdAt = createdAt,
                 updatedAt = createdAt,
