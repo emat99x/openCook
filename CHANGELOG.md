@@ -4,6 +4,16 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [ematlabs/openCook](https://github.com/ematlabs/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
+## 0.5.3.1-dev(9) – 2026-12-30
+
+### Added
+- Folder symbols for snacks and dips (own drawings).
+
+### Changed
+- More > General: the choice between this phone only, a server and phone-to-phone sync has its own
+  "Sync" page.
+- README: the screenshots of this version all use the blue accent colour.
+
 ## 0.5.3.1-dev(8) – 2026-12-30
 
 ### Added

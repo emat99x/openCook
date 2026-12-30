@@ -11,7 +11,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Devices
 import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.material.icons.outlined.Smartphone
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.RadioButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -33,6 +32,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+const val CONNECT_ROUTE = "settings_connect"
 const val CONNECT_SETUP_ROUTE = "settings_connect_setup/{mode}"
 
 fun connectSetupRoute(step: OnboardingStep) = "settings_connect_setup/${step.name}"
@@ -60,31 +60,32 @@ class ForkConnectViewModel @Inject constructor(private val settings: SettingsRep
     }
 }
 
-/** More → General, for a phone that is on its own: the choice, with the current one marked. */
+/** More → General → Sync, for a phone that is on its own: the choice, with the current one marked. */
 @Composable
-fun ForkConnectChoice(onSetUp: (OnboardingStep) -> Unit) {
-    SettingsIntro(stringResource(R.string.settings_connect_server_hint))
-    SettingsRow(
-        icon = Icons.Outlined.Smartphone,
-        title = stringResource(R.string.onboarding_mode_local_title),
-        subtitle = stringResource(R.string.connect_current),
-        trailing = { RadioButton(selected = true, onClick = null) },
-    )
-    SettingsRow(
-        icon = Icons.Outlined.Dns,
-        title = stringResource(R.string.onboarding_mode_server_title),
-        subtitle = stringResource(R.string.onboarding_mode_server_subtitle),
-        onClick = { onSetUp(OnboardingStep.SERVER) },
-        trailing = { RadioButton(selected = false, onClick = null) },
-    )
-    SettingsRow(
-        icon = Icons.Outlined.Devices,
-        title = stringResource(R.string.onboarding_mode_serverless_title),
-        subtitle = stringResource(R.string.onboarding_mode_serverless_subtitle),
-        onClick = { onSetUp(OnboardingStep.PEERS) },
-        trailing = { RadioButton(selected = false, onClick = null) },
-    )
-    HorizontalDivider()
+fun ForkConnectScreen(onBack: () -> Unit, onSetUp: (OnboardingStep) -> Unit) {
+    SettingsSubScreen(stringResource(R.string.settings_sync_section), onBack) {
+        SettingsIntro(stringResource(R.string.settings_connect_server_hint))
+        SettingsRow(
+            icon = Icons.Outlined.Smartphone,
+            title = stringResource(R.string.onboarding_mode_local_title),
+            subtitle = stringResource(R.string.connect_current),
+            trailing = { RadioButton(selected = true, onClick = null) },
+        )
+        SettingsRow(
+            icon = Icons.Outlined.Dns,
+            title = stringResource(R.string.onboarding_mode_server_title),
+            subtitle = stringResource(R.string.onboarding_mode_server_subtitle),
+            onClick = { onSetUp(OnboardingStep.SERVER) },
+            trailing = { RadioButton(selected = false, onClick = null) },
+        )
+        SettingsRow(
+            icon = Icons.Outlined.Devices,
+            title = stringResource(R.string.onboarding_mode_serverless_title),
+            subtitle = stringResource(R.string.onboarding_mode_serverless_subtitle),
+            onClick = { onSetUp(OnboardingStep.PEERS) },
+            trailing = { RadioButton(selected = false, onClick = null) },
+        )
+    }
 }
 
 /** The setup steps of the first start, opened from the settings, with a way back. */
