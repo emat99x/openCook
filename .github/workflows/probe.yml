@@ -27,6 +27,9 @@ jobs:
           profile: pixel_6
           disable-animations: true
           script: ./gradlew connectedDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=com.food.opencook.RecipeDaoTest,com.food.opencook.StoreScreenshotTest#forkWalk"
+      - name: Test report
+        if: always()
+        run: find app/build -path '*androidTest-results*' -name '*.xml' -exec grep -A15 '<failure' {} + | head -60 || true
       - name: Collect screens
         if: always()
         run: mkdir -p walk && find app/build -path '*additional_output*' -name '*.png' -exec cp {} walk/ \;
