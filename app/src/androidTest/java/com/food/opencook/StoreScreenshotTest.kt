@@ -163,6 +163,48 @@ class StoreScreenshotTest {
     }
 
     @Test
+    fun forkWalk() {
+        var step = 0
+        fun shot() {
+            step++
+            save(shoot().bitmap, "walk/%02d.png".format(step))
+        }
+        localeManager().applicationLocales = LocaleList.forLanguageTags("de")
+        Thread.sleep(3000)
+        nightMode(false)
+        open(R.string.nav_more)
+        shot()
+        click(string(R.string.settings_about))
+        shot()
+        listOf(
+            "https://www.motioncooking.com/rezept/pizzabroetchen/",
+            "https://www.backenmitchristina.at/rezepte/buchteln/",
+        ).forEach { url ->
+            context.startActivity(
+                Intent(context, MainActivity::class.java).setAction(Intent.ACTION_SEND).setType("text/plain")
+                    .putExtra(Intent.EXTRA_TEXT, url).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            )
+            compose.waitUntil(40_000) {
+                compose.onAllNodesWithText(string(R.string.import_collection_title)).fetchSemanticsNodes().isNotEmpty()
+            }
+            shot()
+            click(string(R.string.import_collection_save))
+            Thread.sleep(4000)
+            click(string(R.string.import_share_view))
+            shot()
+            instrumentation.uiAutomation.executeShellCommand("input swipe 500 1800 500 500 400").close()
+            Thread.sleep(1500)
+            shot()
+            pressBack()
+        }
+        instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_HOME)
+        Thread.sleep(2000)
+        shell("input swipe 500 2000 500 300 300")
+        Thread.sleep(2000)
+        save(instrumentation.uiAutomation.takeScreenshot(), "walk/99_icon.png")
+    }
+
+    @Test
     fun captureStoreScreenshots() {
         // Dark theme throughout; the recipe detail shows the light one.
         open(R.string.nav_recipes)
