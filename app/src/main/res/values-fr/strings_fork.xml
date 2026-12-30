@@ -75,7 +75,6 @@
     <string name="mk_section">« Mein Kochbuch » (expérimental)</string>
     <string name="connect_current">Actuellement : sur ce téléphone uniquement</string>
     <string name="update_check">Rechercher une mise à jour</string>
-    <string name="update_check_hint">Installée : %1$s</string>
     <string name="update_title">Mise à jour</string>
     <string name="update_checking">Interrogation de GitHub…</string>
     <string name="update_none">Aucune version plus récente.</string>
@@ -119,7 +118,7 @@
     <string name="whats_new_setting">Afficher les nouveautés après une mise à jour</string>
     <string name="whats_new_setting_hint">Une courte liste à la première ouverture</string>
     <string name="folder_icon_cookie_bitten">Biscuit croqué</string>
-    <string name="whats_new_text">• Nouveau logo\n• L’import web demande la collection\n• Le téléchargement des mises à jour continue en arrière-plan\n• Synchronisation seulement entre versions compatibles\n• Signaler un bug sous Plus\n• Nouveaux sites allemands dans Découvrir : Backen mit Christina, motioncooking\n• « NOUVEAU » indique les recettes jamais cuisinées (remplace la bannière « Cuisiné »)\n• Marquer plusieurs recettes comme cuisinées ou non\n• « Foyer » devient « Général » sous Plus\n• Cette liste après les mises à jour, désactivable\n• Nouveau symbole de dossier : biscuit croqué</string>
+    <string name="whats_new_text">• Choisissez la couleur d’accent (Apparence)\n• Marquer des dossiers comme cuisinés ou non (crayon)\n• L’écran de démarrage suit le mode sombre\n• La ligne de mise à jour indique la dernière vérification\n• Nouveau logo\n• L’import web demande la collection\n• Le téléchargement des mises à jour continue en arrière-plan\n• Synchronisation seulement entre versions compatibles\n• Signaler un bug sous Plus\n• Nouveaux sites allemands dans Découvrir : Backen mit Christina, motioncooking\n• « NOUVEAU » indique les recettes jamais cuisinées (remplace la bannière « Cuisiné »)\n• Marquer plusieurs recettes comme cuisinées ou non\n• « Foyer » devient « Général » sous Plus\n• Cette liste après les mises à jour, désactivable\n• Nouveau symbole de dossier : biscuit croqué</string>
     <string name="import_collection_title">Enregistrer dans quelle collection ?</string>
     <string name="import_collection_none">Aucune collection</string>
     <string name="import_collection_save">Enregistrer</string>
@@ -127,4 +126,17 @@
     <string name="feedback_hint">Ouvre GitHub dans le navigateur</string>
     <string name="sync_status_other_format">Non synchronisé : l’autre téléphone a une autre version. Mettez les deux à jour.</string>
     <string name="about_source_fork_subtitle">github.com/emat99x/openCook</string>
+    <string name="accent_title">Couleur d’accent</string>
+    <string name="accent_terracotta">Terre cuite</string>
+    <string name="accent_petrol">Pétrole</string>
+    <string name="accent_blue">Bleu</string>
+    <string name="accent_violet">Violet</string>
+    <string name="accent_raspberry">Framboise</string>
+    <string name="accent_red">Rouge</string>
+    <string name="accent_green">Vert</string>
+    <string name="accent_slate">Ardoise</string>
+    <string name="update_never_checked">Pas encore vérifié</string>
+    <string name="update_last_checked">Dernière vérification : %1$s</string>
+    <string name="folders_not_cooked_hint">Supprime la date de dernière préparation de ces recettes.</string>
+    <string name="folders_not_cooked">Pas cuisiné</string>
 </resources>

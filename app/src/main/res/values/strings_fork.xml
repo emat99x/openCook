@@ -86,7 +86,6 @@
     <string name="mk_section">“Mein Kochbuch” (experimental)</string>
     <string name="connect_current">Currently: only on this phone</string>
     <string name="update_check">Check for update</string>
-    <string name="update_check_hint">Installed: %1$s</string>
     <string name="update_title">Update</string>
     <string name="update_checking">Asking GitHub…</string>
     <string name="update_none">There is no newer version.</string>
@@ -119,7 +118,7 @@
     <string name="whats_new_setting">Show changes after an update</string>
     <string name="whats_new_setting_hint">A short list when the app first opens</string>
     <string name="folder_icon_cookie_bitten">Bitten cookie</string>
-    <string name="whats_new_text">• New app logo\n• Importing from the web asks for the collection\n• Update download continues in the background\n• Phones only sync with a matching app version\n• Report bugs under More\n• Recipe sites added under Discover (German): Backen mit Christina, motioncooking\n• \"NEW\" marks recipes you have never cooked (replaces the \"Cooked\" banner)\n• Mark several selected recipes as cooked or not cooked\n• \"Household\" is now \"General\" under More\n• This list after updates, can be switched off\n• New folder symbol: bitten cookie</string>
+    <string name="whats_new_text">• Pick your own accent colour (Appearance)\n• Mark whole folders as cooked or not cooked (pencil)\n• Splash screen adapts to dark mode\n• Update row shows the last check\n• New app logo\n• Importing from the web asks for the collection\n• Update download continues in the background\n• Phones only sync with a matching app version\n• Report bugs under More\n• Recipe sites added under Discover (German): Backen mit Christina, motioncooking\n• \"NEW\" marks recipes you have never cooked (replaces the \"Cooked\" banner)\n• Mark several selected recipes as cooked or not cooked\n• \"Household\" is now \"General\" under More\n• This list after updates, can be switched off\n• New folder symbol: bitten cookie</string>
     <string name="import_collection_title">Save to which collection?</string>
     <string name="import_collection_none">No collection</string>
     <string name="import_collection_save">Save</string>
@@ -127,4 +126,17 @@
     <string name="feedback_hint">Opens GitHub in the browser</string>
     <string name="sync_status_other_format">Not synced: the other phone has a different app version. Update both.</string>
     <string name="about_source_fork_subtitle">github.com/emat99x/openCook</string>
+    <string name="accent_title">Accent colour</string>
+    <string name="accent_terracotta">Terracotta</string>
+    <string name="accent_petrol">Petrol</string>
+    <string name="accent_blue">Blue</string>
+    <string name="accent_violet">Violet</string>
+    <string name="accent_raspberry">Raspberry</string>
+    <string name="accent_red">Red</string>
+    <string name="accent_green">Green</string>
+    <string name="accent_slate">Slate</string>
+    <string name="update_never_checked">Not checked yet</string>
+    <string name="update_last_checked">Last checked: %1$s</string>
+    <string name="folders_not_cooked_hint">Removes the date each of these recipes was last cooked.</string>
+    <string name="folders_not_cooked">Not cooked</string>
 </resources>

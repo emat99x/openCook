@@ -7,6 +7,8 @@ GitHub steps yourself.
 ## Rules
 
 - **Ask first** when something is unclear.
+- **Stay a fork.** Never leave GitHub's fork network, and never delete or re-create the repository
+  (the signing key and the releases would be at risk). Do not suggest it either.
 - **Nothing new on your own.** New categories, fields, menu entries, settings or similar may be
   proposed, but are added only after they were discussed and approved.
 - **Licence and copyright.** Before adding or changing an icon (and any other third-party

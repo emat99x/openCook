@@ -20,4 +20,6 @@
 <resources>
     <!-- Dark warm background so the pre-Compose window doesn't flash white at launch. -->
     <color name="brand_window">#1A1613</color>
+    <!-- openCook fork: the splash screen in dark mode. -->
+    <color name="brand_terracotta">#111F1F</color>
 </resources>

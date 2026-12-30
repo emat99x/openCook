@@ -357,9 +357,16 @@ class RecipesViewModel @Inject constructor(
      */
     fun setSelectedCooked(cooked: Boolean) {
         val ids = selection.value
+        _selection.value = emptySet()
+        setCooked(ids, cooked)
+    }
+
+    /** openCook fork: the same for everything in the marked folders. */
+    fun setFoldersCooked(keys: Collection<String>, cooked: Boolean) = setCooked(recipeIdsInFolders(keys), cooked)
+
+    private fun setCooked(ids: Set<String>, cooked: Boolean) {
         val changed = all.value.filter { it.recipe.id in ids && (it.recipe.lastCookedAt == null) == cooked }
         val date = if (cooked) java.time.LocalDate.now().toString() else null
-        _selection.value = emptySet()
         viewModelScope.launch { changed.forEach { repository.restoreLastCookedAt(it.recipe.id, date) } }
     }
 

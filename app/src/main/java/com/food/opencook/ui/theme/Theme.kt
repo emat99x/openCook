@@ -34,6 +34,7 @@ fun OpenCookTheme(
     dynamicColor: Boolean = false,
     // User text size, multiplied on top of the device's own font scale.
     fontScale: Float = 1f,
+    accent: Accent = Accent.TERRACOTTA,
     content: @Composable () -> Unit,
 ) {
     val colorScheme = when {
@@ -41,8 +42,8 @@ fun OpenCookTheme(
             val context = LocalContext.current
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }
-        darkTheme -> DarkColors
-        else -> LightColors
+        darkTheme -> DarkColors.withAccent(accent, true)
+        else -> LightColors.withAccent(accent, false)
     }
     MaterialTheme(
         colorScheme = colorScheme,

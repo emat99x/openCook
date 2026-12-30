@@ -75,7 +75,6 @@
     <string name="mk_section">«Mein Kochbuch» (experimental)</string>
     <string name="connect_current">Actualmente: solo en este teléfono</string>
     <string name="update_check">Buscar actualización</string>
-    <string name="update_check_hint">Instalada: %1$s</string>
     <string name="update_title">Actualización</string>
     <string name="update_checking">Consultando GitHub…</string>
     <string name="update_none">No hay una versión más reciente.</string>
@@ -119,7 +118,7 @@
     <string name="whats_new_setting">Mostrar novedades tras actualizar</string>
     <string name="whats_new_setting_hint">Una lista breve al abrir por primera vez</string>
     <string name="folder_icon_cookie_bitten">Galleta mordida</string>
-    <string name="whats_new_text">• Nuevo logotipo\n• Al importar de la web se pregunta la colección\n• La descarga de actualizaciones sigue en segundo plano\n• Los teléfonos solo se sincronizan con versiones compatibles\n• Informar de errores en Más\n• Nuevos sitios alemanes en Descubrir: Backen mit Christina, motioncooking\n• «NUEVO» marca las recetas nunca cocinadas (sustituye la banda «Cocinado»)\n• Marcar varias recetas como cocinadas o no\n• «Hogar» ahora es «General» en Más\n• Esta lista tras actualizar, se puede desactivar\n• Nuevo símbolo de carpeta: galleta mordida</string>
+    <string name="whats_new_text">• Elige tu color de acento (Apariencia)\n• Marcar carpetas como cocinadas o no (lápiz)\n• La pantalla de inicio se adapta al modo oscuro\n• La fila de actualización muestra la última comprobación\n• Nuevo logotipo\n• Al importar de la web se pregunta la colección\n• La descarga de actualizaciones sigue en segundo plano\n• Los teléfonos solo se sincronizan con versiones compatibles\n• Informar de errores en Más\n• Nuevos sitios alemanes en Descubrir: Backen mit Christina, motioncooking\n• «NUEVO» marca las recetas nunca cocinadas (sustituye la banda «Cocinado»)\n• Marcar varias recetas como cocinadas o no\n• «Hogar» ahora es «General» en Más\n• Esta lista tras actualizar, se puede desactivar\n• Nuevo símbolo de carpeta: galleta mordida</string>
     <string name="import_collection_title">¿En qué colección guardar?</string>
     <string name="import_collection_none">Sin colección</string>
     <string name="import_collection_save">Guardar</string>
@@ -127,4 +126,17 @@
     <string name="feedback_hint">Abre GitHub en el navegador</string>
     <string name="sync_status_other_format">Sin sincronizar: el otro teléfono tiene otra versión. Actualiza ambos.</string>
     <string name="about_source_fork_subtitle">github.com/emat99x/openCook</string>
+    <string name="accent_title">Color de acento</string>
+    <string name="accent_terracotta">Terracota</string>
+    <string name="accent_petrol">Petróleo</string>
+    <string name="accent_blue">Azul</string>
+    <string name="accent_violet">Violeta</string>
+    <string name="accent_raspberry">Frambuesa</string>
+    <string name="accent_red">Rojo</string>
+    <string name="accent_green">Verde</string>
+    <string name="accent_slate">Pizarra</string>
+    <string name="update_never_checked">Aún sin comprobar</string>
+    <string name="update_last_checked">Última comprobación: %1$s</string>
+    <string name="folders_not_cooked_hint">Borra la fecha en que se cocinaron estas recetas por última vez.</string>
+    <string name="folders_not_cooked">No cocinado</string>
 </resources>

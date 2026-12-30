@@ -18,6 +18,8 @@
 
 package com.food.opencook.ui.recipes
 
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.FilterChip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -87,10 +89,8 @@ internal fun FolderTopBar(
             }
         },
         actions = {
-            if (name != null) {
-                IconButton(onClick = onEdit) {
-                    Icon(Icons.Outlined.Edit, contentDescription = stringResource(R.string.recipes_folder_rename))
-                }
+            IconButton(onClick = onEdit) {
+                Icon(Icons.Outlined.Edit, contentDescription = stringResource(R.string.recipes_folder_rename))
             }
             shareAction()
             IconButton(onClick = onDelete) {
@@ -177,8 +177,10 @@ internal fun EditFolderDialog(
     iconKey: String?,
     onIcon: () -> Unit,
     onRename: (String) -> Unit,
+    onCooked: (Boolean) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    var cooked by rememberSaveable { mutableStateOf<Boolean?>(null) }
     var value by rememberSaveable { mutableStateOf(name) }
     val target = RecipeFolders.mergeTarget(folderKeys, name, value)
     AlertDialog(
@@ -204,14 +206,62 @@ internal fun EditFolderDialog(
                 Icon(folderIcon(iconKey), contentDescription = null, modifier = Modifier.size(24.dp))
                 Text(stringResource(R.string.folder_icon), modifier = Modifier.padding(start = 8.dp))
             }
+            CookedChips(cooked) { cooked = it }
             }
         },
         confirmButton = {
-            if (renamable) TextButton(
-                onClick = { onRename(target ?: value.trim()) },
-                enabled = value.isNotBlank() && value.trim() != name,
+            val renamed = renamable && value.isNotBlank() && value.trim() != name
+            TextButton(
+                onClick = {
+                    // First the status: renaming moves the recipes to another folder.
+                    cooked?.let(onCooked)
+                    if (renamed) onRename(target ?: value.trim()) else onDismiss()
+                },
+                enabled = renamed || cooked != null,
             ) {
-                Text(stringResource(if (target != null) R.string.recipes_folder_merge else R.string.recipes_folder_rename_confirm))
+                Text(
+                    stringResource(
+                        if (renamed && target != null) R.string.recipes_folder_merge else R.string.recipes_bulk_apply,
+                    ),
+                )
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.processing_cancel)) }
+        },
+    )
+}
+
+/** openCook fork: "cooked" or "not cooked", picked like the category chips; null = leave as is. */
+@Composable
+private fun CookedChips(selected: Boolean?, onPick: (Boolean?) -> Unit) {
+    Column(Modifier.padding(top = 8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf(true to R.string.recipes_filter_cooked_group, false to R.string.folders_not_cooked).forEach { (value, label) ->
+                FilterChip(
+                    selected = selected == value,
+                    onClick = { onPick(value.takeIf { selected != value }) },
+                    label = { Text(stringResource(label)) },
+                )
+            }
+        }
+        if (selected == false) {
+            Text(stringResource(R.string.folders_not_cooked_hint), style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+/** Editing several marked folders at once: only what makes sense for all of them. */
+@Composable
+internal fun EditFoldersDialog(count: Int, onCooked: (Boolean) -> Unit, onDismiss: () -> Unit) {
+    var cooked by rememberSaveable { mutableStateOf<Boolean?>(null) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.folders_marked, count)) },
+        text = { CookedChips(cooked) { cooked = it } },
+        confirmButton = {
+            TextButton(onClick = { cooked?.let(onCooked) }, enabled = cooked != null) {
+                Text(stringResource(R.string.recipes_bulk_apply))
             }
         },
         dismissButton = {

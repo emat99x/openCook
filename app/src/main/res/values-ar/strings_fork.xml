@@ -79,7 +79,6 @@
     <string name="mk_section">«Mein Kochbuch» (تجريبي)</string>
     <string name="connect_current">الحالي: على هذا الهاتف فقط</string>
     <string name="update_check">البحث عن تحديث</string>
-    <string name="update_check_hint">المثبّتة: %1$s</string>
     <string name="update_title">التحديث</string>
     <string name="update_checking">جارٍ سؤال GitHub…</string>
     <string name="update_none">لا يوجد إصدار أحدث.</string>
@@ -123,7 +122,7 @@
     <string name="whats_new_setting">عرض التغييرات بعد التحديث</string>
     <string name="whats_new_setting_hint">قائمة قصيرة عند أول فتح</string>
     <string name="folder_icon_cookie_bitten">بسكويت مقضوم</string>
-    <string name="whats_new_text">• شعار جديد للتطبيق\n• عند الاستيراد من الويب يُطلب اختيار المجموعة\n• يستمر تنزيل التحديث في الخلفية\n• المزامنة فقط بين الإصدارات المتوافقة\n• الإبلاغ عن الأخطاء ضمن المزيد\n• موقعان ألمانيان جديدان في الاستكشاف: Backen mit Christina و motioncooking\n• «جديد» للوصفات التي لم تطبخها بعد (بدل شريط «مطبوخ»)\n• وضع علامة مطبوخ أو غير مطبوخ على عدة وصفات\n• «المنزل» أصبح «عام» ضمن المزيد\n• هذه القائمة بعد التحديث، ويمكن إيقافها\n• رمز مجلد جديد: بسكويت مقضوم</string>
+    <string name="whats_new_text">• اختر لون التمييز (المظهر)\n• وضع علامة مطبوخ أو غير مطبوخ على مجلدات كاملة (القلم)\n• شاشة البدء تتكيف مع الوضع الداكن\n• سطر التحديث يعرض آخر تحقق\n• شعار جديد للتطبيق\n• عند الاستيراد من الويب يُطلب اختيار المجموعة\n• يستمر تنزيل التحديث في الخلفية\n• المزامنة فقط بين الإصدارات المتوافقة\n• الإبلاغ عن الأخطاء ضمن المزيد\n• موقعان ألمانيان جديدان في الاستكشاف: Backen mit Christina و motioncooking\n• «جديد» للوصفات التي لم تطبخها بعد (بدل شريط «مطبوخ»)\n• وضع علامة مطبوخ أو غير مطبوخ على عدة وصفات\n• «المنزل» أصبح «عام» ضمن المزيد\n• هذه القائمة بعد التحديث، ويمكن إيقافها\n• رمز مجلد جديد: بسكويت مقضوم</string>
     <string name="import_collection_title">في أي مجموعة تريد الحفظ؟</string>
     <string name="import_collection_none">بدون مجموعة</string>
     <string name="import_collection_save">حفظ</string>
@@ -131,4 +130,17 @@
     <string name="feedback_hint">يفتح GitHub في المتصفح</string>
     <string name="sync_status_other_format">لم تتم المزامنة: إصدار التطبيق على الهاتف الآخر مختلف. حدّث الهاتفين.</string>
     <string name="about_source_fork_subtitle">github.com/emat99x/openCook</string>
+    <string name="accent_title">لون التمييز</string>
+    <string name="accent_terracotta">طيني</string>
+    <string name="accent_petrol">أزرق مخضر</string>
+    <string name="accent_blue">أزرق</string>
+    <string name="accent_violet">بنفسجي</string>
+    <string name="accent_raspberry">توتي</string>
+    <string name="accent_red">أحمر</string>
+    <string name="accent_green">أخضر</string>
+    <string name="accent_slate">رمادي مزرق</string>
+    <string name="update_never_checked">لم يتم التحقق بعد</string>
+    <string name="update_last_checked">آخر تحقق: %1$s</string>
+    <string name="folders_not_cooked_hint">يزيل تاريخ آخر طهي لهذه الوصفات.</string>
+    <string name="folders_not_cooked">غير مطبوخ</string>
 </resources>

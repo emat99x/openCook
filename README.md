@@ -1,50 +1,82 @@
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/icon.png" width="160" alt="Logo: a cook writing in a notebook">
+</p>
+
 # openCook – emat99x version
 
-An extended version of **[openCook](https://github.com/oliexdev/openCook)** by olie.xdev. The original app is
-the foundation; this version adds features and changes parts of the look. It is maintained at
-[emat99x/openCook](https://github.com/emat99x/openCook) and is **not** an official release of the original
-project. Please report problems with this version here, not to the original author.
+At its core this is **[openCook](https://github.com/oliexdev/openCook)** by olie.xdev, essentially unchanged:
+open source, no tracking, no ads. I have extended it with my own ideas and features. It is not an official
+release of the original project, so please report problems with this version
+[here](https://github.com/emat99x/openCook/issues), not to the original author.
 
 ### ⬇️ [Download the latest release](https://github.com/emat99x/openCook/releases/latest)
 
-[All releases, including pre-releases](https://github.com/emat99x/openCook/releases) · [Changelog](CHANGELOG.md)
+[All releases, including pre-releases](https://github.com/emat99x/openCook/releases) · [Changelog](CHANGELOG.md) · [Report a bug or suggest a change](https://github.com/emat99x/openCook/issues)
 
 Install the APK from the release page (Android 11 or newer; Android asks you to allow the installation).
 It installs next to the original app. To move your recipes over, create a backup in the original app and
 restore it in this one. This version is not on F-Droid or Google Play.
+
+## Why this project
+
+I could not find an app that convinced me 100 %. Then I came across openCook, which already had most of what
+I was looking for: open source, no tracking, no ads. So I started to rework it until, step by step, all my
+own ideas were in it. And that is how we got here.
 
 > All code changes in this version were written **100% with [Claude](https://claude.ai)**, Anthropic's AI,
 > following the wishes and tests of emat99x. Use at your own risk.
 
 ## What this version adds
 
-**Recipes**
+The newest additions may only be in a pre-release so far.
+
+### Collections and recipes
 - Collections as folders: rename, share or delete them, and give each a symbol
+- Mark several recipes, or whole folders, as cooked or not cooked; never cooked recipes carry a "NEW" banner
 - Subheadings for ingredients (dough, filling, …)
 - Oven temperature and mode; the time reads as cooking, baking or grilling time
 - Editable servings unit, decimal portions, times typed in hours and minutes
 - A recipe's source as free text ("Grandma") or a link
 
-**Import, export, sharing**
+### Import, export, sharing
+- Importing from the web or a shared link asks for the collection and fills servings and oven settings where
+  the page states them
+- Two more German sites under Discover: Backen mit Christina and motioncooking
 - PDF export and printing with a two-column layout
 - Share selected recipes or folders as one ZIP
 - Open or share JSON, Markdown and ZIP files with openCook and choose which recipes to import
 - Experimental: import from the app "Mein Kochbuch"
 
-**Look and handling**
-- Light, dark or system theme, its own petrol icon, an Appearance page
-- The bottom bar stays visible in the pages under "More"
+### Look and handling
+- A new logo; the splash screen also has colours for dark mode
+- Light, dark or system theme, and a choice of accent colours
+- An Appearance page; the bottom bar stays visible in the pages under "More"
 - Different defaults (for example, no automatic meal planning)
 
-**Updates**
-- "Check for update" in the app, on request only; asks before downloading without Wi-Fi
+### Sync, updates, feedback
+- Phones only sync with each other when their recipe format matches
+- "Check for update" on request only; asks before downloading without Wi-Fi, keeps downloading in the
+  background, and a short list of changes appears after an update
+- Report a bug or suggest a change from the "More" page
 
 The interface is available in English, German, French, Spanish and Arabic.
 
+## Screenshots
+
 <p>
-  <img src="docs/screenshots/folders.png" width="260" alt="Collections shown as folders with symbols">
-  <img src="docs/screenshots/recipe.png" width="260" alt="Recipe with baking time and oven setting">
-  <img src="docs/screenshots/steps.png" width="260" alt="Ingredients and instructions">
+  <img src="docs/screenshots/folders.png" width="250" alt="Collections shown as folders with symbols">
+  <img src="docs/screenshots/recipe.png" width="250" alt="Recipe with baking time and oven setting">
+  <img src="docs/screenshots/steps.png" width="250" alt="Ingredients and instructions">
+</p>
+<p>
+  <img src="docs/screenshots/folder-cooked.png" width="250" alt="Marking a whole folder as cooked">
+  <img src="docs/screenshots/import-collection.png" width="250" alt="Choosing the collection for a web import">
+  <img src="docs/screenshots/more.png" width="250" alt="The More page with update check and bug report">
+</p>
+<p>
+  <img src="docs/screenshots/appearance.png" width="250" alt="The Appearance page">
+  <img src="docs/screenshots/accent-colours.png" width="250" alt="Choosing an accent colour">
+  <img src="docs/screenshots/accent-blue.png" width="250" alt="Folders with a blue accent">
 </p>
 
 <sub>Screenshots of this version with made-up sample data; recipe photos are CC0 from Wikimedia Commons.</sub>

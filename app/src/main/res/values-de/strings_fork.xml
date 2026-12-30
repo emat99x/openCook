@@ -86,7 +86,6 @@
     <string name="mk_section">„Mein Kochbuch“ (experimentell)</string>
     <string name="connect_current">Aktuell: nur auf diesem Handy</string>
     <string name="update_check">Nach Update suchen</string>
-    <string name="update_check_hint">Installiert: %1$s</string>
     <string name="update_title">Update</string>
     <string name="update_checking">Frage GitHub ab …</string>
     <string name="update_none">Es gibt keine neuere Version.</string>
@@ -119,7 +118,7 @@
     <string name="whats_new_setting">Änderungen nach Update anzeigen</string>
     <string name="whats_new_setting_hint">Kurze Liste beim ersten Öffnen</string>
     <string name="folder_icon_cookie_bitten">Angebissener Keks</string>
-    <string name="whats_new_text">• Neues App-Logo\n• Beim Import aus dem Netz wird nach der Sammlung gefragt\n• Update-Download läuft im Hintergrund weiter\n• Handys synchronisieren nur bei passender App-Version\n• Fehler melden unter Mehr\n• Neu unter Entdecken: Backen mit Christina und motioncooking\n• „NEU“ zeigt Rezepte, die du noch nie gekocht hast (statt des Banners „Gekocht“)\n• Mehrere markierte Rezepte als gekocht oder nicht gekocht markieren\n• „Haushalt“ heißt unter Mehr jetzt „Allgemein“\n• Diese Liste nach Updates, abschaltbar\n• Neues Ordnersymbol: angebissener Keks</string>
+    <string name="whats_new_text">• Eigene Akzentfarbe wählen (Darstellung)\n• Ganze Ordner als gekocht oder nicht gekocht markieren (Stift)\n• Startbildschirm passt sich dem Dunkelmodus an\n• Update-Zeile zeigt die letzte Suche\n• Neues App-Logo\n• Beim Import aus dem Netz wird nach der Sammlung gefragt\n• Update-Download läuft im Hintergrund weiter\n• Handys synchronisieren nur bei passender App-Version\n• Fehler melden unter Mehr\n• Neu unter Entdecken: Backen mit Christina und motioncooking\n• „NEU“ zeigt Rezepte, die du noch nie gekocht hast (statt des Banners „Gekocht“)\n• Mehrere markierte Rezepte als gekocht oder nicht gekocht markieren\n• „Haushalt“ heißt unter Mehr jetzt „Allgemein“\n• Diese Liste nach Updates, abschaltbar\n• Neues Ordnersymbol: angebissener Keks</string>
     <string name="import_collection_title">In welche Sammlung speichern?</string>
     <string name="import_collection_none">Keine Sammlung</string>
     <string name="import_collection_save">Speichern</string>
@@ -127,4 +126,17 @@
     <string name="feedback_hint">Öffnet GitHub im Browser</string>
     <string name="sync_status_other_format">Nicht synchronisiert: Das andere Handy hat eine andere App-Version. Beide aktualisieren.</string>
     <string name="about_source_fork_subtitle">github.com/emat99x/openCook</string>
+    <string name="accent_title">Akzentfarbe</string>
+    <string name="accent_terracotta">Terrakotta</string>
+    <string name="accent_petrol">Petrol</string>
+    <string name="accent_blue">Blau</string>
+    <string name="accent_violet">Violett</string>
+    <string name="accent_raspberry">Himbeere</string>
+    <string name="accent_red">Rot</string>
+    <string name="accent_green">Grün</string>
+    <string name="accent_slate">Schiefer</string>
+    <string name="update_never_checked">Noch nie gesucht</string>
+    <string name="update_last_checked">Zuletzt gesucht: %1$s</string>
+    <string name="folders_not_cooked_hint">Entfernt bei diesen Rezepten das Datum, an dem sie zuletzt gekocht wurden.</string>
+    <string name="folders_not_cooked">Nicht gekocht</string>
 </resources>

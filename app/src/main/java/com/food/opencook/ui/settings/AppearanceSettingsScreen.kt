@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.settings
 
+import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -83,6 +84,8 @@ fun AppearanceSettingsScreen(
             subtitle = stringResource(R.string.settings_dynamic_color_hint),
             trailing = { Switch(checked = dynamicColor, onCheckedChange = { viewModel.setDynamicColor(it) }) },
         )
+        // openCook fork: Material You brings its own colours (Android 12+).
+        if (!dynamicColor || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) ForkAccentRow()
         ForkAppearanceRows(viewModel)
     }
 }

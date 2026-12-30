@@ -18,6 +18,7 @@
 
 package com.food.opencook
 
+import com.food.opencook.ui.theme.AccentStore
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
@@ -64,7 +65,7 @@ class MainActivity : ComponentActivity() {
                     ) { darkTheme },
                 )
             }
-            OpenCookTheme(darkTheme = darkTheme, dynamicColor = dynamicColor, fontScale = fontScale) {
+            OpenCookTheme(darkTheme = darkTheme, dynamicColor = dynamicColor, fontScale = fontScale, accent = AccentStore.accent(this)) {
                 OpenCookApp()
             }
         }

@@ -4,6 +4,17 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [emat99x/openCook](https://github.com/emat99x/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
+## 0.5.3.1-dev(4) – 2026-12-30
+
+### Added
+- Appearance: choose an accent colour (hidden while Material You is on).
+- Marked folders can be set to cooked or not cooked through the pencil.
+
+### Changed
+- The splash screen has its own colours in dark mode (it follows the system's setting).
+- "Check for update" shows when it last checked instead of the installed version.
+- README rewritten with logo, background, feature list and new screenshots.
+
 ## 0.5.3.1-dev(3) – 2026-12-30
 
 ### Added

@@ -4,6 +4,7 @@
 
 package com.food.opencook.ui.settings
 
+import android.text.format.DateUtils
 import android.app.DownloadManager
 import android.content.Context
 import android.content.Intent
@@ -74,6 +75,15 @@ class ForkUpdateViewModel @Inject constructor(
     val state = _state.asStateFlow()
     private var job: Job? = null
 
+    private val checks get() = context.getSharedPreferences("fork_update_check", Context.MODE_PRIVATE)
+    private val _lastCheck = MutableStateFlow(0L)
+    /** When GitHub was last asked successfully; 0 = never. */
+    val lastCheck = _lastCheck.asStateFlow()
+
+    init {
+        _lastCheck.value = checks.getLong("at", 0L)
+    }
+
     fun check() {
         job?.cancel()
         _state.value = UpdateState.Checking
@@ -85,6 +95,11 @@ class ForkUpdateViewModel @Inject constructor(
                 }
             }
             ensureActive()
+            if (result.isSuccess) {
+                val now = System.currentTimeMillis()
+                checks.edit().putLong("at", now).apply()
+                _lastCheck.value = now
+            }
             _state.value = result.fold(
                 { if (it == null) UpdateState.UpToDate else UpdateState.Available(it) },
                 { UpdateState.Failed },
@@ -191,11 +206,22 @@ fun ForkUpdateRow() {
     )
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val lastCheck by viewModel.lastCheck.collectAsStateWithLifecycle()
 
     SettingsRow(
         icon = Icons.Outlined.SystemUpdate,
         title = stringResource(R.string.update_check),
-        subtitle = stringResource(R.string.update_check_hint, BuildConfig.VERSION_NAME),
+        subtitle = if (lastCheck == 0L) {
+            stringResource(R.string.update_never_checked)
+        } else {
+            stringResource(
+                R.string.update_last_checked,
+                DateUtils.formatDateTime(
+                    context, lastCheck,
+                    DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_MONTH,
+                ),
+            )
+        },
         onClick = viewModel::check,
     )
 

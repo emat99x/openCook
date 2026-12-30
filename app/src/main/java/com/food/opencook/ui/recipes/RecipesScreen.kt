@@ -200,8 +200,8 @@ fun RecipesScreen(
             markedFolders = ArrayList(markedFolders.filter { it in folderKeys })
         }
         if (markedFolders.isEmpty()) deletingFolders = false
+        if (markedFolders.isEmpty()) editingFolder = false
         if (markedFolders.size != 1) {
-            editingFolder = false
             choosingIcon = false
         }
     }
@@ -504,10 +504,25 @@ fun RecipesScreen(
                 editingFolder = false
                 choosingIcon = true
             },
+            onCooked = { cooked ->
+                viewModel.setFoldersCooked(listOf(key), cooked)
+                unmarkFolders()
+            },
             onRename = { newName ->
                 editingFolder = false
                 unmarkFolders()
                 viewModel.renameFolder(key, newName)
+            },
+            onDismiss = { editingFolder = false },
+        )
+    }
+
+    if (editingFolder && markedFolders.size > 1) {
+        EditFoldersDialog(
+            count = markedFolders.size,
+            onCooked = { cooked ->
+                viewModel.setFoldersCooked(markedFolders, cooked)
+                unmarkFolders()
             },
             onDismiss = { editingFolder = false },
         )
