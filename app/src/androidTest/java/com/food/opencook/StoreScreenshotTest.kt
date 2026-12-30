@@ -235,7 +235,7 @@ class StoreScreenshotTest {
         shot("x_back_in_sync")
         pressBack()
         pressBack()
-        click(string(R.string.settings_appearance))
+        click(string(R.string.settings_appearance_section))
         shot("appearance")
         click(string(R.string.accent_title))
         shot("accent-colours")
