@@ -17,6 +17,13 @@
  */
 package com.food.opencook
 
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.performTouchInput
 import android.app.Application
 import android.app.LocaleManager
 import android.content.Context
@@ -43,6 +50,7 @@ import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
@@ -160,6 +168,36 @@ class StoreScreenshotTest {
         localeManager().applicationLocales = originalLocales
         showInstanceBanner = BuildConfig.DEBUG
         photoDir.deleteRecursively()
+    }
+
+    @Test
+    fun forkWalk() {
+        fun shot(name: String) = save(shoot().bitmap, "walk/$name.png")
+        fun tapIcon(description: String) {
+            compose.onAllNodesWithContentDescription(description).onFirst().performClick()
+            settle()
+        }
+        runBlocking {
+            settings.setCollectionFolders(true)
+            settings.setDynamicColor(false)
+        }
+        nightMode(false)
+        open(R.string.nav_recipes)
+        compose.onAllNodesWithText("Sunday cooking").onFirst().performTouchInput { longClick() }
+        settle()
+        tapIcon(string(R.string.recipes_folder_rename))
+        click(string(R.string.folder_icon))
+        compose.onAllNodes(hasScrollToNodeAction()).onLast()
+            .performScrollToNode(hasContentDescription(string(R.string.folder_icon_heart)))
+        settle()
+        shot("01_symbols")
+        tapIcon(string(R.string.folder_icon_fries))
+        shot("02_folder")
+        pressBack()
+        click("Sunday cooking")
+        click("Lasagna")
+        tapIcon(string(R.string.recipe_delete))
+        shot("03_delete")
     }
 
     @Test
