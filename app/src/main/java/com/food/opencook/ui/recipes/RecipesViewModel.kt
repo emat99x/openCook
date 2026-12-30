@@ -355,11 +355,7 @@ class RecipesViewModel @Inject constructor(
      * openCook fork: mark the selected recipes as cooked or never cooked. Unlike the button in
      * the recipe view this is bookkeeping only: the meal plan and the pantry stay untouched.
      */
-    fun setSelectedCooked(cooked: Boolean) {
-        val ids = selection.value
-        _selection.value = emptySet()
-        setCooked(ids, cooked)
-    }
+    fun setSelectedCooked(cooked: Boolean) = setCooked(selection.value, cooked)
 
     /** openCook fork: the same for everything in the marked folders. */
     fun setFoldersCooked(keys: Collection<String>, cooked: Boolean) = setCooked(recipeIdsInFolders(keys), cooked)

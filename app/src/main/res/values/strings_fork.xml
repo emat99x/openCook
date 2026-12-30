@@ -111,14 +111,12 @@
     <string name="update_mobile_warning">You are on mobile data, not Wi-Fi. The download is about %1$d MB.</string>
     <string name="update_mobile_confirm">Download anyway</string>
     <string name="recipe_new_badge">NEW</string>
-    <string name="selection_not_cooked">Mark as not cooked</string>
-    <string name="selection_not_cooked_text">Selected: %1$d. The date of the last cooking is removed from these recipes.</string>
     <string name="settings_general">General</string>
     <string name="whats_new_title">New in %1$s</string>
     <string name="whats_new_setting">Show changes after an update</string>
     <string name="whats_new_setting_hint">A short list when the app first opens</string>
     <string name="folder_icon_cookie_bitten">Bitten cookie</string>
-    <string name="whats_new_text">• Pick your own accent colour (Appearance)\n• Mark whole folders as cooked or not cooked (pencil)\n• Splash screen adapts to dark mode\n• Update row shows the last check\n• New app logo\n• Importing from the web asks for the collection\n• Update download continues in the background\n• Phones only sync with a matching app version\n• Report bugs under More\n• Recipe sites added under Discover (German): Backen mit Christina, motioncooking\n• \"NEW\" marks recipes you have never cooked (replaces the \"Cooked\" banner)\n• Mark several selected recipes as cooked or not cooked\n• \"Household\" is now \"General\" under More\n• This list after updates, can be switched off\n• New folder symbol: bitten cookie</string>
+    <string name="whats_new_text">• The accent colour now tints the backgrounds too\n• Cooked / not cooked for marked recipes is under the pencil\n• Pick your own accent colour (Appearance)\n• Mark whole folders as cooked or not cooked (pencil)\n• Splash screen adapts to dark mode\n• Update row shows the last check\n• New app logo\n• Importing from the web asks for the collection\n• Update download continues in the background\n• Phones only sync with a matching app version\n• Report bugs under More\n• Recipe sites added under Discover (German): Backen mit Christina, motioncooking\n• \"NEW\" marks recipes you have never cooked (replaces the \"Cooked\" banner)\n• Mark several selected recipes as cooked or not cooked\n• \"Household\" is now \"General\" under More\n• This list after updates, can be switched off\n• New folder symbol: bitten cookie</string>
     <string name="import_collection_title">Save to which collection?</string>
     <string name="import_collection_none">No collection</string>
     <string name="import_collection_save">Save</string>

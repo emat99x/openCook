@@ -32,7 +32,7 @@ The newest additions may only be in a pre-release so far.
 
 ### Collections and recipes
 - Collections as folders: rename, share or delete them, and give each a symbol
-- Mark several recipes, or whole folders, as cooked or not cooked; never cooked recipes carry a "NEW" banner
+- Mark several recipes, or whole folders, as cooked or not cooked through the pencil; never cooked recipes carry a "NEW" banner
 - Subheadings for ingredients (dough, filling, …)
 - Oven temperature and mode; the time reads as cooking, baking or grilling time
 - Editable servings unit, decimal portions, times typed in hours and minutes
@@ -49,7 +49,7 @@ The newest additions may only be in a pre-release so far.
 
 ### Look and handling
 - A new logo; the splash screen also has colours for dark mode
-- Light, dark or system theme, and a choice of accent colours
+- Light, dark or system theme, and a choice of accent colours that tint the whole app
 - An Appearance page; the bottom bar stays visible in the pages under "More"
 - Different defaults (for example, no automatic meal planning)
 

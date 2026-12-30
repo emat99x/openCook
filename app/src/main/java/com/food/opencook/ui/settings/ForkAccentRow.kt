@@ -39,7 +39,7 @@ import com.food.opencook.ui.theme.AccentStore
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ForkAccentRow() {
+fun ForkAccentRow(enabled: Boolean) {
     val context = LocalContext.current
     val accent = AccentStore.accent(context)
     var picking by remember { mutableStateOf(false) }
@@ -50,8 +50,9 @@ fun ForkAccentRow() {
         subtitle = stringResource(accent.label),
         onClick = { picking = true },
         showChevron = true,
+        enabled = enabled,
     )
-    if (!picking) return
+    if (!picking || !enabled) return
     AlertDialog(
         onDismissRequest = { picking = false },
         title = { Text(stringResource(R.string.accent_title)) },

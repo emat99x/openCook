@@ -9,8 +9,13 @@ import androidx.annotation.StringRes
 import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.colorspace.ColorSpaces
 import androidx.compose.ui.graphics.lerp
 import com.food.opencook.R
+import kotlin.math.atan2
+import kotlin.math.cos
+import kotlin.math.hypot
+import kotlin.math.sin
 
 /** The accent colours to pick from. [light] is used on light, [dark] on dark backgrounds. */
 enum class Accent(@StringRes val label: Int, val light: Color, val dark: Color) {
@@ -30,7 +35,27 @@ fun ColorScheme.withAccent(accent: Accent, darkTheme: Boolean): ColorScheme {
     val main = if (darkTheme) accent.dark else accent.light
     val container = if (darkTheme) lerp(accent.light, Color.Black, 0.25f) else lerp(accent.light, Color.White, 0.85f)
     val onContainer = if (darkTheme) lerp(accent.dark, Color.White, 0.6f) else lerp(accent.light, Color.Black, 0.45f)
+    // The warm neutrals take the accent's hue too, at the same lightness, so contrasts stay.
+    fun Color.tinted() = withHueOf(accent.light)
     return copy(
+        background = background.tinted(),
+        onBackground = onBackground.tinted(),
+        surface = surface.tinted(),
+        onSurface = onSurface.tinted(),
+        surfaceVariant = surfaceVariant.tinted(),
+        onSurfaceVariant = onSurfaceVariant.tinted(),
+        surfaceContainerLowest = surfaceContainerLowest.tinted(),
+        surfaceContainerLow = surfaceContainerLow.tinted(),
+        surfaceContainer = surfaceContainer.tinted(),
+        surfaceContainerHigh = surfaceContainerHigh.tinted(),
+        surfaceContainerHighest = surfaceContainerHighest.tinted(),
+        surfaceBright = surfaceBright.tinted(),
+        surfaceDim = surfaceDim.tinted(),
+        inverseSurface = inverseSurface.tinted(),
+        inverseOnSurface = inverseOnSurface.tinted(),
+        inversePrimary = if (darkTheme) accent.light else accent.dark,
+        outline = outline.tinted(),
+        outlineVariant = outlineVariant.tinted(),
         primary = main,
         onPrimary = if (darkTheme) lerp(accent.light, Color.Black, 0.55f) else Color.White,
         primaryContainer = container,
@@ -39,6 +64,20 @@ fun ColorScheme.withAccent(accent: Accent, darkTheme: Boolean): ColorScheme {
         onSecondaryContainer = onContainer,
         surfaceTint = main,
     )
+}
+
+/**
+ * This colour with the hue of [accent], in CIELAB: lightness stays, and a greyish accent
+ * (slate) also tints less.
+ */
+private fun Color.withHueOf(accent: Color): Color {
+    val own = convert(ColorSpaces.CieLab)
+    val other = accent.convert(ColorSpaces.CieLab)
+    val accentChroma = hypot(other.green, other.blue)
+    val chroma = hypot(own.green, own.blue) * (accentChroma / 35f).coerceAtMost(1f)
+    val hue = atan2(other.blue, other.green)
+    return Color(own.red, chroma * cos(hue), chroma * sin(hue), alpha, ColorSpaces.CieLab)
+        .convert(ColorSpaces.Srgb)
 }
 
 object AccentStore {

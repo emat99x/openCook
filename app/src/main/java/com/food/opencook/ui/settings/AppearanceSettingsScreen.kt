@@ -85,7 +85,7 @@ fun AppearanceSettingsScreen(
             trailing = { Switch(checked = dynamicColor, onCheckedChange = { viewModel.setDynamicColor(it) }) },
         )
         // openCook fork: Material You brings its own colours (Android 12+).
-        if (!dynamicColor || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) ForkAccentRow()
+        ForkAccentRow(enabled = !dynamicColor || Build.VERSION.SDK_INT < Build.VERSION_CODES.S)
         ForkAppearanceRows(viewModel)
     }
 }

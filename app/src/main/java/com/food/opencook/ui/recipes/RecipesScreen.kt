@@ -242,7 +242,6 @@ fun RecipesScreen(
                     onEdit = { bulkEditing = true },
                     onDelete = { confirmDelete = true },
                     shareAction = { SelectionShareButton(selection) },
-                    cookedAction = { SelectionCookedButton(selection.size, viewModel::setSelectedCooked) },
                 )
             } else if (markedFolders.isNotEmpty()) {
                 FolderTopBar(
@@ -559,9 +558,10 @@ fun RecipesScreen(
         BulkEditSheet(
             picked = picked,
             cookbooks = cookbooks,
-            onApply = { cookbook, category, add, remove ->
+            onApply = { cookbook, category, add, remove, cooked ->
                 bulkEditing = false
                 viewModel.editSelection(cookbook, category, add, remove)
+                cooked?.let(viewModel::setSelectedCooked)
                 val message = context.resources.getQuantityString(R.plurals.recipes_bulk_done, picked.size, picked.size)
                 scope.launch { snackbarHostState.showSnackbar(message) }
             },
@@ -629,7 +629,6 @@ private fun SelectionTopBar(
     onEdit: () -> Unit,
     onDelete: () -> Unit,
     shareAction: @Composable () -> Unit,
-    cookedAction: @Composable () -> Unit,
 ) {
     val all = count == total
     val boxLabel = stringResource(if (all) R.string.recipes_select_none else R.string.recipes_select_all)
@@ -655,9 +654,8 @@ private fun SelectionTopBar(
             }
         },
         actions = {
-            // Cookbook, meals and category have no icon anyone reads without a label, so
+            // Cookbook, meals, category and cooking status have no icon anyone reads without a label, so
             // they share the app's one edit pencil and sit, labelled, in its sheet.
-            cookedAction()
             shareAction()
             IconButton(onClick = onEdit) {
                 Icon(Icons.Outlined.Edit, contentDescription = stringResource(R.string.recipe_edit))
@@ -709,7 +707,7 @@ private fun BulkEditSheet(
     picked: List<RecipeListItem>,
     cookbooks: List<String>,
     /** cookbook / category: null = untouched ("" clears the cookbook). */
-    onApply: (cookbook: String?, category: String?, addMeals: Set<String>, removeMeals: Set<String>) -> Unit,
+    onApply: (cookbook: String?, category: String?, addMeals: Set<String>, removeMeals: Set<String>, cooked: Boolean?) -> Unit,
     onDismiss: () -> Unit,
 ) {
     // Cookbook: prefilled when they agree. Touching the field while they differ is a
@@ -739,7 +737,10 @@ private fun BulkEditSheet(
     var category by remember { mutableStateOf(commonCategory) }
     val categoryChange = category.takeIf { it.isNotEmpty() && it != commonCategory }
 
-    val canApply = bookChange != null || categoryChange != null || addMeals.isNotEmpty() || removeMeals.isNotEmpty()
+    // openCook fork: null = leave the cooking status as it is.
+    var cooked by remember { mutableStateOf<Boolean?>(null) }
+
+    val canApply = cooked != null || bookChange != null || categoryChange != null || addMeals.isNotEmpty() || removeMeals.isNotEmpty()
     val mixedLabel = stringResource(R.string.recipes_bulk_mixed)
 
     ModalBottomSheet(
@@ -821,6 +822,10 @@ private fun BulkEditSheet(
             ) {
                 CategoryChips(current = category, onPick = { category = it }, showLabel = false)
             }
+
+            BulkSection(title = stringResource(R.string.recipes_filter_cooked_group)) {
+                CookedChips(cooked) { cooked = it }
+            }
         }
 
         HorizontalDivider()
@@ -831,7 +836,7 @@ private fun BulkEditSheet(
         ) {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.processing_cancel)) }
             Button(
-                onClick = { onApply(bookChange, categoryChange, addMeals, removeMeals) },
+                onClick = { onApply(bookChange, categoryChange, addMeals, removeMeals, cooked) },
                 enabled = canApply,
                 modifier = Modifier.padding(start = Spacing.sm),
             ) { Text(stringResource(R.string.recipes_bulk_apply)) }

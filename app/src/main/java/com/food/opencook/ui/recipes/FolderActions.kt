@@ -234,7 +234,7 @@ internal fun EditFolderDialog(
 
 /** openCook fork: "cooked" or "not cooked", picked like the category chips; null = leave as is. */
 @Composable
-private fun CookedChips(selected: Boolean?, onPick: (Boolean?) -> Unit) {
+internal fun CookedChips(selected: Boolean?, onPick: (Boolean?) -> Unit) {
     Column(Modifier.padding(top = 8.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(true to R.string.recipes_filter_cooked_group, false to R.string.folders_not_cooked).forEach { (value, label) ->
