@@ -17,6 +17,13 @@
  */
 package com.food.opencook
 
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.performScrollToNode
 import android.app.Application
 import android.app.LocaleManager
 import android.content.Context
@@ -43,6 +50,7 @@ import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
@@ -117,6 +125,7 @@ class StoreScreenshotTest {
     val rules: RuleChain = RuleChain.outerRule(hiltRule).around(compose)
 
     @Inject lateinit var settings: SettingsRepository
+    @Inject lateinit var folderIconStore: com.food.opencook.data.settings.FolderIconStore
     @Inject lateinit var recipes: RecipeRepository
     @Inject lateinit var shopping: ShoppingRepository
     @Inject lateinit var pantry: PantryRepository
@@ -160,6 +169,100 @@ class StoreScreenshotTest {
         localeManager().applicationLocales = originalLocales
         showInstanceBanner = BuildConfig.DEBUG
         photoDir.deleteRecursively()
+    }
+
+    @Test
+    fun forkWalk() {
+        fun shot(name: String) = save(shoot().bitmap, "walk/$name.png")
+        fun device(name: String) = save(framed(shoot()), "walk/$name.png")
+        fun tapIcon(description: String) {
+            compose.onAllNodesWithContentDescription(description).onFirst().performClick()
+            settle()
+        }
+        fun longPress(text: String) {
+            compose.onAllNodesWithText(text).onFirst().performTouchInput { longClick() }
+            settle()
+        }
+        fun symbols(folder: String) {
+            longPress(folder)
+            tapIcon(string(R.string.recipes_folder_rename))
+            click(string(R.string.folder_icon))
+        }
+        com.food.opencook.ui.theme.AccentStore.set(context, com.food.opencook.ui.theme.Accent.BLUE)
+        runBlocking {
+            settings.setCollectionFolders(true)
+            settings.setDynamicColor(false)
+            settings.setRecipeLayout("COMPACT")
+            settings.setFolderLayout("COMPACT")
+            listOf("Baking" to "bread", "Barbecue" to "grill", "Soups" to "soup", "Sunday cooking" to "cake",
+                "Weeknight favourites" to "pan").forEach { folderIconStore.set(it.first, it.second) }
+        }
+        nightMode(false)
+        open(R.string.nav_recipes)
+        shot("accent-blue")
+        nightMode(true)
+        device("folders")
+        nightMode(false)
+
+        longPress("Sunday cooking")
+        tapIcon(string(R.string.recipes_folder_rename))
+        shot("folder-cooked")
+        click(string(R.string.processing_cancel))
+        pressBack()
+
+        val html = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"Recipe",
+            "name":"Cheese Rolls","recipeIngredient":["250 g flour"],"recipeInstructions":["Bake."]}</script>"""
+        scenario.onActivity {
+            androidx.lifecycle.ViewModelProvider(it)[com.food.opencook.ui.recipeimport.ImportViewModel::class.java]
+                .importFromPage(html, "https://www.motioncooking.com/cheese-rolls")
+        }
+        compose.waitUntil(20_000L) {
+            compose.onAllNodesWithText(string(R.string.import_collection_title)).fetchSemanticsNodes().isNotEmpty()
+        }
+        shot("import-collection")
+        click(string(R.string.processing_cancel))
+
+        open(R.string.nav_more)
+        shot("more")
+        click(string(R.string.settings_general))
+        shot("x_general")
+        click(string(R.string.settings_sync_section))
+        shot("x_sync")
+        click(string(R.string.onboarding_mode_server_title))
+        Thread.sleep(1500)
+        shot("x_server_setup")
+        pressBack()
+        shot("x_back_in_sync")
+        pressBack()
+        pressBack()
+        click(string(R.string.settings_appearance))
+        shot("appearance")
+        click(string(R.string.accent_title))
+        shot("accent-colours")
+        click(string(R.string.processing_cancel))
+        pressBack()
+
+        open(R.string.nav_recipes)
+        click("Sunday cooking")
+        click("Lasagna")
+        device("recipe")
+        shell("input swipe 540 1800 540 650 1500")
+        Thread.sleep(1500)
+        device("steps")
+        pressBack()
+        open(R.string.nav_recipes)
+
+        symbols("Baking")
+        compose.onAllNodes(hasScrollToNodeAction()).onLast()
+            .performScrollToNode(hasContentDescription(string(R.string.folder_icon_heart)))
+        settle()
+        shot("x_symbols")
+        tapIcon(string(R.string.folder_icon_snacks))
+        symbols("Barbecue")
+        compose.onAllNodes(hasScrollToNodeAction()).onLast()
+            .performScrollToNode(hasContentDescription(string(R.string.folder_icon_dips)))
+        tapIcon(string(R.string.folder_icon_dips))
+        shot("x_folders_new")
     }
 
     @Test
@@ -440,6 +543,8 @@ class StoreScreenshotTest {
                 category = RecipeCategories.toStored(r.categories),
                 mealTypes = MealTypes.toStored(r.meals),
                 cookbook = r.cookbook,
+                ovenTemperature = if (r.name == "Lasagna") 180 else null,
+                ovenMode = if (r.name == "Lasagna") "top_bottom" else null,
                 totalTime = "PT${r.minutes}M",
                 createdAt = createdAt,
                 updatedAt = createdAt,
@@ -493,7 +598,7 @@ class StoreScreenshotTest {
                 ),
             ),
             Seed(
-                "Tofu Poke Bowl", "tofu_poke_bowl", listOf("vegetarian"), listOf("lunch", "dinner"), 2, 30, null,
+                "Tofu Poke Bowl", "tofu_poke_bowl", listOf("vegetarian"), listOf("lunch", "dinner"), 2, 30, "Barbecue",
                 listOf(
                     Triple(150.0, "g", "sushi rice"), Triple(200.0, "g", "firm tofu"), Triple(1.0, null, "avocado"),
                     Triple(0.5, null, "cucumber"), Triple(100.0, "g", "edamame"), Triple(50.0, "g", "wakame salad"),
@@ -546,7 +651,7 @@ class StoreScreenshotTest {
                 ),
             ),
             Seed(
-                "Red Lentil Soup", "lentil_soup", listOf("soup", "vegetarian"), listOf("lunch", "dinner"), 4, 35, null,
+                "Red Lentil Soup", "lentil_soup", listOf("soup", "vegetarian"), listOf("lunch", "dinner"), 4, 35, "Soups",
                 listOf(
                     Triple(250.0, "g", "red lentils"), Triple(1.0, null, "onion"), Triple(1.0, null, "carrot"),
                     Triple(1.0, "tsp", "ground cumin"), Triple(1.0, "l", "vegetable stock"), Triple(1.0, null, "lemon"),
@@ -558,7 +663,7 @@ class StoreScreenshotTest {
                 ),
             ),
             Seed(
-                "Banana Bread", "banana_bread", listOf("dessert"), listOf("breakfast", "snack"), 10, 70, "Sunday cooking",
+                "Banana Bread", "banana_bread", listOf("dessert"), listOf("breakfast", "snack"), 10, 70, "Baking",
                 listOf(
                     Triple(3.0, null, "ripe bananas"), Triple(100.0, "g", "butter"), Triple(120.0, "g", "sugar"),
                     Triple(2.0, null, "eggs"), Triple(250.0, "g", "flour"), Triple(1.0, "tsp", "baking soda"),
