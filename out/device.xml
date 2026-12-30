@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="4" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-12-30T21:09:58" hostname="localhost">
+  <testsuite name="com.food.opencook.RecipeDaoTest" tests="3" failures="0" errors="0" skipped="0" time="0.149" timestamp="2026-12-30T21:09:58" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="insertsAndReadsRelations" classname="com.food.opencook.RecipeDaoTest" time="0.076" />
+    <testcase name="deletingRecipeCascadesToChildren" classname="com.food.opencook.RecipeDaoTest" time="0.033" />
+    <testcase name="upsertReplacesChildRows" classname="com.food.opencook.RecipeDaoTest" time="0.040" />
+  </testsuite>
+  <testsuite name="com.food.opencook.StoreScreenshotTest" tests="1" failures="1" errors="0" skipped="0" time="21.609" timestamp="2026-12-30T21:09:58" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="forkWalk" classname="com.food.opencook.StoreScreenshotTest" time="21.609">
+      <failure>java.lang.IllegalStateException: No compose hierarchies found in the app. Possible reasons include: (1) the Activity that calls setContent did not launch; (2) setContent was not called; (3) setContent was called before the ComposeTestRule ran. If setContent is called by the Activity, make sure the Activity is launched after the ComposeTestRule runs
+	at androidx.compose.ui.test.TestOwnerKt.getAllSemanticsNodes(TestOwner.kt:117)
+	at androidx.compose.ui.test.TestOwnerKt.getAllSemanticsNodes$default(TestOwner.kt:109)
+	at androidx.compose.ui.test.SemanticsNodeInteractionCollection.fetchSemanticsNodes(SemanticsNodeInteraction.kt:249)
+	at androidx.compose.ui.test.SemanticsNodeInteractionCollection.fetchSemanticsNodes$default(SemanticsNodeInteraction.kt:245)
+	at com.food.opencook.StoreScreenshotTest.click(StoreScreenshotTest.kt:240)
+	at com.food.opencook.StoreScreenshotTest.forkWalk(StoreScreenshotTest.kt:197)
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>
