@@ -1,0 +1,14 @@
+PASS general
+PASS sync
+PASS appearance
+PASS experimental
+PASS backup
+PASS other apps page
+PASS about
+PASS web import: pick one tag
+PASS web import: none picked by default
+PASS web import: setting off
+PASS menus on the recipes tab
+PASS recipe view
+PASS editor
+PASS shopping and pantry
