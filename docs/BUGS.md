@@ -10,8 +10,8 @@ No issues reported.
 
 ## Found in testing, not reported
 
-- Recipe editor: the message after pasting a list ("Undo") is partly hidden behind the system
-  navigation bar (seen in the emulator with three-button navigation). Open.
+- Recipe editor: the message after pasting a list ("Undo") was partly hidden behind the system
+  navigation bar. Fixed in 0.5.4.
 
 ## Original (oliexdev/openCook)
 

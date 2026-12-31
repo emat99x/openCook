@@ -191,7 +191,9 @@ fun ReviewScreen(
         SnackbarHost(
             snackbarHostState,
             Modifier.align(Alignment.BottomCenter)
-                .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime)),
+                .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime))
+                // ... and above the wizard's Back and Next buttons.
+                .padding(bottom = 64.dp),
         )
     }
 

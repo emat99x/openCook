@@ -28,8 +28,6 @@ own ideas were in it. And that is how we got here.
 
 ## What this version adds
 
-The newest additions may only be in a pre-release so far.
-
 ### Collections and recipes
 - Collections as folders: rename, share or delete them, and give each a symbol; own tile size or list view
 - Mark several recipes, or whole folders, as cooked or not cooked through the pencil; never cooked recipes carry a "NEW" banner
@@ -40,12 +38,12 @@ The newest additions may only be in a pre-release so far.
 
 ### Import, export, sharing
 - Importing from the web or a shared link asks for the collection and fills servings and oven settings where
-  the page states them
+  the page states them; asks which of the page's tags to take over (can be switched off: then none)
 - Two more German sites under Discover: Backen mit Christina and motioncooking
 - PDF export and printing with a two-column layout
 - Share selected recipes or folders as one ZIP
 - Open or share JSON, Markdown and ZIP files with openCook and choose which recipes to import
-- Experimental: import from the app "Mein Kochbuch"
+- Import from another app ("Mein Kochbuch"), on its own page under Backup
 
 ### Look and handling
 - A new logo; the splash screen also has colours for dark mode
