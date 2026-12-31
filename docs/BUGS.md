@@ -2,11 +2,16 @@
 
 Bugs only, no feature requests. Updated after every pre-release.
 
-Last check: 2026-12-31, after 0.5.3.1-dev(11). The original's issue list could only be read as of 2026-10-26.
+Last check: 2026-12-31, after 0.5.3.1-dev(12). The original's issue list could only be read as of 2026-10-26.
 
 ## This fork (ematlabs/openCook)
 
 No issues reported.
+
+## Found in testing, not reported
+
+- Recipe editor: the message after pasting a list ("Undo") is partly hidden behind the system
+  navigation bar (seen in the emulator with three-button navigation). Open.
 
 ## Original (oliexdev/openCook)
 
