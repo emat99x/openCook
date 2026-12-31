@@ -4,6 +4,27 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [ematlabs/openCook](https://github.com/ematlabs/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
+## 0.5.4 – 2026-12-31
+
+Everything from 0.5.3.1-dev(1) to dev(12), listed below, plus the following. The recipe format is
+unchanged since 0.5.3.1-dev(3).
+
+### Added
+- Importing a recipe from a web page asks which of the page's tags to take over; none is selected
+  to begin with. The question can be switched off under More > General, then no tags are imported.
+  Imports sent by the browser extension have no dialog and never take tags.
+
+### Changed
+- Backup: the "Mein Kochbuch" import moved to its own page, "Import from other apps", and is no
+  longer marked experimental.
+- Recipe editor: the servings unit field has a floating label like the source field.
+- Recipe editor: an empty preparation time shows only the "Not specified" button, no extra line
+  above it (as the temperature does).
+
+### Fixed
+- Recipe editor: the message after pasting a list ("Undo") was partly hidden behind the system
+  navigation bar.
+
 ## 0.5.3.1-dev(12) – 2026-12-31
 
 ### Changed
