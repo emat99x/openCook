@@ -536,7 +536,9 @@ fun IngredientsStep(
             fieldModifier = fieldModifier,
             onChange = { transform ->
                 viewModel.updateRecipe(index) {
-                    it.copy(ingredients = it.ingredients.mapIndexed { j, ing -> if (j == i) transform(ing) else ing })
+                    // openCook fork: a pasted "Dough:" turns this row into a subheading; a late
+                    // report from the field being removed must not empty it.
+                    it.copy(ingredients = it.ingredients.mapIndexed { j, ing -> if (j == i && !ing.isHeading) transform(ing) else ing })
                 }
             },
             onPasteList = { text -> viewModel.pasteIngredients(index, i, text) },
