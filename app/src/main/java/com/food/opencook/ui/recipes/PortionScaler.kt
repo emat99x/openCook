@@ -20,12 +20,12 @@ package com.food.opencook.ui.recipes
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -41,6 +41,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.food.opencook.ui.review.CompactTextField
 import com.food.opencook.util.Portions
 
 /** The portions the recipe is shown for: step with −/+ or type a number, decimals allowed. */
@@ -51,8 +52,8 @@ internal fun PortionScaler(value: Double, unit: String, onChange: (Double) -> Un
     // Follow changes from the buttons, but leave the typing alone ("1," on the way to "1,5").
     LaunchedEffect(value) { if (Portions.parse(text) != value) text = Portions.format(value) }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        OutlinedButton(onClick = { onChange(value - 1) }, enabled = value > 1) { Text("−") }
-        OutlinedTextField(
+        OutlinedButton(onClick = { onChange(value - 1) }, enabled = value > 1, modifier = Modifier.height(36.dp)) { Text("−") }
+        CompactTextField(
             value = text,
             onValueChange = { v ->
                 if (v.length <= 7) {
@@ -64,9 +65,9 @@ internal fun PortionScaler(value: Double, unit: String, onChange: (Double) -> Un
             textStyle = MaterialTheme.typography.titleMedium.copy(textAlign = TextAlign.Center),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { focus.clearFocus() }),
-            modifier = Modifier.width(88.dp).onFocusChanged { if (!it.isFocused) text = Portions.format(value) },
+            modifier = Modifier.width(72.dp).onFocusChanged { if (!it.isFocused) text = Portions.format(value) },
         )
-        OutlinedButton(onClick = { onChange(value + 1) }) { Text("+") }
+        OutlinedButton(onClick = { onChange(value + 1) }, modifier = Modifier.height(36.dp)) { Text("+") }
         Text(unit, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f, fill = false))
     }
 }

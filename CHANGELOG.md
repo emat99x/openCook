@@ -4,6 +4,12 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [ematlabs/openCook](https://github.com/ematlabs/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
+## 0.5.3.1-dev(12) – 2026-12-31
+
+### Changed
+- Recipe view: the portions field and its buttons are as compact as the editor's fields.
+- Recipe editor: more space between a step's number and its delete button.
+
 ## 0.5.3.1-dev(11) – 2026-12-31
 
 ### Added

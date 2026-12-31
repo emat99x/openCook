@@ -687,6 +687,8 @@ private fun StepCard(
                         fontWeight = FontWeight.Bold,
                     )
                 }
+                // Keep the delete button clear of the number, so it isn't hit by accident.
+                Spacer(Modifier.height(Spacing.lg))
                 IconButton(onClick = onRemove, modifier = Modifier.size(40.dp)) {
                     Icon(Icons.Outlined.Delete, contentDescription = stringResource(R.string.review_remove))
                 }
