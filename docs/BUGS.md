@@ -2,7 +2,8 @@
 
 Bugs only, no feature requests. Updated after every normal release.
 
-Last check: 2026-12-31, after 0.5.3.1-dev(12). The original's issue list could only be read as of 2026-10-26.
+Last check: 2026-12-31, after 0.5.4. The original's issue list could only be read in part (stored
+copy of 2026-10-26, search results).
 
 ## This fork (ematlabs/openCook)
 
@@ -23,6 +24,10 @@ The issue pages could only partly be read. "Fixed" comes from the original's com
 | [59](https://github.com/oliexdev/openCook/issues/59) | JSON import merges ingredients | Fixed (ef81307 is included) |
 | [56](https://github.com/oliexdev/openCook/issues/56) | Pantry items cannot be put back on the shopping list | Fixed (af26896 is included) |
 | [62](https://github.com/oliexdev/openCook/issues/62) | Ingredients aggregated incorrectly | Closed by the author as intended, see "Maybe later" |
+| [44](https://github.com/oliexdev/openCook/issues/44) | Filter view could not be scrolled | Fixed (e4a847b is included) |
+| [20](https://github.com/oliexdev/openCook/issues/20) | "Recipe imported" message did not disappear | Fixed (93a9c04 is included) |
+| [36](https://github.com/oliexdev/openCook/issues/36) | Image shows an icon that does not exist | Text not readable; state unknown |
+| [22](https://github.com/oliexdev/openCook/issues/22) | Sync paused when using a public URL | Text not readable; state unknown |
 | [39](https://github.com/oliexdev/openCook/issues/39) | Device sync issue | Fixed since the original's 0.4 (as told by the maintainer), included |
 | [9](https://github.com/oliexdev/openCook/issues/9) | Shopping list issue | Text not readable; not among the open issues on 2026-10-26 |
 
