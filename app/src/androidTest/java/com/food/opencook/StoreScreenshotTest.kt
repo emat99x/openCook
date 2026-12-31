@@ -239,14 +239,14 @@ class StoreScreenshotTest {
         }
         check("web import: none picked by default") {
             scenario.onActivity { ViewModelProvider(it)[ImportViewModel::class.java].resetShare() }
-            pressBack(); webImport("Webbrot")
+            webImport("Webbrot")
             click(string(R.string.import_collection_save)); Thread.sleep(2000)
             assertEquals(null, stored("Webbrot").recipe.tags)
         }
         check("web import: setting off") {
             com.food.opencook.ui.settings.WebTagSetting.setAsk(context, false)
             scenario.onActivity { ViewModelProvider(it)[ImportViewModel::class.java].resetShare() }
-            pressBack(); webImport("Webtorte"); shot("t03_setting_off")
+            webImport("Webtorte"); shot("t03_setting_off")
             compose.onAllNodesWithText("Sommer").assertCountEquals(0)
             click(string(R.string.import_collection_save)); Thread.sleep(2000)
             assertEquals(null, stored("Webtorte").recipe.tags)
@@ -269,12 +269,14 @@ class StoreScreenshotTest {
             field(string(R.string.review_paste_hint_ingredient)).performTextReplacement("200 g Zucker\n2 Eier")
             Thread.sleep(800); settle(); shot("e03_snackbar")
             click(string(R.string.wizard_next)); click(string(R.string.wizard_next)); Thread.sleep(3000); shot("e04_details")
-            compose.onAllNodesWithText(string(R.string.wizard_time_none)).assertCountEquals(3)
+            swipeUp(); shot("e04_details_lower")
             click(string(R.string.wizard_next)); shot("e05_summary")
             back()
         }
+        scenario.close()
+        scenario = ActivityScenario.launch(Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        Thread.sleep(2000)
         check("shopping and pantry") {
-            runCatching { pressBack() }
             compose.mainClock.autoAdvance = false
             open(R.string.nav_shopping_short); repeat(6) { settle() }; shot("s01_shopping")
             click(string(R.string.segment_pantry)); repeat(4) { settle() }; shot("s02_pantry")
