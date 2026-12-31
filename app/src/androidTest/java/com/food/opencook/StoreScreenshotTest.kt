@@ -17,6 +17,9 @@
  */
 package com.food.opencook
 
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.performTouchInput
 import android.app.Application
 import android.app.LocaleManager
 import android.content.Context
@@ -38,11 +41,32 @@ import android.view.KeyEvent
 import android.view.WindowInsets
 import androidx.annotation.StringRes
 import androidx.compose.ui.test.filter
+import com.food.opencook.ui.recipeimport.ImportViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.geometry.Offset
+import org.junit.Assert.assertTrue
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isToggleable
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
+import com.food.opencook.data.backup.RecipeDtoEncoder
+import com.food.opencook.data.recipeimport.RecipeImportParser
+import com.food.opencook.data.remote.dto.RecipeDto
+import com.food.opencook.data.remote.mapper.toMappedRecipe
+import com.food.opencook.util.ShoppingContributions
+import kotlinx.serialization.json.Json
+import org.junit.Assert.assertEquals
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
@@ -163,6 +187,102 @@ class StoreScreenshotTest {
     }
 
     @Test
+    fun forkWalk() {
+        val report = StringBuilder()
+        fun note(line: String) {
+            report.appendLine(line)
+            val dir = InstrumentationRegistry.getArguments().getString("additionalTestOutputDir")!!
+            File(dir, "walk").mkdirs(); File(dir, "walk/checks.txt").writeText(report.toString())
+        }
+        fun shot(name: String) = save(shoot().bitmap, "walk/$name.png")
+        fun check(name: String, block: () -> Unit) {
+            runCatching(block).onSuccess { note("PASS $name") }
+                .onFailure { note("FAIL $name: ${it.message?.take(600)}"); runCatching { shot("fail_" + name.take(20).replace(' ', '_')) } }
+        }
+        fun swipeUp() { shell("input swipe 540 1700 540 700 400"); Thread.sleep(800); settle() }
+        fun field(text: String) = compose.onAllNodes(hasSetTextAction() and hasText(text)).onFirst()
+        fun icon(id: Int) = compose.onAllNodesWithContentDescription(string(id)).onFirst()
+        fun back() { compose.onAllNodesWithContentDescription(string(R.string.back)).onFirst().performClick(); settle() }
+        fun stored(name: String) = runBlocking { recipes.getAllRecipesOnce().first { it.recipe.name == name } }
+        fun webImport(name: String) {
+            val html = "<html><head><script type=\"application/ld+json\">{\"@type\":\"Recipe\",\"name\":\"$name\"," +
+                "\"keywords\":\"schnell, vegetarisch, Sommer, günstig\",\"recipeIngredient\":[\"200 g Mehl\"]," +
+                "\"recipeInstructions\":\"Backen.\"}</script></head></html>"
+            scenario.onActivity { ViewModelProvider(it)[ImportViewModel::class.java].importFromPage(html, "https://example.org/r") }
+            Thread.sleep(2000); settle()
+        }
+
+        localeManager().applicationLocales = LocaleList.forLanguageTags("de")
+        Thread.sleep(2000)
+        runBlocking { settings.setCollectionFolders(false); settings.setRecipeLayout("COMPACT"); settings.setDynamicColor(false) }
+        nightMode(false)
+
+        open(R.string.nav_more); shot("m01_more")
+        check("general") { click(string(R.string.settings_general)); shot("m02_general"); click(string(R.string.household_planned_meals)); shot("m03_planned_meals"); pressBack() }
+        check("sync") { click(string(R.string.settings_sync_section)); shot("m04_sync"); pressBack(); pressBack() }
+        check("appearance") { open(R.string.nav_more); click(string(R.string.settings_appearance_section)); shot("m05_appearance"); back() }
+        check("experimental") { click(string(R.string.experimental_title)); shot("m06_experimental"); back() }
+        check("backup") { click(string(R.string.settings_backup)); shot("m07_backup"); swipeUp(); shot("m08_backup_lower") }
+        check("other apps page") {
+            compose.onAllNodesWithText(string(R.string.other_apps_title)).onFirst().performScrollTo().performClick(); settle()
+            shot("m09_other_apps"); pressBack()
+            compose.onAllNodesWithText(string(R.string.backup_title)).onFirst().assertExists(); back()
+        }
+        check("about") { click(string(R.string.settings_about)); shot("m10_about"); back() }
+
+        open(R.string.nav_recipes); Thread.sleep(1500); shot("r01_recipes")
+        check("web import: pick one tag") {
+            webImport("Webkuchen"); shot("t01_dialog")
+            compose.onNodeWithText("Sommer").performScrollTo().performClick(); settle(); shot("t02_picked")
+            click(string(R.string.import_collection_save)); Thread.sleep(2000)
+            assertEquals("Sommer", stored("Webkuchen").recipe.tags)
+        }
+        check("web import: none picked by default") {
+            scenario.onActivity { ViewModelProvider(it)[ImportViewModel::class.java].resetShare() }
+            pressBack(); webImport("Webbrot")
+            click(string(R.string.import_collection_save)); Thread.sleep(2000)
+            assertEquals(null, stored("Webbrot").recipe.tags)
+        }
+        check("web import: setting off") {
+            com.food.opencook.ui.settings.WebTagSetting.setAsk(context, false)
+            scenario.onActivity { ViewModelProvider(it)[ImportViewModel::class.java].resetShare() }
+            pressBack(); webImport("Webtorte"); shot("t03_setting_off")
+            compose.onAllNodesWithText("Sommer").assertCountEquals(0)
+            click(string(R.string.import_collection_save)); Thread.sleep(2000)
+            assertEquals(null, stored("Webtorte").recipe.tags)
+            com.food.opencook.ui.settings.WebTagSetting.setAsk(context, true)
+        }
+        scenario.close()
+        scenario = ActivityScenario.launch(Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        Thread.sleep(2000)
+        check("menus on the recipes tab") {
+            open(R.string.nav_recipes)
+            icon(R.string.recipes_add).performClick(); settle(); shot("r02_add_sheet"); pressBack()
+        }
+        check("recipe view") { click("Prawn Risotto"); shot("r03_view"); swipeUp(); shot("r04_view_lower") }
+        check("editor") {
+            icon(R.string.recipe_edit).performClick(); settle(); shot("e01_basics")
+            field(string(R.string.review_servings)).performTextReplacement(""); settle(); pressBack(); settle()
+            shot("e02_unit_empty")
+            click(string(R.string.wizard_next))
+            click(string(R.string.review_add_ingredient))
+            field(string(R.string.review_paste_hint_ingredient)).performTextReplacement("200 g Zucker\n2 Eier")
+            Thread.sleep(800); settle(); shot("e03_snackbar")
+            click(string(R.string.wizard_next)); click(string(R.string.wizard_next)); Thread.sleep(3000); shot("e04_details")
+            compose.onAllNodesWithText(string(R.string.wizard_time_none)).assertCountEquals(3)
+            click(string(R.string.wizard_next)); shot("e05_summary")
+            back()
+        }
+        check("shopping and pantry") {
+            runCatching { pressBack() }
+            compose.mainClock.autoAdvance = false
+            open(R.string.nav_shopping_short); repeat(6) { settle() }; shot("s01_shopping")
+            click(string(R.string.nav_pantry)); repeat(4) { settle() }; shot("s02_pantry")
+            open(R.string.nav_plan); repeat(8) { settle() }; shot("p01_plan")
+        }
+    }
+
+    @Test
     fun captureStoreScreenshots() {
         // Dark theme throughout; the recipe detail shows the light one.
         open(R.string.nav_recipes)
@@ -187,6 +307,8 @@ class StoreScreenshotTest {
     }
 
     // --- Navigation --------------------------------------------------------------------------
+
+    private fun string(@StringRes id: Int, arg: String): String = string(id).replace("%1\$s", arg).replace("%s", arg)
 
     private fun string(@StringRes id: Int): String {
         var text = ""
