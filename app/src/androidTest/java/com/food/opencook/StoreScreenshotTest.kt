@@ -277,7 +277,7 @@ class StoreScreenshotTest {
             runCatching { pressBack() }
             compose.mainClock.autoAdvance = false
             open(R.string.nav_shopping_short); repeat(6) { settle() }; shot("s01_shopping")
-            click(string(R.string.nav_pantry)); repeat(4) { settle() }; shot("s02_pantry")
+            click(string(R.string.segment_pantry)); repeat(4) { settle() }; shot("s02_pantry")
             open(R.string.nav_plan); repeat(8) { settle() }; shot("p01_plan")
         }
     }
