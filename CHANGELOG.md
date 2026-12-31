@@ -4,6 +4,17 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [ematlabs/openCook](https://github.com/ematlabs/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
+## 0.5.3.1-dev(10) – 2026-12-31
+
+### Changed
+- Recipe editor: more compact text fields with rounder corners; the text size is unchanged and the
+  collection field (which is also a selection) stays as it was.
+- Recipe editor: ingredient and step cards take less room; number and delete button of a step sit
+  together on the left.
+- Recipe editor: tags moved to the first page, below the categories.
+- Recipe editor: page 4 is now called "Preparation details".
+- Recipe editor: the empty source field shows the example right away instead of its name again.
+
 ## 0.5.3.1-dev(9) – 2026-12-30
 
 ### Added

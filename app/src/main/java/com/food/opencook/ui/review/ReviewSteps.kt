@@ -194,6 +194,12 @@ fun BasicsStep(
         )
         Spacer(Modifier.height(Spacing.md))
 
+        TagsEditor(
+            tags = recipe.tags,
+            onChange = { v -> viewModel.updateRecipe(index) { it.copy(tags = v) } },
+        )
+        Spacer(Modifier.height(Spacing.md))
+
         MealTypeChips(
             selected = recipe.mealTypes,
             onToggle = { key ->
@@ -215,11 +221,11 @@ fun BasicsStep(
         Spacer(Modifier.height(Spacing.md))
 
         // Where the recipe came from — set by web imports, typed in for anything else (#45, #46).
-        OutlinedTextField(
+        CompactTextField(
             value = recipe.sourceUrl.orEmpty(),
             onValueChange = { v -> viewModel.updateRecipe(index) { it.copy(sourceUrl = v) } },
             label = { Text(stringResource(R.string.review_source)) },
-            placeholder = { Text(stringResource(R.string.review_source_hint)) },
+            hint = stringResource(R.string.review_source_hint),
             singleLine = true,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             modifier = Modifier.fillMaxWidth(),
@@ -469,7 +475,7 @@ private fun ServingsStepper(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.md),
     ) {
-        OutlinedTextField(
+        CompactTextField(
             value = unit ?: defaultUnit,
             onValueChange = { if (it.length <= ServingsUnit.MAX_LENGTH) onUnitChange(it) },
             placeholder = { Text(defaultUnit) },
@@ -479,7 +485,7 @@ private fun ServingsStepper(
         FilledTonalIconButton(onClick = { if (value > 1) onChange(Portions.format(value - 1)) }) {
             Text("−", style = MaterialTheme.typography.titleLarge)
         }
-        OutlinedTextField(
+        CompactTextField(
             value = servings,
             onValueChange = { v -> if (v.length <= 7 && v.all { it.isDigit() || it == ',' || it == '.' }) onChange(v) },
             placeholder = { Text("—") },
@@ -555,11 +561,11 @@ private fun IngredientCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
     ) {
         // Delete sits on the right, vertically centred — the same spot as on a step card.
-        Row(Modifier.padding(Spacing.md), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.padding(Spacing.sm), verticalAlignment = Alignment.CenterVertically) {
             // Same grip as on a subheading: free area to long-press for dragging.
             Icon(Icons.Outlined.DragHandle, contentDescription = null, modifier = Modifier.padding(end = Spacing.sm))
             Column(Modifier.weight(1f)) {
-                OutlinedTextField(
+                CompactTextField(
                     value = ingredient.name,
                     onValueChange = { v ->
                         // A name never holds a line break, so one arriving is a pasted list.
@@ -577,16 +583,16 @@ private fun IngredientCard(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().then(fieldModifier),
                 )
-                Spacer(Modifier.height(Spacing.sm))
+                Spacer(Modifier.height(Spacing.xs))
                 Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                    OutlinedTextField(
+                    CompactTextField(
                         value = ingredient.quantity,
                         onValueChange = { v -> onChange { it.copy(quantity = v) } },
                         label = { Text(stringResource(R.string.wizard_ingredient_qty)) },
                         singleLine = true,
                         modifier = Modifier.weight(1f).then(fieldModifier),
                     )
-                    OutlinedTextField(
+                    CompactTextField(
                         value = ingredient.unit,
                         onValueChange = { v -> onChange { it.copy(unit = v) } },
                         label = { Text(stringResource(R.string.wizard_ingredient_unit)) },
@@ -665,34 +671,35 @@ private fun StepCard(
         modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
     ) {
-        // Number and delete vertically centred, delete in the same spot as on an ingredient card.
-        Row(Modifier.padding(Spacing.md), verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                Modifier
-                    .size(36.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.primary),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    number.toString(),
-                    color = MaterialTheme.colorScheme.onPrimary,
-                    fontWeight = FontWeight.Bold,
-                )
+        // Number and delete share one narrow column, leaving the width to the text.
+        Row(Modifier.padding(Spacing.sm), verticalAlignment = Alignment.CenterVertically) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Box(
+                    Modifier
+                        .size(32.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primary),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        number.toString(),
+                        color = MaterialTheme.colorScheme.onPrimary,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+                IconButton(onClick = onRemove, modifier = Modifier.size(40.dp)) {
+                    Icon(Icons.Outlined.Delete, contentDescription = stringResource(R.string.review_remove))
+                }
             }
-            Spacer(Modifier.width(Spacing.md))
-            OutlinedTextField(
+            Spacer(Modifier.width(Spacing.sm))
+            CompactTextField(
                 value = text,
                 // A typed Enter stays a line break; several lines pasted at once are a list.
                 onValueChange = { v -> if (PastedList.isPastedSteps(text, v)) onPasteList(v) else onChange(v) },
                 placeholder = { Text(stringResource(R.string.review_paste_hint_step)) },
                 modifier = Modifier.weight(1f).then(fieldModifier),
-                minLines = 2,
+                minLines = 3,
             )
-            Spacer(Modifier.width(Spacing.xs))
-            IconButton(onClick = onRemove) {
-                Icon(Icons.Outlined.Delete, contentDescription = stringResource(R.string.review_remove))
-            }
         }
     }
 }
@@ -731,17 +738,11 @@ fun DetailsStep(
         Spacer(Modifier.height(Spacing.lg))
 
         Text(stringResource(R.string.review_notes), style = MaterialTheme.typography.titleSmall)
-        OutlinedTextField(
+        CompactTextField(
             value = recipe.notes,
             onValueChange = { v -> viewModel.updateRecipe(index) { it.copy(notes = v) } },
             modifier = Modifier.fillMaxWidth().padding(top = Spacing.xs),
             minLines = 3,
-        )
-
-        Spacer(Modifier.height(Spacing.lg))
-        TagsEditor(
-            tags = recipe.tags,
-            onChange = { v -> viewModel.updateRecipe(index) { it.copy(tags = v) } },
         )
 
         Spacer(Modifier.height(Spacing.lg))
@@ -794,7 +795,7 @@ private fun TagsEditor(tags: String?, onChange: (String?) -> Unit) {
         }
         draft = ""
     }
-    OutlinedTextField(
+    CompactTextField(
         value = draft,
         onValueChange = { draft = it },
         placeholder = { Text(stringResource(R.string.review_tags_add_hint)) },
@@ -802,7 +803,7 @@ private fun TagsEditor(tags: String?, onChange: (String?) -> Unit) {
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
         keyboardActions = KeyboardActions(onDone = { commit() }),
         trailingIcon = {
-            IconButton(onClick = ::commit, enabled = draft.isNotBlank()) {
+            IconButton(onClick = ::commit, enabled = draft.isNotBlank(), modifier = Modifier.size(32.dp)) {
                 Icon(Icons.Outlined.Add, contentDescription = stringResource(R.string.review_tags_add))
             }
         },
@@ -1211,7 +1212,7 @@ fun WizardTextField(
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    OutlinedTextField(
+    CompactTextField(
         value = value,
         onValueChange = onValueChange,
         label = { Text(label) },

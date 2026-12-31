@@ -31,7 +31,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -53,10 +52,10 @@ internal fun SubheadingCard(
         modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
     ) {
-        Row(Modifier.padding(Spacing.md), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.padding(Spacing.sm), verticalAlignment = Alignment.CenterVertically) {
             // Also the free area to long-press for dragging.
             Icon(Icons.Outlined.DragHandle, contentDescription = null, modifier = Modifier.padding(end = Spacing.sm))
-            OutlinedTextField(
+            CompactTextField(
                 value = title,
                 onValueChange = { onChange(it.replace("\n", " ")) },
                 label = { Text(stringResource(R.string.review_subheading)) },

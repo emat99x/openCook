@@ -146,6 +146,6 @@ private val WizardStep.titleRes: Int
         WizardStep.BASICS -> R.string.wizard_step_basics
         WizardStep.INGREDIENTS -> R.string.wizard_step_ingredients
         WizardStep.STEPS -> R.string.wizard_step_steps
-        WizardStep.DETAILS -> R.string.wizard_step_details
+        WizardStep.DETAILS -> R.string.wizard_step_prep_details
         WizardStep.SUMMARY -> R.string.wizard_step_summary
     }

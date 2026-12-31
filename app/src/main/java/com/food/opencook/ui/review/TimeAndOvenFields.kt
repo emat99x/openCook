@@ -28,7 +28,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -119,7 +118,7 @@ internal fun OvenFields(
 
 @Composable
 private fun NumberField(value: String, label: String, modifier: Modifier, onChange: (String) -> Unit) {
-    OutlinedTextField(
+    CompactTextField(
         value = value,
         onValueChange = { v -> if (v.length <= 3 && v.all(Char::isDigit)) onChange(v) },
         label = { Text(label) },

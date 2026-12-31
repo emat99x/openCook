@@ -7,6 +7,9 @@ GitHub steps yourself.
 ## Rules
 
 - **Ask first** when something is unclear.
+- **Before merging upstream (oliexdev/openCook)**, check whether it now has a feature or fix that
+  this fork already implements itself. Never just build in both: show the maintainer both versions
+  and let them decide which one is used.
 - **Stay a fork.** Never leave GitHub's fork network, and never delete or re-create the repository
   (the signing key and the releases would be at risk). Do not suggest it either.
 - **Nothing new on your own.** New categories, fields, menu entries, settings or similar may be
