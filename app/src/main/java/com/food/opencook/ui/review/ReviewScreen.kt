@@ -18,6 +18,11 @@
 
 package com.food.opencook.ui.review
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -182,7 +187,12 @@ fun ReviewScreen(
                 }
             }
         }
-        SnackbarHost(snackbarHostState, Modifier.align(Alignment.BottomCenter))
+        // openCook fork: keep the message clear of the navigation bar and the keyboard.
+        SnackbarHost(
+            snackbarHostState,
+            Modifier.align(Alignment.BottomCenter)
+                .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime)),
+        )
     }
 
     conflict?.let { c ->

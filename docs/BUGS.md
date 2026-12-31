@@ -1,6 +1,6 @@
 # Reported bugs
 
-Bugs only, no feature requests. Updated after every pre-release.
+Bugs only, no feature requests. Updated after every normal release.
 
 Last check: 2026-12-31, after 0.5.3.1-dev(12). The original's issue list could only be read as of 2026-10-26.
 

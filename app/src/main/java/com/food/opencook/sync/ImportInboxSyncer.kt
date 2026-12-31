@@ -94,6 +94,8 @@ class ImportInboxSyncer @Inject constructor(
         val dto = parsed.copy(
             cookbook = parsed.cookbook?.takeIf { it.isNotBlank() } ?: SourceCookbook.fromUrl(sourceUrl),
             url = parsed.url ?: sourceUrl,
+            // openCook fork: web imports take no tags unless picked, and nobody can pick here.
+            openCookTags = emptyList(),
         )
         val mapped = dto.toMappedRecipe(sourcePhotoId = null, now = now)
         val images = imageName?.let {

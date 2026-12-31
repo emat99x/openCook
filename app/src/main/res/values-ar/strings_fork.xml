@@ -76,7 +76,7 @@
     <string name="folder_icon_coffee">قهوة</string>
     <string name="folder_icon_star">نجمة</string>
     <string name="folder_icon_heart">قلب</string>
-    <string name="mk_section">«Mein Kochbuch» (تجريبي)</string>
+    <string name="mk_section">«Mein Kochbuch»</string>
     <string name="connect_current">الحالي: على هذا الهاتف فقط</string>
     <string name="update_check">البحث عن تحديث</string>
     <string name="update_title">التحديث</string>
@@ -126,6 +126,12 @@
     <string name="folder_icon_snacks">وجبات خفيفة</string>
     <string name="folder_icon_dips">تغميسات</string>
     <string name="wizard_step_prep_details">تفاصيل التحضير</string>
+    <string name="review_servings_unit">وحدة الحصة</string>
+    <string name="web_tags_setting">السؤال عن الوسوم عند الاستيراد من الويب</string>
+    <string name="web_tags_setting_hint">عند الإيقاف: لا تُنقل أي وسوم</string>
+    <string name="import_tags_title">نقل الوسوم</string>
+    <string name="other_apps_title">الاستيراد من تطبيقات أخرى</string>
+    <string name="other_apps_subtitle">وصفات من «Mein Kochbuch»</string>
     <string name="whats_new_text">• عرض الوصفة: حقل الحصص أصغر\n• تُقرأ عناوين openCook الأصلي («العجين:») كعناوين فرعية\n• محرر الوصفات: حقول أصغر، والوسوم في الصفحة الأولى\n• رموز مجلدات جديدة: وجبات خفيفة، تغميسات\n• عام: للمزامنة صفحة خاصة\n• رموز مجلدات جديدة: أطباق جانبية، صلصات، عجين\n• أزرار حذف الوصفات والمجلدات بلون التمييز\n• اسمي على GitHub أصبح ematlabs\n• نُقل «الاتصال بخادم» إلى المزيد > عام\n• تنزيل التحديث أُعيد بناؤه: يستمر في الخلفية ويُكمل بعد الانقطاع\n• فئة جديدة: عجين\n• للمجلدات والوصفات طريقة عرض خاصة لكل منهما\n• كل الألوان تتبع لون التمييز\n• لون التمييز يلوّن الخلفيات أيضًا\n• «مطبوخ / غير مطبوخ» للوصفات المحددة أصبح ضمن القلم\n• اختر لون التمييز (المظهر)\n• وضع علامة مطبوخ أو غير مطبوخ على مجلدات كاملة (القلم)\n• شاشة البدء تتكيف مع الوضع الداكن\n• سطر التحديث يعرض آخر تحقق\n• شعار جديد للتطبيق\n• عند الاستيراد من الويب يُطلب اختيار المجموعة\n• يستمر تنزيل التحديث في الخلفية\n• المزامنة فقط بين الإصدارات المتوافقة\n• الإبلاغ عن الأخطاء ضمن المزيد\n• موقعان ألمانيان جديدان في الاستكشاف: Backen mit Christina و motioncooking\n• «جديد» للوصفات التي لم تطبخها بعد (بدل شريط «مطبوخ»)\n• وضع علامة مطبوخ أو غير مطبوخ على عدة وصفات\n• «المنزل» أصبح «عام» ضمن المزيد\n• هذه القائمة بعد التحديث، ويمكن إيقافها\n• رمز مجلد جديد: بسكويت مقضوم</string>
     <string name="import_collection_title">في أي مجموعة تريد الحفظ؟</string>
     <string name="import_collection_none">بدون مجموعة</string>

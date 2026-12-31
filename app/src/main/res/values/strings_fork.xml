@@ -83,7 +83,7 @@
     <string name="folder_icon_coffee">Coffee</string>
     <string name="folder_icon_star">Star</string>
     <string name="folder_icon_heart">Heart</string>
-    <string name="mk_section">“Mein Kochbuch” (experimental)</string>
+    <string name="mk_section">“Mein Kochbuch”</string>
     <string name="connect_current">Currently: only on this phone</string>
     <string name="update_check">Check for update</string>
     <string name="update_title">Update</string>
@@ -122,6 +122,12 @@
     <string name="folder_icon_snacks">Snacks</string>
     <string name="folder_icon_dips">Dips</string>
     <string name="wizard_step_prep_details">Preparation details</string>
+    <string name="review_servings_unit">Portion unit</string>
+    <string name="web_tags_setting">Ask for tags on web import</string>
+    <string name="web_tags_setting_hint">Off: web imports take over no tags</string>
+    <string name="import_tags_title">Take over tags</string>
+    <string name="other_apps_title">Import from other apps</string>
+    <string name="other_apps_subtitle">Recipes from “Mein Kochbuch”</string>
     <string name="whats_new_text">• Recipe view: compact portions field\n• Headings from the original openCook (\"Dough:\") are read as subheadings\n• Recipe editor: more compact fields, tags on the first page\n• New folder symbols: snacks, dips\n• General: sync has its own page\n• New folder symbols: side dishes, sauces, dough\n• Delete buttons for recipes and folders use the accent colour\n• My GitHub name is now ematlabs\n• \"Connect to a server\" moved to More > General\n• Update download rebuilt: keeps running in the background and continues after interruptions\n• New category: Dough\n• Folders and recipes have their own tile size / list view\n• All colours follow the accent colour\n• The accent colour now tints the backgrounds too\n• Cooked / not cooked for marked recipes is under the pencil\n• Pick your own accent colour (Appearance)\n• Mark whole folders as cooked or not cooked (pencil)\n• Splash screen adapts to dark mode\n• Update row shows the last check\n• New app logo\n• Importing from the web asks for the collection\n• Update download continues in the background\n• Phones only sync with a matching app version\n• Report bugs under More\n• Recipe sites added under Discover (German): Backen mit Christina, motioncooking\n• \"NEW\" marks recipes you have never cooked (replaces the \"Cooked\" banner)\n• Mark several selected recipes as cooked or not cooked\n• \"Household\" is now \"General\" under More\n• This list after updates, can be switched off\n• New folder symbol: bitten cookie</string>
     <string name="import_collection_title">Save to which collection?</string>
     <string name="import_collection_none">No collection</string>

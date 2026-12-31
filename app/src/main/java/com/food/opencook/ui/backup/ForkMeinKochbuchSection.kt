@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.FolderZip
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -33,7 +32,7 @@ import com.food.opencook.ui.settings.SettingsIntro
 import com.food.opencook.ui.settings.SettingsRow
 import com.food.opencook.ui.theme.Spacing
 
-/** Backup & restore: the experimental imports from the app "Mein Kochbuch". */
+/** Import from other apps: the app "Mein Kochbuch". */
 @Composable
 internal fun ForkMeinKochbuchSection() {
     // Tied to the activity, so a running import carries on when the page is left.
@@ -53,7 +52,6 @@ internal fun ForkMeinKochbuchSection() {
         onDispose { view.keepScreenOn = false }
     }
 
-    HorizontalDivider()
     SectionHeader(
         stringResource(R.string.mk_section),
         modifier = Modifier.padding(horizontal = Spacing.screen, vertical = Spacing.sm),

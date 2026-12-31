@@ -72,7 +72,7 @@
     <string name="folder_icon_coffee">Café</string>
     <string name="folder_icon_star">Étoile</string>
     <string name="folder_icon_heart">Cœur</string>
-    <string name="mk_section">« Mein Kochbuch » (expérimental)</string>
+    <string name="mk_section">« Mein Kochbuch »</string>
     <string name="connect_current">Actuellement : sur ce téléphone uniquement</string>
     <string name="update_check">Rechercher une mise à jour</string>
     <string name="update_title">Mise à jour</string>
@@ -122,6 +122,12 @@
     <string name="folder_icon_snacks">En-cas</string>
     <string name="folder_icon_dips">Trempettes</string>
     <string name="wizard_step_prep_details">Détails de préparation</string>
+    <string name="review_servings_unit">Unité de portion</string>
+    <string name="web_tags_setting">Demander les tags lors d’un import web</string>
+    <string name="web_tags_setting_hint">Désactivé : aucun tag n’est repris</string>
+    <string name="import_tags_title">Reprendre des tags</string>
+    <string name="other_apps_title">Importer d’autres applis</string>
+    <string name="other_apps_subtitle">Recettes de « Mein Kochbuch »</string>
     <string name="whats_new_text">• Vue de la recette : champ des portions plus compact\n• Les titres de l\'openCook d\'origine (« Pâte : ») sont lus comme sous-titres\n• Éditeur de recettes : champs plus compacts, tags sur la première page\n• Nouveaux symboles de dossier : en-cas, trempettes\n• Général : la synchronisation a sa propre page\n• Nouveaux symboles de dossier : accompagnements, sauces, pâte\n• Les boutons de suppression (recettes, dossiers) suivent la couleur d’accent\n• Mon nom GitHub est désormais ematlabs\n• « Se connecter à un serveur » se trouve sous Plus > Général\n• Téléchargement des mises à jour refait : continue en arrière-plan et reprend après une coupure\n• Nouvelle catégorie : Pâte\n• Dossiers et recettes ont chacun leur affichage\n• Toutes les couleurs suivent la couleur d’accent\n• La couleur d’accent teinte aussi les arrière-plans\n• Cuisiné / non cuisiné pour les recettes sélectionnées : sous le crayon\n• Choisissez la couleur d’accent (Apparence)\n• Marquer des dossiers comme cuisinés ou non (crayon)\n• L’écran de démarrage suit le mode sombre\n• La ligne de mise à jour indique la dernière vérification\n• Nouveau logo\n• L’import web demande la collection\n• Le téléchargement des mises à jour continue en arrière-plan\n• Synchronisation seulement entre versions compatibles\n• Signaler un bug sous Plus\n• Nouveaux sites allemands dans Découvrir : Backen mit Christina, motioncooking\n• « NOUVEAU » indique les recettes jamais cuisinées (remplace la bannière « Cuisiné »)\n• Marquer plusieurs recettes comme cuisinées ou non\n• « Foyer » devient « Général » sous Plus\n• Cette liste après les mises à jour, désactivable\n• Nouveau symbole de dossier : biscuit croqué</string>
     <string name="import_collection_title">Enregistrer dans quelle collection ?</string>
     <string name="import_collection_none">Aucune collection</string>

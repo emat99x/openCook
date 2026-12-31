@@ -18,6 +18,13 @@
 
 package com.food.opencook.ui.backup
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.material.icons.outlined.MoveToInbox
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import com.food.opencook.ui.settings.SettingsRow
+import com.food.opencook.ui.settings.SettingsSubScreen
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
@@ -92,6 +99,16 @@ fun BackupScreen(
     ) { uri -> if (uri != null) viewModel.setAutoFolder(uri) }
 
     val busy = state is BackupState.Running
+
+    // openCook fork: imports from other apps sit one level deeper.
+    var otherApps by rememberSaveable { mutableStateOf(false) }
+    if (otherApps) {
+        BackHandler { otherApps = false }
+        SettingsSubScreen(stringResource(R.string.other_apps_title), onBack = { otherApps = false }) {
+            ForkMeinKochbuchSection()
+        }
+        return
+    }
 
     pending?.let { p ->
         val counts = p.manifest.counts
@@ -246,7 +263,14 @@ fun BackupScreen(
                     )
                 }
             }
-            ForkMeinKochbuchSection()
+            HorizontalDivider()
+            SettingsRow(
+                icon = Icons.Outlined.MoveToInbox,
+                title = stringResource(R.string.other_apps_title),
+                subtitle = stringResource(R.string.other_apps_subtitle),
+                onClick = { otherApps = true },
+                showChevron = true,
+            )
         }
     }
 }

@@ -478,11 +478,13 @@ private fun ServingsStepper(
         CompactTextField(
             value = unit ?: defaultUnit,
             onValueChange = { if (it.length <= ServingsUnit.MAX_LENGTH) onUnitChange(it) },
-            placeholder = { Text(defaultUnit) },
+            label = { Text(stringResource(R.string.review_servings_unit)) },
+            hint = defaultUnit,
             singleLine = true,
             modifier = Modifier.weight(1f),
         )
-        FilledTonalIconButton(onClick = { if (value > 1) onChange(Portions.format(value - 1)) }) {
+        // The labelled field keeps room above its frame; the others do the same to stay in line.
+        FilledTonalIconButton(onClick = { if (value > 1) onChange(Portions.format(value - 1)) }, modifier = Modifier.padding(top = 7.dp)) {
             Text("−", style = MaterialTheme.typography.titleLarge)
         }
         CompactTextField(
@@ -492,9 +494,9 @@ private fun ServingsStepper(
             singleLine = true,
             textStyle = MaterialTheme.typography.titleMedium.copy(textAlign = androidx.compose.ui.text.style.TextAlign.Center),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-            modifier = Modifier.width(80.dp),
+            modifier = Modifier.padding(top = 7.dp).width(80.dp),
         )
-        FilledTonalIconButton(onClick = { onChange(Portions.format(value + 1)) }) {
+        FilledTonalIconButton(onClick = { onChange(Portions.format(value + 1)) }, modifier = Modifier.padding(top = 7.dp)) {
             Text("+", style = MaterialTheme.typography.titleLarge)
         }
     }
@@ -829,12 +831,8 @@ private fun TimeStepper(
 ) {
     val currentMinutes = parseHumanMinutes(humanValue)
     Text(label, style = MaterialTheme.typography.titleSmall)
-    Text(
-        humanMinutes(currentMinutes),
-        style = MaterialTheme.typography.titleMedium,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(vertical = Spacing.xs),
-    )
+    // openCook fork: no extra line with the value — fields and chips show it, as for the temperature.
+    Spacer(Modifier.height(Spacing.xs))
     HoursMinutesFields(currentMinutes) { onChange(formatHumanMinutes(it)) }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         TIME_PRESETS.forEach { mins ->

@@ -83,7 +83,7 @@
     <string name="folder_icon_coffee">Kaffee</string>
     <string name="folder_icon_star">Stern</string>
     <string name="folder_icon_heart">Herz</string>
-    <string name="mk_section">„Mein Kochbuch“ (experimentell)</string>
+    <string name="mk_section">„Mein Kochbuch“</string>
     <string name="connect_current">Aktuell: nur auf diesem Handy</string>
     <string name="update_check">Nach Update suchen</string>
     <string name="update_title">Update</string>
@@ -122,6 +122,12 @@
     <string name="folder_icon_snacks">Snacks</string>
     <string name="folder_icon_dips">Dips</string>
     <string name="wizard_step_prep_details">Zubereitungsdetails</string>
+    <string name="review_servings_unit">Portionseinheit</string>
+    <string name="web_tags_setting">Beim Web-Import nach Tags fragen</string>
+    <string name="web_tags_setting_hint">Aus: Web-Importe übernehmen keine Tags</string>
+    <string name="import_tags_title">Tags übernehmen</string>
+    <string name="other_apps_title">Import aus anderen Apps</string>
+    <string name="other_apps_subtitle">Rezepte aus „Mein Kochbuch“</string>
     <string name="whats_new_text">• Rezeptansicht: kompakteres Portionenfeld\n• Überschriften aus dem Original-openCook („Teig:“) werden als Unterüberschriften gelesen\n• Rezepteditor: kompaktere Felder, Tags auf der ersten Seite\n• Neue Ordnersymbole: Snacks, Dips\n• Allgemein: Synchronisierung hat eine eigene Seite\n• Neue Ordnersymbole: Beilagen, Saucen, Teig\n• Löschen-Knöpfe für Rezepte und Ordner in der Akzentfarbe\n• Mein GitHub-Name ist jetzt ematlabs\n• „Mit Server verbinden“ liegt jetzt unter Mehr > Allgemein\n• Update-Download neu: läuft im Hintergrund weiter und setzt nach Unterbrechungen fort\n• Neue Kategorie: Teig\n• Ordner und Rezepte haben eine eigene Kachelgröße / Liste\n• Alle Farben folgen der Akzentfarbe\n• Die Akzentfarbe färbt jetzt auch die Hintergründe\n• Gekocht / Nicht gekocht für markierte Rezepte liegt unter dem Stift\n• Eigene Akzentfarbe wählen (Darstellung)\n• Ganze Ordner als gekocht oder nicht gekocht markieren (Stift)\n• Startbildschirm passt sich dem Dunkelmodus an\n• Update-Zeile zeigt die letzte Suche\n• Neues App-Logo\n• Beim Import aus dem Netz wird nach der Sammlung gefragt\n• Update-Download läuft im Hintergrund weiter\n• Handys synchronisieren nur bei passender App-Version\n• Fehler melden unter Mehr\n• Neu unter Entdecken: Backen mit Christina und motioncooking\n• „NEU“ zeigt Rezepte, die du noch nie gekocht hast (statt des Banners „Gekocht“)\n• Mehrere markierte Rezepte als gekocht oder nicht gekocht markieren\n• „Haushalt“ heißt unter Mehr jetzt „Allgemein“\n• Diese Liste nach Updates, abschaltbar\n• Neues Ordnersymbol: angebissener Keks</string>
     <string name="import_collection_title">In welche Sammlung speichern?</string>
     <string name="import_collection_none">Keine Sammlung</string>

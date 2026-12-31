@@ -4,6 +4,13 @@
 
 package com.food.opencook.ui.recipeimport
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import com.food.opencook.ui.theme.Spacing
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -27,17 +34,25 @@ import com.food.opencook.R
 import kotlinx.coroutines.CompletableDeferred
 
 /** [collection] null means "no collection". */
-data class CollectionChoice(val collection: String?)
+data class CollectionChoice(val collection: String?, val tags: List<String> = emptyList())
 
-class CollectionRequest(val recipeName: String, val options: List<String>, val suggested: String?) {
+class CollectionRequest(
+    val recipeName: String,
+    val options: List<String>,
+    val suggested: String?,
+    /** The page's tags on offer; none is taken unless picked. */
+    val tags: List<String> = emptyList(),
+) {
     val answer = CompletableDeferred<CollectionChoice?>()
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ForkCollectionDialog(viewModel: ImportViewModel) {
     val pending by viewModel.collectionRequest.collectAsStateWithLifecycle()
     val request = pending ?: return
     var selected by remember(request) { mutableStateOf(request.suggested) }
+    var tags by remember(request) { mutableStateOf(emptySet<String>()) }
 
     AlertDialog(
         onDismissRequest = { request.answer.complete(null) },
@@ -55,10 +70,26 @@ fun ForkCollectionDialog(viewModel: ImportViewModel) {
                         Text(option ?: stringResource(R.string.import_collection_none))
                     }
                 }
+                if (request.tags.isNotEmpty()) {
+                    Text(
+                        stringResource(R.string.import_tags_title),
+                        style = MaterialTheme.typography.titleSmall,
+                        modifier = Modifier.padding(top = Spacing.md),
+                    )
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                        request.tags.forEach { tag ->
+                            FilterChip(
+                                selected = tag in tags,
+                                onClick = { tags = if (tag in tags) tags - tag else tags + tag },
+                                label = { Text(tag) },
+                            )
+                        }
+                    }
+                }
             }
         },
         confirmButton = {
-            TextButton(onClick = { request.answer.complete(CollectionChoice(selected)) }) {
+            TextButton(onClick = { request.answer.complete(CollectionChoice(selected, request.tags.filter { it in tags })) }) {
                 Text(stringResource(R.string.import_collection_save))
             }
         },

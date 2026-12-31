@@ -176,6 +176,7 @@ fun HouseholdSettingsScreen(
             onClick = { viewModel.setAutoPlan(!autoPlan) },
             trailing = { Switch(checked = autoPlan, onCheckedChange = viewModel::setAutoPlan) },
         )
+        ForkWebTagRow()
         ForkWhatsNewRow()
         if (joined) {
             SettingsRow(

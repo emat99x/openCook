@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.recipeimport
 
+import com.food.opencook.ui.settings.WebTagSetting
 import kotlinx.coroutines.flow.first
 import com.food.opencook.data.recipeimport.WebRecipeFields
 import android.content.Context
@@ -156,10 +157,10 @@ class ImportViewModel @Inject constructor(
     /** openCook fork: a web import waiting for its collection. */
     val collectionRequest: StateFlow<CollectionRequest?> = _collectionRequest.asStateFlow()
 
-    private suspend fun askCollection(name: String, suggested: String?): CollectionChoice? {
+    private suspend fun askCollection(name: String, suggested: String?, tags: List<String>): CollectionChoice? {
         val options = (listOfNotNull(suggested) + repository.observeCookbooks().first())
             .filter { it.isNotBlank() }.distinct()
-        val request = CollectionRequest(name, options, suggested)
+        val request = CollectionRequest(name, options, suggested, tags)
         _collectionRequest.value = request
         return try {
             request.answer.await()
@@ -183,10 +184,13 @@ class ImportViewModel @Inject constructor(
         // real cookbook via schema.org isPartOf — that always wins.
         val cookbook = parsed.dto.cookbook?.takeIf { it.isNotBlank() }
             ?: SourceCookbook.fromUrl(pageUrl)
-        // openCook fork: ask where to file it; cancelling saves nothing.
-        val choice = askCollection(parsed.dto.name.orEmpty(), cookbook) ?: return ShareImportState.Idle
+        // openCook fork: ask where to file it and which tags to keep; cancelling saves nothing.
         val dto = WebRecipeFields.fill(parsed.dto)
-        val imp = parsed.copy(dto = dto.copy(cookbook = choice.collection, url = dto.url ?: pageUrl))
+        val offered = if (WebTagSetting.ask(context)) dto.openCookTags.filter { it.isNotBlank() }.distinct() else emptyList()
+        val choice = askCollection(dto.name.orEmpty(), cookbook, offered) ?: return ShareImportState.Idle
+        val imp = parsed.copy(
+            dto = dto.copy(cookbook = choice.collection, url = dto.url ?: pageUrl, openCookTags = choice.tags),
+        )
         val info = saveOne(imp, System.currentTimeMillis())
         return when (info.result) {
             SaveResult.Saved -> ShareImportState.Saved(info.name, info.recipeId)
