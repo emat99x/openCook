@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.review
 
+import com.food.opencook.data.remote.mapper.ForkHeadings
 import com.food.opencook.util.Portions
 import com.food.opencook.util.portions
 import android.content.Context
@@ -311,9 +312,12 @@ class ReviewViewModel @Inject constructor(
      * pasted into, the rest follow it.
      */
     fun pasteIngredients(index: Int, at: Int, text: String) {
-        val parsed = PastedList.ingredientLines(text).map { line ->
-            val dto = IngredientLineParser.parse(line)
-            EditableIngredient(null, Numbers.formatQuantity(dto.quantity).orEmpty(), dto.unit.orEmpty(), dto.name)
+        val dtos = PastedList.ingredientLines(text).map { IngredientLineParser.parse(it) }
+        // openCook fork: "Dough:" lines, as the original shares them, become subheading rows.
+        val headings = ForkHeadings.titles(dtos) { ForkHeadings.title(it.quantity, it.unit, it.name) }
+        val parsed = dtos.mapIndexed { i, dto ->
+            headings[i]?.let { EditableIngredient(null, "", "", it, isHeading = true) }
+                ?: EditableIngredient(null, Numbers.formatQuantity(dto.quantity).orEmpty(), dto.unit.orEmpty(), dto.name)
         }
         if (parsed.size < 2) {
             // A single line after all (e.g. "Salz\n"): just its text, as if typed.
@@ -325,7 +329,7 @@ class ReviewViewModel @Inject constructor(
             }
             return
         }
-        splitInto(index, steps = false, count = parsed.size) { r ->
+        splitInto(index, steps = false, count = parsed.count { !it.isHeading }) { r ->
             val rows = r.ingredients.toMutableList()
             val target = rows.getOrNull(at) ?: return@splitInto r
             rows[at] = parsed.first().copy(id = target.id, rowKey = target.rowKey)

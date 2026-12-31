@@ -17,6 +17,9 @@ into `strings_fork.xml`; touch upstream files only where a call or a field has t
   `ingredients.section`, 10→11 `servingsExact`, `ovenTemperature`, `ovenMode`). If upstream adds
   its own version 9 or later, keep the fork's steps as they are (installed apps have them) and
   renumber the upstream migration to 12 or later. This applies even if Git reports no conflict.
+- **Ingredient headings.** The original's colon lines ("Dough:", commit da15a33) are only read
+  (`ForkHeadings.kt`); the fork keeps its own `ingredients.section`. Do not take over the
+  original's way of storing them.
 - **Sync and backup fields** `servingsUnit`, `section`, `servingsExact` and the oven fields, if upstream changes the formats.
 - **Removed on purpose:** the dev launcher icon in `app/src/debug/res`, the recipe language
   row in the household settings (now under Appearance).

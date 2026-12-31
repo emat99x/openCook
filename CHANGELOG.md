@@ -4,6 +4,14 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [ematlabs/openCook](https://github.com/ematlabs/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
+## 0.5.3.1-dev(11) – 2026-12-31
+
+### Added
+- Ingredient headings written the original's way (a line without amount ending in a colon, e.g.
+  "For the dough:") are read as subheadings when a recipe is imported or a list is pasted into the
+  editor. The fork's own subheadings are stored and exported as before. Recipes already in the
+  app are not changed.
+
 ## 0.5.3.1-dev(10) – 2026-12-31
 
 ### Changed

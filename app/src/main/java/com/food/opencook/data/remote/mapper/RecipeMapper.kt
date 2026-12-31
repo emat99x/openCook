@@ -60,11 +60,23 @@ fun RecipeDto.toMappedRecipe(
 ): MappedRecipe {
     val recipeId = identifier?.takeIf { it.isNotBlank() } ?: idFactory()
 
-    val drafts = if (openCookIngredients.isNotEmpty()) {
+    val lines = if (openCookIngredients.isNotEmpty()) {
         openCookIngredients.map { IngredientDraft(it.quantity, it.unit, it.name, it.openCookId, it.openCookSection) }
     } else {
         // Fallback: flattened "recipeIngredient" strings have no structure.
         recipeIngredient.map { IngredientDraft(null, null, it, null) }
+    }
+    // openCook fork: heading lines of the original ("Dough:") become subheadings.
+    val headings = ForkHeadings.titles(lines) { ForkHeadings.title(it.quantity, it.unit, it.name) }
+    var heading: String? = null
+    val drafts = lines.mapIndexedNotNull { i, line ->
+        val title = headings[i]
+        if (title != null) {
+            heading = title
+            null
+        } else {
+            line.copy(section = line.section?.takeIf { it.isNotBlank() } ?: heading)
+        }
     }
     val ingredients = (if (mergeDuplicateIngredients) dedupeIngredients(drafts) else drafts).mapIndexed { index, draft ->
         IngredientEntity(
