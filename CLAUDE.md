@@ -49,6 +49,11 @@ Recipes move between phones and app versions (sync, shared files, backups, web p
 - A push creates the pre-release `<release>-dev(<n>)`; `n` starts at 1 after each release.
 - A normal release only when the maintainer asks (`[release]` in the commit message).
 - Text-only commits carry `[skip ci]`.
+- **After every pre-release** the maintainer asks for:
+  1. read the issues of the original (oliexdev/openCook) and of this fork, record the reported
+     bugs (bugs only, no feature requests) in `docs/BUGS.md` and list them in the answer;
+  2. give the maintainer a list of what to check by hand on the phone.
+  Say which issues could not be read.
 - Releases cannot be edited or deleted. The signing key is the secret `DEBUG_KEYSTORE_BASE64`.
 - For each release rewrite `whats_new_text` in every `strings_fork.xml`.
 - The APK is about 98 MB: give the download link.
