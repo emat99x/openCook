@@ -17,6 +17,17 @@
  */
 package com.food.opencook
 
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.isNotEnabled
+import androidx.compose.ui.test.isEnabled
+import androidx.compose.ui.test.isOn
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.performTouchInput
 import android.app.Application
 import android.app.LocaleManager
 import android.content.Context
@@ -38,11 +49,32 @@ import android.view.KeyEvent
 import android.view.WindowInsets
 import androidx.annotation.StringRes
 import androidx.compose.ui.test.filter
+import com.food.opencook.ui.recipeimport.ImportViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.geometry.Offset
+import org.junit.Assert.assertTrue
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isToggleable
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
+import com.food.opencook.data.backup.RecipeDtoEncoder
+import com.food.opencook.data.recipeimport.RecipeImportParser
+import com.food.opencook.data.remote.dto.RecipeDto
+import com.food.opencook.data.remote.mapper.toMappedRecipe
+import com.food.opencook.util.ShoppingContributions
+import kotlinx.serialization.json.Json
+import org.junit.Assert.assertEquals
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
@@ -163,6 +195,111 @@ class StoreScreenshotTest {
     }
 
     @Test
+    fun guiWalk() {
+        val report = StringBuilder()
+        var failed = 0
+        fun note(line: String) {
+            report.appendLine(line); android.util.Log.i("GUIWALK", line)
+            File(context.getExternalFilesDir(null), "checks.txt").writeText(report.toString())
+            println(line)
+        }
+        fun check(name: String, block: () -> Unit) {
+            runCatching(block).onSuccess { note("PASS $name") }
+                .onFailure { failed++; note("FAIL $name: ${it.message?.take(500)}") }
+        }
+        fun icon(id: Int) = compose.onAllNodesWithContentDescription(string(id)).onFirst()
+        fun back() { icon(R.string.back).performClick(); settle() }
+        fun exists(text: String) { compose.onAllNodesWithText(text).onFirst().assertExists() }
+        fun gone(text: String) { compose.onAllNodesWithText(text).assertCountEquals(0) }
+        fun compact(node: SemanticsNodeInteraction) {
+            val r = node.getUnclippedBoundsInRoot()
+            assertTrue("field height ${r.bottom - r.top}", (r.bottom - r.top).value <= 46f)
+        }
+        fun round(node: SemanticsNodeInteraction) {
+            val r = node.getUnclippedBoundsInRoot()
+            assertTrue("button ${r.right - r.left} x ${r.bottom - r.top}", kotlin.math.abs((r.right - r.left).value - (r.bottom - r.top).value) < 1f)
+        }
+        fun step(sign: String) = compose.onAllNodes(hasText(sign) and hasClickAction()).onFirst()
+        fun relaunch() {
+            scenario.close()
+            scenario = ActivityScenario.launch(Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            Thread.sleep(2500); settle()
+        }
+
+        localeManager().applicationLocales = LocaleList.forLanguageTags("de")
+        Thread.sleep(2000)
+        runBlocking { settings.setCollectionFolders(false); settings.setRecipeLayout("COMPACT"); settings.setDynamicColor(false) }
+        nightMode(false)
+
+        check("update message") {
+            context.getSharedPreferences("fork_whats_new", Context.MODE_PRIVATE).edit().putString("seen", "old").commit()
+            relaunch()
+            exists(string(R.string.whats_new_title, "0.5.4")); exists("dev(1)")
+            click(string(R.string.backup_ok)); gone("dev(1)")
+        }
+        open(R.string.nav_more)
+        check("persons buttons") {
+            click(string(R.string.settings_general))
+            val before = runBlocking { settings.householdSize.first() }
+            round(step("+")); step("+").performClick(); settle(); Thread.sleep(500)
+            assertEquals(before + 1, runBlocking { settings.householdSize.first() })
+            step("−").performClick(); settle(); Thread.sleep(500)
+            assertEquals(before, runBlocking { settings.householdSize.first() })
+        }
+        check("planned meals: last one locked, OK closes") {
+            click(string(R.string.household_planned_meals))
+            val on = isToggleable() and isOn() and isEnabled() and hasAnyAncestor(isDialog())
+            repeat(6) {
+                if (compose.onAllNodes(on).fetchSemanticsNodes().isNotEmpty()) { compose.onAllNodes(on).onFirst().performClick(); settle(); Thread.sleep(300) }
+            }
+            compose.onAllNodes(isToggleable() and isOn() and isNotEnabled()).assertCountEquals(1)
+            click(string(R.string.action_ok)); gone(string(R.string.household_planned_meals_hint))
+        }
+        pressBack()
+        check("appearance dialogs") {
+            open(R.string.nav_more); click(string(R.string.settings_appearance_section))
+            click(string(R.string.settings_font_size)); click(string(R.string.action_ok)); gone(string(R.string.action_ok))
+            click(string(R.string.settings_theme)); click(string(R.string.processing_cancel)); gone(string(R.string.processing_cancel))
+            exists(string(R.string.settings_dynamic_color))
+            back()
+        }
+        relaunch()
+        open(R.string.nav_recipes); Thread.sleep(1500)
+        check("search field") {
+            val field = compose.onAllNodes(hasSetTextAction()).onFirst()
+            compact(field)
+            field.performTextReplacement("Prawn"); settle(); Thread.sleep(800)
+            exists("Prawn Risotto"); gone("Banana Bread")
+            icon(R.string.search_clear).performClick(); settle(); Thread.sleep(800)
+            icon(R.string.recipes_filter).performClick(); settle(); pressBack()
+        }
+        check("recipe view portions") {
+            click("Prawn Risotto")
+            step("+").performScrollTo(); round(step("+"))
+            val field = compose.onAllNodes(hasSetTextAction()).onFirst()
+            compact(field)
+            fun value() = field.fetchSemanticsNode().config[SemanticsProperties.EditableText].text
+            val before = value()
+            step("+").performClick(); settle(); assertTrue(value() != before)
+            step("−").performClick(); settle(); assertEquals(before, value())
+        }
+        check("delete dialog cancel") {
+            icon(R.string.recipe_delete).performClick(); settle()
+            exists(string(R.string.recipe_delete_confirm_title))
+            click(string(R.string.processing_cancel)); gone(string(R.string.recipe_delete_confirm_title))
+        }
+        check("editor headings and steppers") {
+            icon(R.string.recipe_edit).performClick(); settle()
+            exists(string(R.string.review_category)); exists(string(R.string.recipe_mealtypes_label))
+            step("+").performScrollTo(); round(step("+")); step("+").performClick(); settle(); step("−").performClick(); settle()
+            repeat(4) { click(string(R.string.wizard_next)); Thread.sleep(800) }
+            exists(string(R.string.review_ingredients))
+        }
+        note("failed: $failed")
+        assertEquals(report.toString(), 0, failed)
+    }
+
+    @Test
     fun captureStoreScreenshots() {
         // Dark theme throughout; the recipe detail shows the light one.
         open(R.string.nav_recipes)
@@ -187,6 +324,8 @@ class StoreScreenshotTest {
     }
 
     // --- Navigation --------------------------------------------------------------------------
+
+    private fun string(@StringRes id: Int, arg: String): String = string(id).replace("%1\$s", arg).replace("%s", arg)
 
     private fun string(@StringRes id: Int): String {
         var text = ""
