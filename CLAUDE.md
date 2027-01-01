@@ -24,6 +24,9 @@ GitHub steps yourself.
   screenshots) is the original project's. Change it only when an update from the original source is
   merged into this fork. The fork's own part above it must stay complete then, and all features
   of the fork must keep working.
+- **Save intermediate work.** Commit and push every finished item to its own working branch, so
+  nothing is lost when a session is interrupted. Such a push publishes nothing.
+- **Screenshots only when the maintainer explicitly asks for them.** Tests run without them.
 - Document every change in `CHANGELOG.md`. Documentation and naming are in English.
 - Keep upstream updates easy to merge: new code in new files, new texts in `strings_fork.xml`
   (`values`, `-de`, `-fr`, `-es`, `-ar`). See `FORK.md`.
@@ -60,4 +63,4 @@ Recipes move between phones and app versions (sync, shared files, backups, web p
 - For each release rewrite `whats_new_text` in every `strings_fork.xml`.
 - The APK is about 98 MB: give the download link.
 - To try something without publishing, use a temporary branch with its own workflow that
-  builds, tests and takes emulator screenshots; keep that workflow out of `main`.
+  builds and tests (with emulator screenshots only when asked for); keep that workflow out of `main`.
