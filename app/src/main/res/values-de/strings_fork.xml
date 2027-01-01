@@ -150,4 +150,8 @@
     <string name="folders_not_cooked_hint">Entfernt bei diesen Rezepten das Datum, an dem sie zuletzt gekocht wurden.</string>
     <string name="folders_not_cooked">Nicht gekocht</string>
     <string name="cat_dough">Teig</string>
+    <string name="link_recipe">Rezept verlinken</string>
+    <string name="link_recipe_none">Kein passendes Rezept</string>
+    <string name="link_recipe_linked">Verlinktes Rezept: %1$s</string>
+    <string name="link_recipe_missing">Das verlinkte Rezept fehlt</string>
 </resources>

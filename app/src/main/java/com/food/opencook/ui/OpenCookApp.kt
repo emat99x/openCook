@@ -560,6 +560,7 @@ private fun AppNavHost(
             arguments = listOf(
                 navArgument(Routes.ARG_RECIPE_ID) { type = NavType.StringType },
                 navArgument(Routes.ARG_PLAN_ENTRY) { type = NavType.StringType; defaultValue = "" },
+                navArgument(Routes.ARG_SERVINGS) { type = NavType.StringType; defaultValue = "" },
             ),
         ) { entry ->
             val recipeId = entry.arguments?.getString(Routes.ARG_RECIPE_ID).orEmpty()
@@ -567,6 +568,7 @@ private fun AppNavHost(
                 recipeId = recipeId,
                 onBack = { navController.popBackStack() },
                 onEdit = { navController.navigate(Routes.edit(recipeId)) },
+                onOpenRecipe = { id, servings -> navController.navigate(Routes.recipeDetail(id, servings = servings)) },
             )
         }
     }

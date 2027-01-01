@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.mealplan
 
+import com.food.opencook.data.export.withSubRecipes
 import com.food.opencook.util.portions
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -291,7 +292,8 @@ class MealPlanViewModel @Inject constructor(
         viewModelScope.launch {
             val recipe = recipeRepository.getRecipeOnce(planned.recipeId) ?: return@launch
             val scale = Numbers.scaleFor(recipe.recipe.portions, settingsRepository.householdSizeOnce().toDouble())
-            lastShoppingAdd = shoppingRepository.addFromRecipe(recipe, sourceDate = date, scale = scale)
+            lastShoppingAdd = shoppingRepository.addFromRecipe(
+                withSubRecipes(recipe, recipeRepository.getAllRecipesOnce(), scale), sourceDate = date)
             // No undo when nothing changed — the call is idempotent per (recipe, day), so a
             // second swipe adds nothing and there is correspondingly nothing to take back.
             onDone(lastShoppingAdd != null)
@@ -651,7 +653,8 @@ class MealPlanViewModel @Inject constructor(
                 .forEach { entry ->
                     recipeRepository.getRecipeOnce(entry.recipeId)?.let { recipe ->
                         val scale = Numbers.scaleFor(recipe.recipe.portions, householdSize.toDouble())
-                        shoppingRepository.addFromRecipe(recipe, sourceDate = entry.date, scale = scale)
+                        shoppingRepository.addFromRecipe(
+                            withSubRecipes(recipe, recipeRepository.getAllRecipesOnce(), scale), sourceDate = entry.date)
                     }
                 }
             onDone()

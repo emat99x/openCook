@@ -138,6 +138,8 @@ data class EditableIngredient(
     val rowKey: Long = nextRowKey(),
     /** A subheading row: [name] is its title; the rows below it belong to it. */
     val isHeading: Boolean = false,
+    /** The recipe this line stands for; its unit is that recipe's portion unit. */
+    val linkedRecipeId: String? = null,
 )
 
 /**
@@ -276,6 +278,29 @@ class ReviewViewModel @Inject constructor(
 
     fun addIngredient(index: Int) = updateRecipe(index) {
         it.copy(ingredients = it.ingredients + EditableIngredient(id = null, quantity = "", unit = "", name = ""))
+    }
+
+    /** All recipes, for linking one as an ingredient. */
+    val allRecipes: StateFlow<List<RecipeWithDetails>> =
+        repository.observeRecipes().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    /** Adds [recipe] as an ingredient, with its own portions as the amount. */
+    fun linkRecipe(index: Int, recipe: RecipeWithDetails) {
+        val portions = recipe.recipe.portions?.takeIf { it > 0 }
+        val unit = if (portions == null) "×"
+        else ServingsUnit.custom(recipe.recipe.servingsUnit) ?: context.getString(R.string.review_servings)
+        val line = EditableIngredient(
+            id = null,
+            quantity = Numbers.formatQuantity(portions ?: 1.0).orEmpty(),
+            unit = unit,
+            name = recipe.recipe.name.orEmpty(),
+            linkedRecipeId = recipe.recipe.id,
+        )
+        updateRecipe(index) { r ->
+            // The empty row of a new recipe is filled rather than left behind.
+            val rows = r.ingredients.filterNot { !it.isHeading && it.name.isBlank() && it.quantity.isBlank() && it.unit.isBlank() }
+            r.copy(ingredients = rows + line)
+        }
     }
 
     fun addSubheading(index: Int) = updateRecipe(index) {
@@ -589,6 +614,7 @@ class ReviewViewModel @Inject constructor(
                     unit = ing.unit.ifBlank { null },
                     name = ing.name,
                     section = heading,
+                    linkedRecipeId = ing.linkedRecipeId,
                 )
             }
         val instructions = e.instructions
@@ -605,7 +631,7 @@ class ReviewViewModel @Inject constructor(
 private fun EditableRecipe.withCorrections(corrector: IngredientCorrection.Corrector): EditableRecipe =
     copy(
         ingredients = ingredients.map { ing ->
-            if (ing.isHeading || ing.name.isBlank()) {
+            if (ing.isHeading || ing.name.isBlank() || ing.linkedRecipeId != null) {
                 ing
             } else {
                 val r = corrector.correct(ing.name)
@@ -639,7 +665,10 @@ private fun RecipeWithDetails.toEditable() = EditableRecipe(
         lines.flatMapIndexed { i, it ->
             listOfNotNull(
                 lines.headingAt(i)?.let { title -> EditableIngredient(null, "", "", title, isHeading = true) },
-                EditableIngredient(it.id, Numbers.formatQuantity(it.quantity).orEmpty(), it.unit.orEmpty(), it.name),
+                EditableIngredient(
+                    it.id, Numbers.formatQuantity(it.quantity).orEmpty(), it.unit.orEmpty(), it.name,
+                    linkedRecipeId = it.linkedRecipeId,
+                ),
             )
         }
     },

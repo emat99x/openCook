@@ -154,4 +154,8 @@
     <string name="folders_not_cooked_hint">يزيل تاريخ آخر طهي لهذه الوصفات.</string>
     <string name="folders_not_cooked">غير مطبوخ</string>
     <string name="cat_dough">عجين</string>
+    <string name="link_recipe">ربط وصفة</string>
+    <string name="link_recipe_none">لا توجد وصفة مطابقة</string>
+    <string name="link_recipe_linked">الوصفة المرتبطة: %1$s</string>
+    <string name="link_recipe_missing">الوصفة المرتبطة مفقودة</string>
 </resources>

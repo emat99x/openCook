@@ -152,4 +152,8 @@
     <string name="folders_not_cooked_hint">Removes the date each of these recipes was last cooked.</string>
     <string name="folders_not_cooked">Not cooked</string>
     <string name="cat_dough">Dough</string>
+    <string name="link_recipe">Link a recipe</string>
+    <string name="link_recipe_none">No matching recipe</string>
+    <string name="link_recipe_linked">Linked recipe: %1$s</string>
+    <string name="link_recipe_missing">The linked recipe is missing</string>
 </resources>

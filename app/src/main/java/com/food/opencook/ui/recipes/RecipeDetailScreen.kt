@@ -18,6 +18,8 @@
 
 package com.food.opencook.ui.recipes
 
+import com.food.opencook.data.export.subPortions
+import com.food.opencook.data.export.linkedIn
 import androidx.compose.material.icons.outlined.Thermostat
 import com.food.opencook.util.OvenText
 import com.food.opencook.util.OvenMode
@@ -184,6 +186,7 @@ fun RecipeDetailScreen(
     recipeId: String,
     onBack: () -> Unit,
     onEdit: () -> Unit = {},
+    onOpenRecipe: (id: String, servings: Double?) -> Unit = { _, _ -> },
     viewModel: RecipeDetailViewModel = hiltViewModel(),
 ) {
     val recipe by viewModel.recipe.collectAsStateWithLifecycle()
@@ -194,6 +197,7 @@ fun RecipeDetailScreen(
     val cookedCount by viewModel.cookedCount.collectAsStateWithLifecycle()
     val confirmsOtherDay by viewModel.confirmsOtherDay.collectAsStateWithLifecycle()
     val targetServings by viewModel.targetServings.collectAsStateWithLifecycle()
+    val allRecipes by viewModel.allRecipes.collectAsStateWithLifecycle()
     val doneSteps by viewModel.doneSteps.collectAsStateWithLifecycle()
     val startedTimers by viewModel.startedTimers.collectAsStateWithLifecycle()
     val gathered by viewModel.gathered.collectAsStateWithLifecycle()
@@ -426,7 +430,10 @@ fun RecipeDetailScreen(
                         // Name lives in the top bar already, so the left pane starts with the image.
                         ImageHeader(model, liked, isNew = data.recipe.lastCookedAt == null)
                         RecipeMeta(data, cookedCount)
-                        IngredientsSection(data, targetServings, viewModel::setServings, gathered, viewModel::toggleIngredient)
+                        IngredientsSection(data, targetServings, viewModel::setServings, gathered, viewModel::toggleIngredient,
+                            allRecipes = allRecipes,
+                            onOpenRecipe = onOpenRecipe,
+                        )
                         // Tags are secondary while cooking → bottom of the reference column.
                         TagChips(data.recipe.tags)
                     }
@@ -456,6 +463,8 @@ fun RecipeDetailScreen(
                     IngredientsSection(
                         data, targetServings, viewModel::setServings, gathered, viewModel::toggleIngredient,
                         Modifier.onGloballyPositioned { ingredientsBottom = (it.positionInParent().y + it.size.height).toInt() },
+                        allRecipes = allRecipes,
+                        onOpenRecipe = onOpenRecipe,
                     )
                     InstructionsSection(data, onStepTimer, startedTimers, doneSteps, viewModel::toggleStep, hasProximity)
                     NotesSection(data)
@@ -516,6 +525,8 @@ fun RecipeDetailScreen(
                     data, targetServings, viewModel::setServings, gathered, viewModel::toggleIngredient,
                     Modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
                     showDivider = false,
+                    allRecipes = allRecipes,
+                    onOpenRecipe = onOpenRecipe,
                 )
             }
         }
@@ -714,6 +725,8 @@ private fun IngredientsSection(
     onToggle: (String) -> Unit,
     modifier: Modifier = Modifier,
     showDivider: Boolean = true,
+    allRecipes: List<RecipeWithDetails> = emptyList(),
+    onOpenRecipe: (id: String, servings: Double?) -> Unit = { _, _ -> },
 ) {
     if (data.ingredients.isEmpty()) return
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
@@ -750,7 +763,12 @@ private fun IngredientsSection(
                         .toggleable(value = done, role = Role.Checkbox, onValueChange = { onToggle(ing.id) }),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    IngredientLine(Numbers.displayIngredient(q, ing.unit, ing.name), done)
+                    val linked = ing.linkedIn(allRecipes)
+                    IngredientLine(
+                        Numbers.displayIngredient(q, ing.unit, ing.name),
+                        done,
+                        onLink = linked?.let { sub -> { onOpenRecipe(sub.recipe.id, subPortions(ing, sub, factor)) } },
+                    )
                 }
             }
         }

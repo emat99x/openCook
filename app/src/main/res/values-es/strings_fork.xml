@@ -150,4 +150,8 @@
     <string name="folders_not_cooked_hint">Borra la fecha en que se cocinaron estas recetas por última vez.</string>
     <string name="folders_not_cooked">No cocinado</string>
     <string name="cat_dough">Masa</string>
+    <string name="link_recipe">Enlazar una receta</string>
+    <string name="link_recipe_none">Ninguna receta coincide</string>
+    <string name="link_recipe_linked">Receta enlazada: %1$s</string>
+    <string name="link_recipe_missing">Falta la receta enlazada</string>
 </resources>

@@ -50,6 +50,8 @@ data class IngredientEntity(
     val name: String,
     /** Subheading this line is listed under ("Dough", "Topping"); null = none. */
     val section: String? = null,
+    /** Id of the recipe this line stands for (a sauce that is its own recipe); null = a plain ingredient. */
+    val linkedRecipeId: String? = null,
 )
 
 /** The subheading to print above line [i] of an ordered ingredient list, or null for none. */

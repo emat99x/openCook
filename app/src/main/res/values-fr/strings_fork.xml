@@ -150,4 +150,8 @@
     <string name="folders_not_cooked_hint">Supprime la date de dernière préparation de ces recettes.</string>
     <string name="folders_not_cooked">Pas cuisiné</string>
     <string name="cat_dough">Pâte</string>
+    <string name="link_recipe">Lier une recette</string>
+    <string name="link_recipe_none">Aucune recette trouvée</string>
+    <string name="link_recipe_linked">Recette liée : %1$s</string>
+    <string name="link_recipe_missing">La recette liée est introuvable</string>
 </resources>

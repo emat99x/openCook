@@ -247,6 +247,8 @@ data class IngredientDto(
     val openCookSection: String? = null,
     /** openCook's own ingredient row id — see [RecipeDto.identifier]. */
     val openCookId: String? = null,
+    /** openCook fork: id of the recipe this line stands for. */
+    val openCookRecipeId: String? = null,
 )
 
 /** Nutrition values arrive as display strings with units ("560 kcal", "17 g"). */
