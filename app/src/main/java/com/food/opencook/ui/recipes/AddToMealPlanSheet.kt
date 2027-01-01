@@ -181,7 +181,7 @@ fun AddToMealPlanSheet(
                 )
             },
             confirmButton = {
-                TextButton(onClick = {
+                Button(onClick = {
                     val d = date
                     replaceTarget = null
                     onReplace(d, slot) {

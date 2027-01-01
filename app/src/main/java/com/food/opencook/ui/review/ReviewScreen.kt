@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.review
 
+import androidx.compose.material3.Button
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBars
@@ -237,7 +238,7 @@ private fun NameConflictDialog(
         },
         confirmButton = {
             Column(horizontalAlignment = Alignment.End) {
-                TextButton(onClick = onReplace) {
+                Button(onClick = onReplace) {
                     Text(stringResource(R.string.review_conflict_replace))
                 }
                 if (conflict.canDiscard) {

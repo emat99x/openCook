@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui
 
+import androidx.compose.material3.Button
 import com.food.opencook.ui.recipeimport.ForkCollectionDialog
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.IntState
@@ -241,7 +242,7 @@ private fun MainScaffold() {
             title = { Text(stringResource(R.string.local_network_rationale_title)) },
             text = { Text(stringResource(R.string.onboarding_lan_permission_body)) },
             confirmButton = {
-                TextButton(onClick = {
+                Button(onClick = {
                     showLanRationale = false
                     requestLocalNetwork()
                 }) { Text(stringResource(R.string.local_network_rationale_continue)) }

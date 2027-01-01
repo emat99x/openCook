@@ -4,6 +4,7 @@
 
 package com.food.opencook.ui.settings
 
+import androidx.compose.material3.Button
 import android.text.format.DateUtils
 import android.content.Context
 import android.content.Intent
@@ -213,16 +214,16 @@ fun ForkUpdateRow() {
         },
         confirmButton = {
             when (current) {
-                is UpdateState.Available -> TextButton(onClick = { viewModel.download(current.release) }) {
+                is UpdateState.Available -> Button(onClick = { viewModel.download(current.release) }) {
                     Text(stringResource(R.string.update_download))
                 }
-                is UpdateState.ConfirmMobile -> TextButton(
+                is UpdateState.ConfirmMobile -> Button(
                     onClick = { viewModel.download(current.release, onMobileConfirmed = true) },
                 ) {
                     Text(stringResource(R.string.update_mobile_confirm))
                 }
                 // The dialog stays, so the install can be started again after allowing it.
-                is UpdateState.Ready -> TextButton(onClick = { install(context, current.apk) }) {
+                is UpdateState.Ready -> Button(onClick = { install(context, current.apk) }) {
                     Text(stringResource(R.string.update_install))
                 }
                 else -> Unit

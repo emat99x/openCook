@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.settings
 
+import androidx.compose.material3.Button
 import androidx.compose.material.icons.outlined.Wallpaper
 import androidx.compose.material3.TextButton
 import android.os.Build
@@ -161,7 +162,7 @@ private fun FontSizeDialog(current: Float, onPick: (Float) -> Unit, onDismiss: (
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_ok)) }
+            Button(onClick = onDismiss) { Text(stringResource(R.string.action_ok)) }
         },
     )
 }

@@ -336,7 +336,7 @@ fun RecipeDetailScreen(
             title = { Text(stringResource(R.string.recipe_delete_confirm_title)) },
             text = { Text(stringResource(R.string.recipe_delete_confirm_text)) },
             confirmButton = {
-                TextButton(
+                Button(
                     onClick = { showDeleteConfirm = false; viewModel.delete(leave) },
                 ) { Text(stringResource(R.string.action_delete)) }
             },
