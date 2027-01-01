@@ -18,6 +18,8 @@
 
 package com.food.opencook.ui.settings
 
+import androidx.compose.material.icons.outlined.Wallpaper
+import androidx.compose.material3.TextButton
 import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -79,7 +81,7 @@ fun AppearanceSettingsScreen(
             showChevron = true,
         )
         SettingsRow(
-            icon = Icons.Outlined.Palette,
+            icon = Icons.Outlined.Wallpaper,
             title = stringResource(R.string.settings_dynamic_color),
             subtitle = stringResource(R.string.settings_dynamic_color_hint),
             trailing = { Switch(checked = dynamicColor, onCheckedChange = { viewModel.setDynamicColor(it) }) },
@@ -159,7 +161,7 @@ private fun FontSizeDialog(current: Float, onPick: (Float) -> Unit, onDismiss: (
             }
         },
         confirmButton = {
-            OutlinedButton(onClick = onDismiss) { Text(stringResource(R.string.action_ok)) }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_ok)) }
         },
     )
 }

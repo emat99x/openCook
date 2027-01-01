@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.recipes
 
+import com.food.opencook.ui.review.CompactTextField
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
@@ -298,26 +299,26 @@ fun RecipesScreen(
     Column(Modifier.fillMaxSize().padding(innerPadding).padding(horizontal = Spacing.screen).padding(top = Spacing.sm)) {
         val activeFilterCount = filters.activeCount
 
-        OutlinedTextField(
+        CompactTextField(
             value = query,
             onValueChange = {
                 // Fresh search results from the top level start at the top.
                 if (atFolderRoot) gridState.requestScrollToItem(0)
                 viewModel.setQuery(it)
             },
-            placeholder = { Text(stringResource(R.string.recipes_search_hint)) },
+            hint = stringResource(R.string.recipes_search_hint),
             leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
             trailingIcon = {
               Row {
                 if (query.isNotEmpty()) {
-                    IconButton(onClick = { viewModel.setQuery("") }) {
+                    IconButton(onClick = { viewModel.setQuery("") }, modifier = Modifier.size(32.dp)) {
                         Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.search_clear))
                     }
                 }
                 // Filter entry point lives inside the search field — costs no space.
                 // The badge shows how many filters are active so a filtered (possibly
                 // empty-looking) list is never a mystery.
-                IconButton(onClick = { showFilterSheet = true }) {
+                IconButton(onClick = { showFilterSheet = true }, modifier = Modifier.size(32.dp)) {
                     BadgedBox(
                         badge = {
                             if (activeFilterCount > 0) Badge { Text(activeFilterCount.toString()) }
@@ -329,7 +330,6 @@ fun RecipesScreen(
               }
             },
             singleLine = true,
-            shape = MaterialTheme.shapes.large,
             modifier = Modifier.fillMaxWidth(),
         )
 
@@ -1071,14 +1071,14 @@ private fun LibraryFacet(
         modifier = Modifier.padding(top = Spacing.md),
     )
     if (expanded) {
-        OutlinedTextField(
+        CompactTextField(
             value = query,
             onValueChange = { query = it },
-            placeholder = { Text(searchHint) },
+            hint = searchHint,
             leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
             trailingIcon = {
                 if (query.isNotEmpty()) {
-                    IconButton(onClick = { query = "" }) {
+                    IconButton(onClick = { query = "" }, modifier = Modifier.size(32.dp)) {
                         Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.search_clear))
                     }
                 }

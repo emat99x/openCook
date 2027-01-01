@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.review
 
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -69,6 +70,9 @@ internal fun CompactTextField(
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     trailingIcon: (@Composable () -> Unit)? = null,
+    // Drawn inside the field: the decoration box would make room for a 48 dp icon.
+    leadingIcon: (@Composable () -> Unit)? = null,
+    supportingText: (@Composable () -> Unit)? = null,
 ) {
     val interaction = remember { MutableInteractionSource() }
     val colors = OutlinedTextFieldDefaults.colors()
@@ -91,9 +95,16 @@ internal fun CompactTextField(
                 value = if (hint != null) value.ifEmpty { " " } else value,
                 innerTextField = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (leadingIcon != null) Box(Modifier.padding(end = 8.dp)) { leadingIcon() }
                         Box(Modifier.weight(1f)) {
                             if (hint != null && value.isEmpty()) {
-                                Text(hint, style = textStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(
+                                    hint,
+                                    style = textStyle,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
                             }
                             inner()
                         }
@@ -106,6 +117,7 @@ internal fun CompactTextField(
                 interactionSource = interaction,
                 label = label,
                 placeholder = placeholder,
+                supportingText = supportingText,
                 colors = colors,
                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                 container = {

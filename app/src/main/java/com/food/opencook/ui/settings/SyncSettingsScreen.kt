@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.settings
 
+import com.food.opencook.ui.review.CompactTextField
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -102,7 +103,7 @@ fun SyncSettingsScreen(
                 Modifier.padding(horizontal = Spacing.screen, vertical = Spacing.sm),
                 verticalArrangement = Arrangement.spacedBy(Spacing.sm),
             ) {
-                OutlinedTextField(
+                CompactTextField(
                     value = serverUrl,
                     onValueChange = { serverUrl = it },
                     label = { Text(stringResource(R.string.settings_server_url_label)) },

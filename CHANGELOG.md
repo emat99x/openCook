@@ -4,6 +4,19 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [ematlabs/openCook](https://github.com/ematlabs/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
+## 0.5.4-dev(1) – 2027-01-01
+
+### Changed
+- The message after an update is titled "Changes since the last stable release" and lists the
+  changes per pre-release.
+- Dialog buttons are text buttons everywhere; only "OK" in "Planned meals" is filled.
+- Planned meals: ticks use the accent colour, also for the locked last meal.
+- Recipe editor: all section headings look like "Tags".
+- All −/+ buttons (editor, recipe view, persons) are round and outlined.
+- Framed text fields are as compact as the editor's. Selection fields (collection) are unchanged.
+- "Leave household" and swipe-to-delete are a strong red.
+- "Material You" has its own symbol (Material icon "Wallpaper", Apache 2.0).
+
 ## 0.5.4 – 2026-12-31
 
 Everything from 0.5.3.1-dev(1) to dev(12), listed below, plus the following. The recipe format is

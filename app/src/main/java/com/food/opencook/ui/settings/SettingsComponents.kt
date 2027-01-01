@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.settings
 
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -66,6 +67,8 @@ fun SettingsRow(
     showChevron: Boolean = false,
     trailing: @Composable (() -> Unit)? = null,
     enabled: Boolean = true,
+    /** openCook fork: colours icon and title, for an entry that needs to stand out. */
+    tint: Color? = null,
 ) {
     Row(
         Modifier
@@ -76,9 +79,9 @@ fun SettingsRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.md),
     ) {
-        Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(24.dp))
+        Icon(icon, contentDescription = null, tint = tint ?: MaterialTheme.colorScheme.primary, modifier = Modifier.size(24.dp))
         Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge)
+            Text(title, style = MaterialTheme.typography.bodyLarge, color = tint ?: Color.Unspecified)
             if (subtitle != null) {
                 Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }

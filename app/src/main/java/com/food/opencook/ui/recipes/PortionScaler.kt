@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.recipes
 
+import com.food.opencook.ui.components.ForkStepButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
@@ -52,7 +53,7 @@ internal fun PortionScaler(value: Double, unit: String, onChange: (Double) -> Un
     // Follow changes from the buttons, but leave the typing alone ("1," on the way to "1,5").
     LaunchedEffect(value) { if (Portions.parse(text) != value) text = Portions.format(value) }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        OutlinedButton(onClick = { onChange(value - 1) }, enabled = value > 1, modifier = Modifier.height(36.dp)) { Text("−") }
+        ForkStepButton("−", onClick = { onChange(value - 1) }, enabled = value > 1)
         CompactTextField(
             value = text,
             onValueChange = { v ->
@@ -67,7 +68,7 @@ internal fun PortionScaler(value: Double, unit: String, onChange: (Double) -> Un
             keyboardActions = KeyboardActions(onDone = { focus.clearFocus() }),
             modifier = Modifier.width(72.dp).onFocusChanged { if (!it.isFocused) text = Portions.format(value) },
         )
-        OutlinedButton(onClick = { onChange(value + 1) }, modifier = Modifier.height(36.dp)) { Text("+") }
+        ForkStepButton("+", onClick = { onChange(value + 1) })
         Text(unit, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f, fill = false))
     }
 }

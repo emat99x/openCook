@@ -18,6 +18,8 @@
 
 package com.food.opencook.ui.onboarding
 
+import com.food.opencook.ui.review.CompactTextField
+import com.food.opencook.ui.components.ForkStepButton
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
@@ -327,7 +329,7 @@ private fun ServerStep(viewModel: OnboardingViewModel) {
         }
         AnimatedVisibility(visible = manualExpanded) {
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
-                OutlinedTextField(
+                CompactTextField(
                     value = manual,
                     onValueChange = { manual = it },
                     label = { Text(stringResource(R.string.onboarding_manual_address_label)) },
@@ -498,7 +500,7 @@ private fun CreateStep(state: OnboardingUiState, viewModel: OnboardingViewModel)
 
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
         StepHeader(stringResource(R.string.onboarding_create_step_title))
-        OutlinedTextField(
+        CompactTextField(
             value = name,
             onValueChange = { name = it },
             label = { Text(stringResource(R.string.onboarding_name_label)) },
@@ -509,14 +511,14 @@ private fun CreateStep(state: OnboardingUiState, viewModel: OnboardingViewModel)
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.md),
         ) {
-            OutlinedButton(onClick = { if (size > 1) size-- }, enabled = size > 1) { Text("−") }
+            ForkStepButton("−", onClick = { if (size > 1) size-- }, enabled = size > 1)
             Text(
                 stringResource(R.string.onboarding_persons, size),
                 style = MaterialTheme.typography.titleMedium,
             )
-            OutlinedButton(onClick = { size++ }) { Text("+") }
+            ForkStepButton("+", onClick = { size++ })
         }
-        OutlinedTextField(
+        CompactTextField(
             value = pin,
             onValueChange = { pin = it },
             label = { Text(stringResource(R.string.onboarding_pin_optional_label)) },
@@ -567,7 +569,7 @@ private fun PinDialog(name: String, busy: Boolean, onSubmit: (String) -> Unit, o
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.onboarding_pin_prompt_title, name)) },
         text = {
-            OutlinedTextField(
+            CompactTextField(
                 value = pin,
                 onValueChange = { pin = it },
                 label = { Text(stringResource(R.string.onboarding_pin_label)) },

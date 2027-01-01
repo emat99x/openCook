@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.components
 
+import androidx.compose.ui.graphics.Color
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -185,8 +186,8 @@ private fun SwipeBackground(
 ) {
     if (direction == SwipeToDismissBoxValue.Settled) return
     val deleting = direction == SwipeToDismissBoxValue.EndToStart
-    val color = if (deleting) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.secondaryContainer
-    val onColor = if (deleting) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSecondaryContainer
+    val color = if (deleting) ForkDangerFill else MaterialTheme.colorScheme.secondaryContainer
+    val onColor = if (deleting) Color.White else MaterialTheme.colorScheme.onSecondaryContainer
     val icon = if (deleting) Icons.Outlined.Delete else actionIcon
     val label = if (deleting) stringResource(R.string.shopping_delete) else actionLabel
 
@@ -246,8 +247,8 @@ fun SwipeConfirmLayer(
     if (alpha.value <= 0.01f) return
 
     val deleting = event.deleting
-    val accent = if (deleting) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
-    val onAccent = if (deleting) MaterialTheme.colorScheme.onError else MaterialTheme.colorScheme.onPrimary
+    val accent = if (deleting) ForkDangerFill else MaterialTheme.colorScheme.primary
+    val onAccent = if (deleting) Color.White else MaterialTheme.colorScheme.onPrimary
     val density = LocalDensity.current
     val topPx = (event.boundsInRoot.top - boxOffsetInRoot.y).roundToInt()
 

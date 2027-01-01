@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.recipes
 
+import com.food.opencook.ui.review.CompactTextField
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.FilterChip
 import androidx.compose.foundation.background
@@ -193,7 +194,7 @@ internal fun EditFolderDialog(
         },
         text = {
             Column {
-            if (renamable) OutlinedTextField(
+            if (renamable) CompactTextField(
                 value = value,
                 onValueChange = { value = it.replace("\n", " ") },
                 singleLine = true,

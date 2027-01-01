@@ -116,7 +116,7 @@
     <string name="update_mobile_confirm">التنزيل على أي حال</string>
     <string name="recipe_new_badge">جديد</string>
     <string name="settings_general">عام</string>
-    <string name="whats_new_title">الجديد في %1$s</string>
+    <string name="whats_new_title">التغييرات منذ آخر إصدار مستقر (%1$s)</string>
     <string name="whats_new_setting">عرض التغييرات بعد التحديث</string>
     <string name="whats_new_setting_hint">قائمة قصيرة عند أول فتح</string>
     <string name="folder_icon_cookie_bitten">بسكويت مقضوم</string>
@@ -132,7 +132,7 @@
     <string name="import_tags_title">نقل الوسوم</string>
     <string name="other_apps_title">الاستيراد من تطبيقات أخرى</string>
     <string name="other_apps_subtitle">وصفات من «Mein Kochbuch»</string>
-    <string name="whats_new_text">• يسأل الاستيراد من الويب عن الوسوم المراد أخذها (لا شيء افتراضيًا، ويمكن إيقافه من المزيد > عام)\n• المجموعات كمجلدات برموز، ولكل منها طريقة عرض\n• عناوين فرعية للمكونات، فئة «عجين»، درجة حرارة الفرن ونمطه\n• الاستيراد من تطبيقات أخرى (Mein Kochbuch) ضمن النسخ الاحتياطي\n• محرر الوصفات: أصغر، الوسوم في الصفحة الأولى، وحدة الحصص\n• وضع علامة مطبوخ على وصفات أو مجلدات؛ «جديد» لما لم يُطبخ\n• اختيار لون التمييز\n• تنزيل التحديث يستمر في الخلفية\n• المزامنة فقط بين الإصدارات المتوافقة\n• «الاتصال بخادم» والمزامنة ضمن المزيد > عام\n• إصلاح: لصق القوائم ورسالة «تراجع»</string>
+    <string name="whats_new_text">dev(1)\n• رسالة التحديث: التغييرات مقسمة حسب الإصدار التجريبي\n• توحيد الحوارات والعناوين وأزرار −/+ وحقول النص\n• «مغادرة المنزل» والحذف بالسحب باللون الأحمر القوي\n• الوجبات المخططة: علامات الاختيار وزر الموافقة بلون التمييز\n• رمز جديد لـ Material You</string>
     <string name="import_collection_title">في أي مجموعة تريد الحفظ؟</string>
     <string name="import_collection_none">بدون مجموعة</string>
     <string name="import_collection_save">حفظ</string>
