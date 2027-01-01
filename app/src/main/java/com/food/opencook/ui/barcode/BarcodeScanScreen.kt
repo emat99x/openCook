@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.barcode
 
+import com.food.opencook.ui.review.CompactTextField
 import android.Manifest
 import android.app.Activity
 import android.content.pm.ActivityInfo
@@ -218,7 +219,7 @@ fun BarcodeScanScreen(
                     if (state.looking) {
                         CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
                     }
-                    OutlinedTextField(
+                    CompactTextField(
                         value = state.name,
                         onValueChange = viewModel::setName,
                         label = { Text(stringResource(R.string.barcode_name_label)) },

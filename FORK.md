@@ -23,7 +23,7 @@ into `strings_fork.xml`; touch upstream files only where a call or a field has t
 - **Sync and backup fields** `servingsUnit`, `section`, `servingsExact` and the oven fields, if upstream changes the formats.
 - **Removed on purpose:** the dev launcher icon in `app/src/debug/res`, the recipe language
   row in the household settings (now under Appearance).
-- **What's new.** Rewrite `whats_new_text` in every `strings_fork.xml` for each release.
+- **What's new.** Update `whats_new_text` in every `strings_fork.xml` with each build (rule in `CLAUDE.md`).
 - **Version.** Raise `baseVersionName` for every normal release; pre-releases then count from 1 again.
 - **Updater.** `ForkUpdate.kt` reads the releases of `ematlabs/openCook`; tags must stay
   `<release>` or `<release>-dev(<n>)`, and pre-releases must stay marked as such.

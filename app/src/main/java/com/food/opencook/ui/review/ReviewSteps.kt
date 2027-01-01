@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.review
 
+import com.food.opencook.ui.components.ForkStepButton
 import com.food.opencook.util.OvenText
 import com.food.opencook.util.OvenMode
 import com.food.opencook.util.Portions
@@ -484,9 +485,7 @@ private fun ServingsStepper(
             modifier = Modifier.weight(1f),
         )
         // The labelled field keeps room above its frame; the others do the same to stay in line.
-        FilledTonalIconButton(onClick = { if (value > 1) onChange(Portions.format(value - 1)) }, modifier = Modifier.padding(top = 7.dp)) {
-            Text("−", style = MaterialTheme.typography.titleLarge)
-        }
+        ForkStepButton("−", onClick = { if (value > 1) onChange(Portions.format(value - 1)) }, modifier = Modifier.padding(top = 7.dp))
         CompactTextField(
             value = servings,
             onValueChange = { v -> if (v.length <= 7 && v.all { it.isDigit() || it == ',' || it == '.' }) onChange(v) },
@@ -496,9 +495,7 @@ private fun ServingsStepper(
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             modifier = Modifier.padding(top = 7.dp).width(80.dp),
         )
-        FilledTonalIconButton(onClick = { onChange(Portions.format(value + 1)) }, modifier = Modifier.padding(top = 7.dp)) {
-            Text("+", style = MaterialTheme.typography.titleLarge)
-        }
+        ForkStepButton("+", onClick = { onChange(Portions.format(value + 1)) }, modifier = Modifier.padding(top = 7.dp))
     }
 }
 
@@ -1030,7 +1027,7 @@ fun SummaryStep(
             HorizontalDivider()
             Text(
                 stringResource(R.string.review_ingredients),
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.titleSmall,
                 modifier = Modifier.padding(top = Spacing.sm),
             )
             recipe.ingredients.filter { it.name.isNotBlank() }.forEach { ing ->
@@ -1043,7 +1040,7 @@ fun SummaryStep(
             HorizontalDivider()
             Text(
                 stringResource(R.string.review_instructions),
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.titleSmall,
                 modifier = Modifier.padding(top = Spacing.sm),
             )
             recipe.instructions.filter { it.text.isNotBlank() }.forEachIndexed { i, s ->
@@ -1248,8 +1245,7 @@ internal fun MealTypeChips(
         if (showLabel) {
             Text(
                 stringResource(R.string.recipe_mealtypes_label),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.titleSmall,
             )
             Spacer(Modifier.height(Spacing.xs))
         }
@@ -1279,8 +1275,7 @@ internal fun CategoryChips(current: String, onPick: (String) -> Unit, showLabel:
         if (showLabel) {
             Text(
                 stringResource(R.string.review_category),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.titleSmall,
             )
             Spacer(Modifier.height(Spacing.xs))
         }

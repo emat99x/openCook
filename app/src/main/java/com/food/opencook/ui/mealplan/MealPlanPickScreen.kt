@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.mealplan
 
+import com.food.opencook.ui.review.CompactTextField
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -119,13 +120,12 @@ fun MealPlanPickScreen(
         },
     ) { innerPadding ->
         Column(Modifier.fillMaxSize().padding(innerPadding).padding(horizontal = Spacing.screen).padding(top = Spacing.sm)) {
-            OutlinedTextField(
+            CompactTextField(
                 value = query,
                 onValueChange = recipesViewModel::setQuery,
-                placeholder = { Text(stringResource(R.string.recipes_search_hint)) },
+                hint = stringResource(R.string.recipes_search_hint),
                 leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
                 singleLine = true,
-                shape = MaterialTheme.shapes.large,
                 modifier = Modifier.fillMaxWidth(),
             )
 

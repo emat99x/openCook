@@ -112,7 +112,7 @@
     <string name="update_mobile_confirm">Télécharger quand même</string>
     <string name="recipe_new_badge">NOUVEAU</string>
     <string name="settings_general">Général</string>
-    <string name="whats_new_title">Nouveautés de %1$s</string>
+    <string name="whats_new_title">Changements depuis la dernière version stable (%1$s)</string>
     <string name="whats_new_setting">Afficher les nouveautés après une mise à jour</string>
     <string name="whats_new_setting_hint">Une courte liste à la première ouverture</string>
     <string name="folder_icon_cookie_bitten">Biscuit croqué</string>
@@ -128,7 +128,7 @@
     <string name="import_tags_title">Reprendre des tags</string>
     <string name="other_apps_title">Importer d’autres applis</string>
     <string name="other_apps_subtitle">Recettes de « Mein Kochbuch »</string>
-    <string name="whats_new_text">• L’import web demande quels tags reprendre (aucun par défaut, désactivable sous Plus > Général)\n• Collections en dossiers avec symboles, affichage propre en tuiles ou en liste\n• Sous-titres d’ingrédients, catégorie « Pâte », température et mode du four\n• Import depuis d’autres applications (Mein Kochbuch) sous Sauvegarde\n• Éditeur de recettes : plus compact, tags en première page, unité des portions\n• Marquer des recettes ou des dossiers comme cuisinés ; « NOUVEAU » sinon\n• Couleur d’accent au choix\n• Le téléchargement des mises à jour continue en arrière-plan\n• Synchronisation seulement entre versions compatibles\n• « Se connecter à un serveur » et la synchronisation sont sous Plus > Général\n• Corrigé : collage de listes et message « Annuler »</string>
+    <string name="whats_new_text">dev(1)\n• Message de mise à jour : changements par préversion\n• Dialogues, titres, boutons −/+ et champs uniformisés\n• « Quitter le foyer » et suppression par balayage en rouge vif\n• Repas planifiés : coches et OK dans la couleur d’accent\n• Nouveau symbole pour Material You</string>
     <string name="import_collection_title">Enregistrer dans quelle collection ?</string>
     <string name="import_collection_none">Aucune collection</string>
     <string name="import_collection_save">Enregistrer</string>

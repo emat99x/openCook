@@ -60,7 +60,11 @@ Recipes move between phones and app versions (sync, shared files, backups, web p
   fork, record the reported bugs (bugs only, no feature requests) in `docs/BUGS.md` and list them
   in the answer. Say which issues could not be read.
 - Releases cannot be edited or deleted. The signing key is the secret `DEBUG_KEYSTORE_BASE64`.
-- For each release rewrite `whats_new_text` in every `strings_fork.xml`.
+- `whats_new_text` (every `strings_fork.xml`) lists the changes since the last stable release,
+  split by pre-release: a heading line `dev(<n>)` followed by lines starting with `•`, newest
+  first. Every pre-release adds its block; a normal release keeps all blocks. The first
+  pre-release after a normal release starts the list anew and sets `whats_new_since`
+  (`values/strings_fork.xml`) to that release.
 - The APK is about 98 MB: give the download link.
 - To try something without publishing, use a temporary branch with its own workflow that
   builds and tests (with emulator screenshots only when asked for); keep that workflow out of `main`.

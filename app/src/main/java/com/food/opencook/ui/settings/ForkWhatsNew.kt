@@ -4,6 +4,7 @@
 
 package com.food.opencook.ui.settings
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -37,10 +38,14 @@ fun ForkWhatsNewDialog() {
     }
     AlertDialog(
         onDismissRequest = close,
-        title = { Text(stringResource(R.string.whats_new_title, BuildConfig.VERSION_NAME)) },
+        title = { Text(stringResource(R.string.whats_new_title, stringResource(R.string.whats_new_since))) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
-                Text(stringResource(R.string.whats_new_text))
+                // One block per pre-release: a line without bullet is its heading.
+                stringResource(R.string.whats_new_text).lines().filter { it.isNotBlank() }.forEach { line ->
+                    if (line.startsWith("•")) Text(line)
+                    else Text(line, style = MaterialTheme.typography.titleSmall)
+                }
             }
         },
         confirmButton = { TextButton(onClick = close) { Text(stringResource(R.string.backup_ok)) } },

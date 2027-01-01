@@ -18,6 +18,10 @@
 
 package com.food.opencook.ui.settings
 
+import com.food.opencook.ui.components.forkDangerText
+import com.food.opencook.ui.components.ForkStepButton
+import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.TextButton
 import android.content.ClipData
 import android.widget.Toast
 import androidx.compose.foundation.clickable
@@ -94,17 +98,17 @@ fun HouseholdSettingsScreen(
             title = { Text(stringResource(R.string.settings_leave_confirm_title)) },
             text = { Text(stringResource(R.string.settings_leave_confirm_text)) },
             confirmButton = {
-                Button(
+                TextButton(
                     onClick = {
                         showLeaveConfirm = false
                         viewModel.leaveHousehold()
                         onBack()
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+                    colors = ButtonDefaults.textButtonColors(contentColor = forkDangerText()),
                 ) { Text(stringResource(R.string.settings_household_leave)) }
             },
             dismissButton = {
-                OutlinedButton(onClick = { showLeaveConfirm = false }) {
+                TextButton(onClick = { showLeaveConfirm = false }) {
                     Text(stringResource(R.string.processing_cancel))
                 }
             },
@@ -150,12 +154,13 @@ fun HouseholdSettingsScreen(
             subtitle = stringResource(R.string.settings_household_size_hint),
             trailing = {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                    OutlinedButton(
+                    ForkStepButton(
+                        "−",
                         onClick = { viewModel.setHouseholdSize(state.householdSize - 1) },
                         enabled = state.householdSize > 1,
-                    ) { Text("−") }
+                    )
                     Text("${state.householdSize}", style = MaterialTheme.typography.titleMedium)
-                    OutlinedButton(onClick = { viewModel.setHouseholdSize(state.householdSize + 1) }) { Text("+") }
+                    ForkStepButton("+", onClick = { viewModel.setHouseholdSize(state.householdSize + 1) })
                 }
             },
         )
@@ -183,6 +188,7 @@ fun HouseholdSettingsScreen(
                 icon = Icons.AutoMirrored.Outlined.Logout,
                 title = stringResource(R.string.settings_household_leave),
                 subtitle = stringResource(R.string.settings_household_leave_hint),
+                tint = forkDangerText(),
                 onClick = { showLeaveConfirm = true },
             )
         }
@@ -240,6 +246,11 @@ private fun PlannedMealsDialog(
                             checked = isPlanned,
                             onCheckedChange = { onTogglePlanned(slot, it) },
                             enabled = canUncheck,
+                            // The last meal stays in the accent colour although it is locked.
+                            colors = CheckboxDefaults.colors(
+                                checkedColor = MaterialTheme.colorScheme.primary,
+                                disabledCheckedColor = MaterialTheme.colorScheme.primary,
+                            ),
                         )
                         Text(stringResource(MealTypes.labelRes(slot)), Modifier.weight(1f))
                     }
@@ -264,9 +275,8 @@ private fun PlannedMealsDialog(
                 }
             }
         },
-        confirmButton = {},
-        dismissButton = {
-            OutlinedButton(onClick = onDismiss) { Text(stringResource(R.string.action_ok)) }
+        confirmButton = {
+            Button(onClick = onDismiss) { Text(stringResource(R.string.action_ok)) }
         },
     )
 }
@@ -305,7 +315,7 @@ internal fun ContentLanguageDialog(current: String?, onPick: (String?) -> Unit, 
         },
         confirmButton = {},
         dismissButton = {
-            OutlinedButton(onClick = onDismiss) { Text(stringResource(R.string.processing_cancel)) }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.processing_cancel)) }
         },
     )
 }

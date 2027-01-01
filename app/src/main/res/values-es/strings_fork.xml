@@ -112,7 +112,7 @@
     <string name="update_mobile_confirm">Descargar igualmente</string>
     <string name="recipe_new_badge">NUEVO</string>
     <string name="settings_general">General</string>
-    <string name="whats_new_title">Novedades de %1$s</string>
+    <string name="whats_new_title">Cambios desde la última versión estable (%1$s)</string>
     <string name="whats_new_setting">Mostrar novedades tras actualizar</string>
     <string name="whats_new_setting_hint">Una lista breve al abrir por primera vez</string>
     <string name="folder_icon_cookie_bitten">Galleta mordida</string>
@@ -128,7 +128,7 @@
     <string name="import_tags_title">Copiar etiquetas</string>
     <string name="other_apps_title">Importar de otras apps</string>
     <string name="other_apps_subtitle">Recetas de «Mein Kochbuch»</string>
-    <string name="whats_new_text">• La importación web pregunta qué etiquetas tomar (ninguna por defecto, se desactiva en Más > General)\n• Colecciones como carpetas con símbolos, vista propia en mosaico o lista\n• Subtítulos de ingredientes, categoría «Masa», temperatura y modo del horno\n• Importar desde otras apps (Mein Kochbuch) en Copia de seguridad\n• Editor de recetas: más compacto, etiquetas en la primera página, unidad de raciones\n• Marcar recetas o carpetas como cocinadas; «NUEVO» en las nunca cocinadas\n• Color de acento a elegir\n• La descarga de actualizaciones sigue en segundo plano\n• Sincronización solo entre versiones compatibles\n• «Conectar con un servidor» y la sincronización están en Más > General\n• Corregido: pegar listas y el aviso «Deshacer»</string>
+    <string name="whats_new_text">dev(1)\n• Aviso de actualización: cambios por versión preliminar\n• Diálogos, títulos, botones −/+ y campos unificados\n• «Salir del hogar» y borrar deslizando en rojo intenso\n• Comidas planificadas: casillas y OK en el color de acento\n• Nuevo símbolo para Material You</string>
     <string name="import_collection_title">¿En qué colección guardar?</string>
     <string name="import_collection_none">Sin colección</string>
     <string name="import_collection_save">Guardar</string>

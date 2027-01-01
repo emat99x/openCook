@@ -112,7 +112,9 @@
     <string name="update_mobile_confirm">Download anyway</string>
     <string name="recipe_new_badge">NEW</string>
     <string name="settings_general">General</string>
-    <string name="whats_new_title">New in %1$s</string>
+    <!-- The stable release that the list in whats_new_text starts from. -->
+    <string name="whats_new_since" translatable="false">0.5.4</string>
+    <string name="whats_new_title">Changes since the last stable release (%1$s)</string>
     <string name="whats_new_setting">Show changes after an update</string>
     <string name="whats_new_setting_hint">A short list when the app first opens</string>
     <string name="folder_icon_cookie_bitten">Bitten cookie</string>
@@ -128,7 +130,7 @@
     <string name="import_tags_title">Take over tags</string>
     <string name="other_apps_title">Import from other apps</string>
     <string name="other_apps_subtitle">Recipes from “Mein Kochbuch”</string>
-    <string name="whats_new_text">• Web import asks which tags to take over (none by default, switch under More > General)\n• Collections as folders with symbols, own tile size or list view\n• Subheadings for ingredients, category \"Dough\", oven temperature and mode\n• Import from other apps (Mein Kochbuch) under Backup\n• Recipe editor: more compact, tags on the first page, portion unit\n• Mark recipes or whole folders as cooked; \"NEW\" for never cooked ones\n• Your own accent colour\n• Update download continues in the background\n• Phone sync only between matching app versions\n• \"Connect to a server\" and \"Sync\" are under More > General\n• Fixed: pasting lists and the \"Undo\" message</string>
+    <string name="whats_new_text">dev(1)\n• Update message: changes listed per pre-release\n• Dialogs, headings, −/+ buttons and text fields look alike everywhere\n• \"Leave household\" and swipe-to-delete in a strong red\n• Planned meals: ticks and OK in the accent colour\n• New symbol for Material You</string>
     <string name="import_collection_title">Save to which collection?</string>
     <string name="import_collection_none">No collection</string>
     <string name="import_collection_save">Save</string>
