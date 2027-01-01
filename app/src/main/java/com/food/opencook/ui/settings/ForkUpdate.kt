@@ -194,11 +194,11 @@ fun ForkUpdateRow() {
                         is UpdateState.Available -> stringResource(
                             R.string.update_available,
                             current.release.versionName,
-                            (current.release.size / 1_000_000).toInt(),
+                            megabytes(current.release.size),
                         )
                         is UpdateState.ConfirmMobile -> stringResource(
                             R.string.update_mobile_warning,
-                            (current.release.size / 1_000_000).toInt(),
+                            megabytes(current.release.size),
                         )
                         is UpdateState.Downloading -> stringResource(R.string.update_downloading)
                         is UpdateState.Ready -> stringResource(R.string.update_ready)
@@ -253,3 +253,6 @@ private fun install(context: Context, apk: File) {
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK),
     )
 }
+
+/** The real size of the APK in MB, rounded. */
+internal fun megabytes(bytes: Long): Int = Math.round(bytes / 1_000_000.0).toInt()
