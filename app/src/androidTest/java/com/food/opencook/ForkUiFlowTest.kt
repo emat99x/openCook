@@ -159,4 +159,21 @@ class ForkUiFlowTest {
         assertEquals(6.0, copy.ingredients.single().quantityMax)
         assertEquals("Stir well", copy.instructions.single().text)
     }
+
+    @Test
+    fun ingredientCheckCorrectsWhatIsSelected() {
+        runBlocking { save("c", "Soup", IngredientEntity("c0", "c", 0, null, null, "2-3 EL Oil")) }
+        closeWhatsNew()
+        tap("More")
+        tap("Experimental features")
+        tap("Check ingredients")
+        waitFor("2-3 EL Oil")
+        tap("Select all")
+        tap("Correct (1)")
+        compose.waitUntil(15_000) { runBlocking { recipes.getRecipeOnce("c")!!.ingredients.single().unit == "EL" } }
+        val line = runBlocking { recipes.getRecipeOnce("c") }!!.ingredients.single()
+        assertEquals("Oil", line.name)
+        assertEquals(2.0, line.quantity)
+        assertEquals(3.0, line.quantityMax)
+    }
 }
