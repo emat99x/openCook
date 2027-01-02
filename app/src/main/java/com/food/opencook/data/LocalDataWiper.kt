@@ -21,21 +21,22 @@ package com.food.opencook.data
 import com.food.opencook.data.image.ImageStore
 import com.food.opencook.data.local.OpenCookDatabase
 import com.food.opencook.data.settings.SettingsRepository
+import com.food.opencook.sync.SyncDatasets
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Erases every trace of the current household from this device. Used when leaving
- * a household (so private recipes/photos don't linger and so the message log can't
- * leak into a freshly-joined household on the next sync) and by the admin
- * reset-database flow.
+ * Removes the current household from this device when leaving it.
+ *
+ * openCook fork: the recipes stay, with their photos, likes and their part of the message log.
  *
  * Wipes:
- *  - every Room table (recipes, ingredients, images rows, sync message log, jobs,
- *    meal plans, shopping list, pantry, likes, product cache)
- *  - every image file on disk (captures and downloaded server crops)
+ *  - shopping list, pantry, meal plans, learned corrections, jobs, product cache and their
+ *    part of the message log
+ *  - image files no kept recipe uses
  *  - the household credential in DataStore (flips the app back to onboarding)
  *
  * Keeps:
@@ -48,9 +49,22 @@ class LocalDataWiper @Inject constructor(
     private val imageStore: ImageStore,
     private val settings: SettingsRepository,
 ) {
-    suspend fun wipeAndLeave() {
-        withContext(Dispatchers.IO) { database.clearAllTables() }
-        imageStore.wipeAll()
+    /** Not cancellable: the settings page that starts this closes while it runs. */
+    suspend fun wipeAndLeave() = withContext(NonCancellable + Dispatchers.IO) {
+        // First, so no new sync round runs against a half-emptied log.
         settings.clearHousehold()
+        val dao = database.forkHouseholdDao()
+        dao.keepOnlyRecipes(RECIPE_DATASETS)
+        imageStore.wipeExcept(dao.imagePaths().toSet())
+    }
+
+    private companion object {
+        val RECIPE_DATASETS = listOf(
+            SyncDatasets.RECIPES,
+            SyncDatasets.INGREDIENTS,
+            SyncDatasets.INSTRUCTIONS,
+            SyncDatasets.NUTRITION,
+            SyncDatasets.RECIPE_LIKES,
+        )
     }
 }

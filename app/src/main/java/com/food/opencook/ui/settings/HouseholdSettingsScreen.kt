@@ -18,14 +18,8 @@
 
 package com.food.opencook.ui.settings
 
-import com.food.opencook.ui.components.ForkDangerFill
-import androidx.compose.ui.graphics.Color
-import com.food.opencook.ui.components.forkDangerText
-import com.food.opencook.ui.components.ForkStepButton
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.TextButton
-import android.content.ClipData
-import android.widget.Toast
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -33,16 +27,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.AutoAwesome
-import androidx.compose.material.icons.outlined.Group
-import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Sync
-import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.Restaurant
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -54,13 +43,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.ClipEntry
-import androidx.compose.ui.platform.LocalClipboard
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -69,9 +54,8 @@ import com.food.opencook.data.settings.ContentLanguages
 import com.food.opencook.ui.mealplan.MealPlanSlots
 import com.food.opencook.ui.theme.Spacing
 import com.food.opencook.util.MealTypes
-import kotlinx.coroutines.launch
 
-/** Who this phone cooks with: the household's identity, size, and the way out. */
+/** More → General: planning and app behaviour (the household itself is on the Sync page). */
 @Composable
 fun HouseholdSettingsScreen(
     onBack: () -> Unit,
@@ -82,7 +66,6 @@ fun HouseholdSettingsScreen(
     val plannedMeals by viewModel.plannedMeals.collectAsStateWithLifecycle()
     val multiDishMeals by viewModel.multiDishMeals.collectAsStateWithLifecycle()
     val autoPlan by viewModel.autoPlan.collectAsStateWithLifecycle()
-    var showLeaveConfirm by remember { mutableStateOf(false) }
     var showMealsDialog by remember { mutableStateOf(false) }
 
     if (showMealsDialog) {
@@ -94,29 +77,6 @@ fun HouseholdSettingsScreen(
             onDismiss = { showMealsDialog = false },
         )
     }
-    if (showLeaveConfirm) {
-        AlertDialog(
-            onDismissRequest = { showLeaveConfirm = false },
-            title = { Text(stringResource(R.string.settings_leave_confirm_title)) },
-            text = { Text(stringResource(R.string.settings_leave_confirm_text)) },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        showLeaveConfirm = false
-                        viewModel.leaveHousehold()
-                        onBack()
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = ForkDangerFill, contentColor = Color.White),
-                ) { Text(stringResource(R.string.settings_household_leave)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { showLeaveConfirm = false }) {
-                    Text(stringResource(R.string.processing_cancel))
-                }
-            },
-        )
-    }
-
     SettingsSubScreen(stringResource(R.string.settings_general), onBack) {
         val joined = state.householdCode.isNotBlank()
         if (!joined) {
@@ -127,45 +87,9 @@ fun HouseholdSettingsScreen(
                 onClick = onOpenSync,
                 showChevron = true,
             )
+            // In a household the person count lives on the Sync page, with its other settings.
+            ForkHouseholdSizeRow(state.householdSize, viewModel::setHouseholdSize)
         }
-        if (joined) {
-            SettingsRow(
-                icon = Icons.Outlined.Home,
-                title = state.householdName.ifBlank { "—" },
-                subtitle = stringResource(R.string.settings_household_hint),
-            )
-            val clipboard = LocalClipboard.current
-            val scope = rememberCoroutineScope()
-            val context = LocalContext.current
-            val copied = stringResource(R.string.settings_household_code_copied)
-            SettingsRow(
-                icon = Icons.Outlined.Key,
-                title = stringResource(R.string.settings_household_code_label),
-                subtitle = state.householdCode,
-                onClick = {
-                    scope.launch {
-                        clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("openCook", state.householdCode)))
-                    }
-                    Toast.makeText(context, copied, Toast.LENGTH_SHORT).show()
-                },
-            )
-        }
-        SettingsRow(
-            icon = Icons.Outlined.Group,
-            title = stringResource(R.string.settings_household_size_label),
-            subtitle = stringResource(R.string.settings_household_size_hint),
-            trailing = {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                    ForkStepButton(
-                        "−",
-                        onClick = { viewModel.setHouseholdSize(state.householdSize - 1) },
-                        enabled = state.householdSize > 1,
-                    )
-                    Text("${state.householdSize}", style = MaterialTheme.typography.titleMedium)
-                    ForkStepButton("+", onClick = { viewModel.setHouseholdSize(state.householdSize + 1) })
-                }
-            },
-        )
         // The subtitle is the answer to "what does my week look like?" — listing the
         // active meals in order of the day beats a generic hint here.
         val mealLabels = plannedMeals.map { stringResource(MealPlanSlots.shortLabelRes(it)) }
@@ -185,15 +109,6 @@ fun HouseholdSettingsScreen(
         )
         ForkWebTagRow()
         ForkWhatsNewRow()
-        if (joined) {
-            SettingsRow(
-                icon = Icons.AutoMirrored.Outlined.Logout,
-                title = stringResource(R.string.settings_household_leave),
-                subtitle = stringResource(R.string.settings_household_leave_hint),
-                tint = forkDangerText(),
-                onClick = { showLeaveConfirm = true },
-            )
-        }
     }
 }
 

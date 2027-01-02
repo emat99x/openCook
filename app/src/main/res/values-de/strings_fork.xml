@@ -19,7 +19,6 @@
     <string name="recipes_folder_merge">Zusammenführen</string>
     <string name="recipes_folder_unmark">Markierung aufheben</string>
     <string name="recipes_folder_merge_hint">„%1$s“ gibt es schon. Beide Sammlungen werden zusammengeführt.</string>
-    <string name="settings_hub_household_summary_short">%1$s · Personen: %2$d</string>
     <string name="settings_theme">Design</string>
     <string name="settings_theme_system">Wie System</string>
     <string name="settings_theme_light">Hell</string>
@@ -128,7 +127,7 @@
     <string name="import_tags_title">Tags übernehmen</string>
     <string name="other_apps_title">Import aus anderen Apps</string>
     <string name="other_apps_subtitle">Rezepte aus „Mein Kochbuch“</string>
-    <string name="whats_new_text">dev(2)\n• Rezept als Zutat eines anderen Rezepts verlinken\n• Einkaufsliste, Druck und PDF nehmen verlinkte Rezepte mit\n• Dialog-Buttons wie „Weiter“\n• Größere Ordnersymbole\n• Update-Größe richtig gerundet\ndev(1)\n• Update-Hinweis: Änderungen nach Pre-Releases unterteilt\n• Dialoge, Überschriften, −/+ und Textfelder überall einheitlich\n• „Haushalt verlassen“ und Wisch-Löschen in kräftigem Rot\n• Geplante Mahlzeiten: Haken und OK in Akzentfarbe\n• Neues Symbol für Material You</string>
+    <string name="whats_new_text">dev(3)\n• Haushaltseinstellungen nur noch unter Mehr > Synchronisierung\n• Haushalt verlassen: Rezepte bleiben erhalten\ndev(2)\n• Rezept als Zutat eines anderen Rezepts verlinken\n• Einkaufsliste, Druck und PDF nehmen verlinkte Rezepte mit\n• Dialog-Buttons wie „Weiter“\n• Größere Ordnersymbole\n• Update-Größe richtig gerundet\ndev(1)\n• Update-Hinweis: Änderungen nach Pre-Releases unterteilt\n• Dialoge, Überschriften, −/+ und Textfelder überall einheitlich\n• „Haushalt verlassen“ und Wisch-Löschen in kräftigem Rot\n• Geplante Mahlzeiten: Haken und OK in Akzentfarbe\n• Neues Symbol für Material You</string>
     <string name="import_collection_title">In welche Sammlung speichern?</string>
     <string name="import_collection_none">Keine Sammlung</string>
     <string name="import_collection_save">Speichern</string>
@@ -154,4 +153,7 @@
     <string name="link_recipe_none">Kein passendes Rezept</string>
     <string name="link_recipe_linked">Verlinktes Rezept: %1$s</string>
     <string name="link_recipe_missing">Das verlinkte Rezept fehlt</string>
+    <string name="settings_hub_general_joined">Geplante Mahlzeiten, Auto-Planung, Tags</string>
+    <string name="settings_leave_confirm_text_fork">Dieses Gerät trennt sich vom Haushalt und kehrt zur Ersteinrichtung zurück. Deine Rezepte bleiben auf diesem Handy und kommen in einen Haushalt mit, dem du später beitrittst. Einkaufsliste, Vorrat und Essensplan werden hier entfernt.</string>
+    <string name="settings_household_leave_hint_fork">Deine Rezepte bleiben auf diesem Handy</string>
 </resources>

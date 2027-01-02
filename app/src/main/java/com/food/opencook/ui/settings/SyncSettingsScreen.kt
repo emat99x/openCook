@@ -75,6 +75,12 @@ fun SyncSettingsScreen(
     SettingsSubScreen(stringResource(R.string.settings_sync_section), onBack) {
         SettingsIntro(stringResource(R.string.settings_sync_intro))
 
+        val joined = state.householdCode.isNotBlank()
+        if (joined) {
+            ForkHouseholdRows(state.householdName, state.householdCode)
+            ForkHouseholdSizeRow(state.householdSize, viewModel::setHouseholdSize)
+        }
+
         SettingsRow(
             icon = Icons.Outlined.Sync,
             title = stringResource(R.string.settings_sync_now),
@@ -125,6 +131,14 @@ fun SyncSettingsScreen(
                     )
                 }
             }
+        }
+        if (joined) {
+            ForkLeaveHouseholdRow(
+                onLeave = {
+                    viewModel.leaveHousehold()
+                    onBack()
+                },
+            )
         }
     }
 }

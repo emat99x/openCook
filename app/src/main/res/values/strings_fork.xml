@@ -19,7 +19,6 @@
     <string name="recipes_folder_merge">Merge</string>
     <string name="recipes_folder_unmark">Unmark folder</string>
     <string name="recipes_folder_merge_hint">“%1$s” already exists. Both collections will be merged.</string>
-    <string name="settings_hub_household_summary_short">%1$s · People: %2$d</string>
     <string name="settings_theme">Theme</string>
     <string name="settings_theme_system">Follow system</string>
     <string name="settings_theme_light">Light</string>
@@ -130,7 +129,7 @@
     <string name="import_tags_title">Take over tags</string>
     <string name="other_apps_title">Import from other apps</string>
     <string name="other_apps_subtitle">Recipes from “Mein Kochbuch”</string>
-    <string name="whats_new_text">dev(2)\n• Use a recipe as an ingredient of another one\n• Shopping list, print and PDF include linked recipes\n• Dialog buttons like \"Next\"\n• Larger folder symbols\n• Update size is rounded correctly\ndev(1)\n• Update message: changes listed per pre-release\n• Dialogs, headings, −/+ buttons and text fields look alike everywhere\n• \"Leave household\" and swipe-to-delete in a strong red\n• Planned meals: ticks and OK in the accent colour\n• New symbol for Material You</string>
+    <string name="whats_new_text">dev(3)\n• Household settings are on More > Sync only\n• Leaving a household keeps your recipes\ndev(2)\n• Use a recipe as an ingredient of another one\n• Shopping list, print and PDF include linked recipes\n• Dialog buttons like \"Next\"\n• Larger folder symbols\n• Update size is rounded correctly\ndev(1)\n• Update message: changes listed per pre-release\n• Dialogs, headings, −/+ buttons and text fields look alike everywhere\n• \"Leave household\" and swipe-to-delete in a strong red\n• Planned meals: ticks and OK in the accent colour\n• New symbol for Material You</string>
     <string name="import_collection_title">Save to which collection?</string>
     <string name="import_collection_none">No collection</string>
     <string name="import_collection_save">Save</string>
@@ -156,4 +155,7 @@
     <string name="link_recipe_none">No matching recipe</string>
     <string name="link_recipe_linked">Linked recipe: %1$s</string>
     <string name="link_recipe_missing">The linked recipe is missing</string>
+    <string name="settings_hub_general_joined">Planned meals, automatic planning, tags</string>
+    <string name="settings_leave_confirm_text_fork">This device leaves the household and returns to first-time setup. Your recipes stay on this phone and are added to a household you join later. Shopping list, pantry and meal plan are removed here.</string>
+    <string name="settings_household_leave_hint_fork">Your recipes stay on this phone</string>
 </resources>

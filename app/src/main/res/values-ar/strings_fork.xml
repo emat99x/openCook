@@ -16,7 +16,6 @@
         <item quantity="many">%1$d وصفة</item>
         <item quantity="other">%1$d وصفة</item>
     </plurals>
-    <string name="settings_hub_household_summary_short">%1$s · عدد الأشخاص: %2$d</string>
     <string name="time_hours">ساعات</string>
     <string name="time_minutes">دقائق</string>
     <string name="oven_title">الفرن</string>
@@ -132,7 +131,7 @@
     <string name="import_tags_title">نقل الوسوم</string>
     <string name="other_apps_title">الاستيراد من تطبيقات أخرى</string>
     <string name="other_apps_subtitle">وصفات من «Mein Kochbuch»</string>
-    <string name="whats_new_text">dev(2)\n• استخدام وصفة كمكوّن لوصفة أخرى\n• قائمة التسوق والطباعة وPDF تشمل الوصفات المرتبطة\n• أزرار الحوارات مثل «التالي»\n• رموز مجلدات أكبر\n• تقريب حجم التحديث بشكل صحيح\ndev(1)\n• رسالة التحديث: التغييرات مقسمة حسب الإصدار التجريبي\n• توحيد الحوارات والعناوين وأزرار −/+ وحقول النص\n• «مغادرة المنزل» والحذف بالسحب باللون الأحمر القوي\n• الوجبات المخططة: علامات الاختيار وزر الموافقة بلون التمييز\n• رمز جديد لـ Material You</string>
+    <string name="whats_new_text">dev(3)\n• إعدادات المنزل في صفحة المزامنة فقط\n• تبقى وصفاتك عند مغادرة المنزل\ndev(2)\n• استخدام وصفة كمكوّن لوصفة أخرى\n• قائمة التسوق والطباعة وPDF تشمل الوصفات المرتبطة\n• أزرار الحوارات مثل «التالي»\n• رموز مجلدات أكبر\n• تقريب حجم التحديث بشكل صحيح\ndev(1)\n• رسالة التحديث: التغييرات مقسمة حسب الإصدار التجريبي\n• توحيد الحوارات والعناوين وأزرار −/+ وحقول النص\n• «مغادرة المنزل» والحذف بالسحب باللون الأحمر القوي\n• الوجبات المخططة: علامات الاختيار وزر الموافقة بلون التمييز\n• رمز جديد لـ Material You</string>
     <string name="import_collection_title">في أي مجموعة تريد الحفظ؟</string>
     <string name="import_collection_none">بدون مجموعة</string>
     <string name="import_collection_save">حفظ</string>
@@ -158,4 +157,7 @@
     <string name="link_recipe_none">لا توجد وصفة مطابقة</string>
     <string name="link_recipe_linked">الوصفة المرتبطة: %1$s</string>
     <string name="link_recipe_missing">الوصفة المرتبطة مفقودة</string>
+    <string name="settings_hub_general_joined">الوجبات المخططة، التخطيط التلقائي، الوسوم</string>
+    <string name="settings_leave_confirm_text_fork">يغادر هذا الجهاز المنزل ويعود إلى الإعداد الأول. تبقى وصفاتك على هذا الهاتف وتُضاف إلى المنزل الذي تنضم إليه لاحقًا. تُحذف هنا قائمة التسوق والمخزن وخطة الوجبات.</string>
+    <string name="settings_household_leave_hint_fork">تبقى وصفاتك على هذا الهاتف</string>
 </resources>

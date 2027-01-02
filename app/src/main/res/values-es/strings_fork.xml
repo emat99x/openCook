@@ -12,7 +12,6 @@
         <item quantity="one">%1$d receta</item>
         <item quantity="other">%1$d recetas</item>
     </plurals>
-    <string name="settings_hub_household_summary_short">%1$s · Personas: %2$d</string>
     <string name="time_hours">Horas</string>
     <string name="time_minutes">Minutos</string>
     <string name="oven_title">Horno</string>
@@ -128,7 +127,7 @@
     <string name="import_tags_title">Copiar etiquetas</string>
     <string name="other_apps_title">Importar de otras apps</string>
     <string name="other_apps_subtitle">Recetas de «Mein Kochbuch»</string>
-    <string name="whats_new_text">dev(2)\n• Usar una receta como ingrediente de otra\n• La lista de compra, impresión y PDF incluyen las recetas enlazadas\n• Botones de diálogo como «Siguiente»\n• Símbolos de carpeta más grandes\n• Tamaño de actualización redondeado\ndev(1)\n• Aviso de actualización: cambios por versión preliminar\n• Diálogos, títulos, botones −/+ y campos unificados\n• «Salir del hogar» y borrar deslizando en rojo intenso\n• Comidas planificadas: casillas y OK en el color de acento\n• Nuevo símbolo para Material You</string>
+    <string name="whats_new_text">dev(3)\n• Los ajustes del hogar están solo en Sincronización\n• Al salir de un hogar se conservan tus recetas\ndev(2)\n• Usar una receta como ingrediente de otra\n• La lista de compra, impresión y PDF incluyen las recetas enlazadas\n• Botones de diálogo como «Siguiente»\n• Símbolos de carpeta más grandes\n• Tamaño de actualización redondeado\ndev(1)\n• Aviso de actualización: cambios por versión preliminar\n• Diálogos, títulos, botones −/+ y campos unificados\n• «Salir del hogar» y borrar deslizando en rojo intenso\n• Comidas planificadas: casillas y OK en el color de acento\n• Nuevo símbolo para Material You</string>
     <string name="import_collection_title">¿En qué colección guardar?</string>
     <string name="import_collection_none">Sin colección</string>
     <string name="import_collection_save">Guardar</string>
@@ -154,4 +153,7 @@
     <string name="link_recipe_none">Ninguna receta coincide</string>
     <string name="link_recipe_linked">Receta enlazada: %1$s</string>
     <string name="link_recipe_missing">Falta la receta enlazada</string>
+    <string name="settings_hub_general_joined">Comidas planificadas, planificación automática, etiquetas</string>
+    <string name="settings_leave_confirm_text_fork">Este dispositivo sale del hogar y vuelve a la configuración inicial. Tus recetas se quedan en este teléfono y se añadirán al hogar al que te unas después. La lista de la compra, la despensa y el plan de comidas se eliminan aquí.</string>
+    <string name="settings_household_leave_hint_fork">Tus recetas se quedan en este teléfono</string>
 </resources>

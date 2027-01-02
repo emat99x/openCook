@@ -256,12 +256,20 @@ class SettingsRepository @Inject constructor(
      *  sync node id and HLC are kept (this device's identity/clock are reusable). */
     suspend fun clearHousehold() {
         dataStore.edit {
+            it[HOUSEHOLD_ID]?.let { id -> it[LEFT_HOUSEHOLD_ID] = id }
             it.remove(HOUSEHOLD_CODE)
             it.remove(HOUSEHOLD_ID)
             it.remove(HOUSEHOLD_NAME)
             it.remove(HOUSEHOLD_META_HLC)
             it.remove(HOUSEHOLD_PIN)
         }
+    }
+
+    /** openCook fork: the household last left, until another one is joined. */
+    suspend fun leftHouseholdIdOnce(): String? = dataStore.data.first()[LEFT_HOUSEHOLD_ID]
+
+    suspend fun clearLeftHouseholdId() {
+        dataStore.edit { it.remove(LEFT_HOUSEHOLD_ID) }
     }
 
     suspend fun householdIdOnce(): String? = dataStore.data.first()[HOUSEHOLD_ID]
@@ -355,6 +363,7 @@ class SettingsRepository @Inject constructor(
         val SERVER_URL = stringPreferencesKey("server_url")
         val HOUSEHOLD_CODE = stringPreferencesKey("household_code")
         val HOUSEHOLD_ID = stringPreferencesKey("household_id")
+        val LEFT_HOUSEHOLD_ID = stringPreferencesKey("left_household_id")
         val HOUSEHOLD_NAME = stringPreferencesKey("household_name")
         val HOUSEHOLD_SIZE = intPreferencesKey("household_size")
         val DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")

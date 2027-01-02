@@ -269,10 +269,8 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
-    /** Leaving wipes the household's local data (recipes, sync log, photos) and clears
-     *  the membership; the app returns to onboarding automatically. Keeping any of it
-     *  would leak private content and — for the sync log — push old messages into a
-     *  freshly-joined household on the next sync round. */
+    /** Leaving removes the household's data and membership but keeps the recipes; the app
+     *  returns to onboarding. A household joined later receives them (see ForkHouseholdCarry). */
     fun leaveHousehold() = viewModelScope.launch { wiper.wipeAndLeave() }
 
     /** Leave local-only mode: with no household joined this sends the app back to

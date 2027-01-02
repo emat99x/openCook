@@ -27,6 +27,7 @@ import com.food.opencook.data.local.dao.MealDayDao
 import com.food.opencook.data.local.dao.MealPlanDao
 import com.food.opencook.data.local.dao.MessageDao
 import com.food.opencook.data.local.dao.PantryDao
+import com.food.opencook.data.local.dao.ForkHouseholdDao
 import com.food.opencook.data.local.dao.ProductCacheDao
 import com.food.opencook.data.local.dao.RecipeDao
 import com.food.opencook.data.local.dao.RecipeLikeDao
@@ -93,4 +94,5 @@ abstract class OpenCookDatabase : RoomDatabase() {
     abstract fun productCacheDao(): ProductCacheDao
     abstract fun groceryOverrideDao(): GroceryOverrideDao
     abstract fun ingredientLinkDao(): IngredientLinkDao
+    abstract fun forkHouseholdDao(): ForkHouseholdDao
 }
