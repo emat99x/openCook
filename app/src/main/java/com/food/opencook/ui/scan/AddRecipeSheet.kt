@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.scan
 
+import androidx.compose.material3.Button
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -211,7 +212,7 @@ fun AddRecipeSheet(
             title = { Text(stringResource(R.string.scan_no_server_title)) },
             text = { Text(stringResource(R.string.scan_no_server)) },
             confirmButton = {
-                TextButton(onClick = {
+                Button(onClick = {
                     explainNoServer = false
                     onDismiss()
                     onOpenSettings()

@@ -232,6 +232,7 @@ class MessageApplier @Inject constructor(
                         unit = str("unit"),
                         name = str("name") ?: "",
                         section = str("section"),
+                        linkedRecipeId = str("linkedRecipeId"),
                     ),
                 )
             }

@@ -4,6 +4,7 @@
 
 package com.food.opencook.ui.recipeimport
 
+import androidx.compose.material3.Button
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -89,7 +90,7 @@ fun ForkCollectionDialog(viewModel: ImportViewModel) {
             }
         },
         confirmButton = {
-            TextButton(onClick = { request.answer.complete(CollectionChoice(selected, request.tags.filter { it in tags })) }) {
+            Button(onClick = { request.answer.complete(CollectionChoice(selected, request.tags.filter { it in tags })) }) {
                 Text(stringResource(R.string.import_collection_save))
             }
         },

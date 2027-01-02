@@ -18,6 +18,8 @@
 
 package com.food.opencook.ui.settings
 
+import com.food.opencook.ui.components.ForkDangerFill
+import androidx.compose.ui.graphics.Color
 import com.food.opencook.ui.components.forkDangerText
 import com.food.opencook.ui.components.ForkStepButton
 import androidx.compose.material3.CheckboxDefaults
@@ -98,13 +100,13 @@ fun HouseholdSettingsScreen(
             title = { Text(stringResource(R.string.settings_leave_confirm_title)) },
             text = { Text(stringResource(R.string.settings_leave_confirm_text)) },
             confirmButton = {
-                TextButton(
+                Button(
                     onClick = {
                         showLeaveConfirm = false
                         viewModel.leaveHousehold()
                         onBack()
                     },
-                    colors = ButtonDefaults.textButtonColors(contentColor = forkDangerText()),
+                    colors = ButtonDefaults.buttonColors(containerColor = ForkDangerFill, contentColor = Color.White),
                 ) { Text(stringResource(R.string.settings_household_leave)) }
             },
             dismissButton = {

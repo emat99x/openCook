@@ -18,6 +18,7 @@
 
 package com.food.opencook.repository
 
+import com.food.opencook.data.export.withSubRecipes
 import com.food.opencook.data.local.Transactor
 import com.food.opencook.sync.FieldChange
 import com.food.opencook.sync.MessageRecorder
@@ -415,7 +416,11 @@ class RecipeRepository @Inject constructor(
         recipeDao.setLastCookedAt(recipeId, dateIso, now)
         recordChanges(listOf(FieldChange(SyncDatasets.RECIPES, recipeId, "lastCookedAt", "\"$dateIso\"")))
         // "Out" half of the pantry cycle: cooking consumes this dish's perishables (staples stay).
-        recipeDao.getByIdOnce(recipeId)?.let { pantryRepository.consume(it.ingredients.map { ing -> ing.name }) }
+        recipeDao.getByIdOnce(recipeId)?.let { recipe ->
+            // openCook fork: cooking it also uses up what its linked recipes need.
+            val used = withSubRecipes(recipe, recipeDao.getAllOnce())
+            pantryRepository.consume(used.ingredients.map { ing -> ing.name })
+        }
     }
 
     /** Set [lastCookedAt] to an exact value (or null) — used to undo a "cooked today" mark. */

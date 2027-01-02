@@ -73,12 +73,12 @@ internal fun RecipeFolderCard(
                 FolderText(name, count, Modifier.weight(1f))
             }
             RecipeLayout.COMPACT -> Column {
-                FolderImage(icon, Modifier.fillMaxWidth().height(105.dp), iconSize = 52.dp)
+                FolderImage(icon, Modifier.fillMaxWidth().height(105.dp), iconSize = 76.dp)
                 // Always two lines, so the tiles of a grid row end at the same height.
                 FolderText(name, count, minTitleLines = 2)
             }
             RecipeLayout.PHOTO -> Column {
-                FolderImage(icon, Modifier.fillMaxWidth().height(150.dp), iconSize = 72.dp)
+                FolderImage(icon, Modifier.fillMaxWidth().height(150.dp), iconSize = 108.dp)
                 FolderText(name, count)
             }
         }

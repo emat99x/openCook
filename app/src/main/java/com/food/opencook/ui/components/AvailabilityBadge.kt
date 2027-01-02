@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.components
 
+import androidx.compose.material3.Button
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -101,7 +102,7 @@ fun AvailabilityBadge(
     if (showDialog) {
         AlertDialog(
             onDismissRequest = { showDialog = false },
-            confirmButton = { TextButton(onClick = { showDialog = false }) { Text(stringResource(R.string.action_ok)) } },
+            confirmButton = { Button(onClick = { showDialog = false }) { Text(stringResource(R.string.action_ok)) } },
             title = { Text(stringResource(R.string.availability_missing_title)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {

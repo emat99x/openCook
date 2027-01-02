@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.discover
 
+import androidx.compose.material3.Button
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -132,7 +133,7 @@ fun DiscoverScreen(
             title = { Text(stringResource(R.string.discover_clear_confirm_title, site.label)) },
             text = { Text(stringResource(R.string.discover_clear_confirm_text, site.label)) },
             confirmButton = {
-                TextButton(
+                Button(
                     onClick = {
                         confirmClear = null
                         BrowserData.clearSite(site.url)

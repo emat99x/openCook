@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.recipes
 
+import androidx.compose.material3.Button
 import com.food.opencook.ui.review.CompactTextField
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.FilterChip
@@ -112,7 +113,7 @@ internal fun DeleteFoldersDialog(folders: Int, recipes: Int, onDelete: () -> Uni
         title = { Text(stringResource(R.string.folder_delete_title)) },
         text = { Text(stringResource(R.string.folder_delete_text, folders, recipes)) },
         confirmButton = {
-            TextButton(onClick = onDelete) {
+            Button(onClick = onDelete) {
                 Text(stringResource(R.string.folder_delete_confirm))
             }
         },
@@ -212,7 +213,7 @@ internal fun EditFolderDialog(
         },
         confirmButton = {
             val renamed = renamable && value.isNotBlank() && value.trim() != name
-            TextButton(
+            Button(
                 onClick = {
                     // First the status: renaming moves the recipes to another folder.
                     cooked?.let(onCooked)
@@ -261,7 +262,7 @@ internal fun EditFoldersDialog(count: Int, onCooked: (Boolean) -> Unit, onDismis
         title = { Text(stringResource(R.string.folders_marked, count)) },
         text = { CookedChips(cooked) { cooked = it } },
         confirmButton = {
-            TextButton(onClick = { cooked?.let(onCooked) }, enabled = cooked != null) {
+            Button(onClick = { cooked?.let(onCooked) }, enabled = cooked != null) {
                 Text(stringResource(R.string.recipes_bulk_apply))
             }
         },

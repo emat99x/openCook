@@ -73,12 +73,14 @@ internal fun CompactTextField(
     // Drawn inside the field: the decoration box would make room for a 48 dp icon.
     leadingIcon: (@Composable () -> Unit)? = null,
     supportingText: (@Composable () -> Unit)? = null,
+    readOnly: Boolean = false,
 ) {
     val interaction = remember { MutableInteractionSource() }
     val colors = OutlinedTextFieldDefaults.colors()
     BasicTextField(
         value = value,
         onValueChange = onValueChange,
+        readOnly = readOnly,
         // The label overlaps the top of the frame; keep room for that half.
         modifier = (if (label != null) modifier.semantics(mergeDescendants = true) {}.padding(top = 7.dp) else modifier)
             .defaultMinSize(minWidth = 64.dp, minHeight = CompactMinHeight),

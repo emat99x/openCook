@@ -18,6 +18,8 @@
 
 package com.food.opencook.ui.review
 
+import androidx.compose.material3.Button
+import androidx.compose.material.icons.outlined.Link
 import com.food.opencook.ui.components.ForkStepButton
 import com.food.opencook.util.OvenText
 import com.food.opencook.util.OvenMode
@@ -433,10 +435,10 @@ private fun CropDialog(
                 }
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
-                OutlinedButton(onClick = onCancel, modifier = Modifier.weight(1f)) {
+                TextButton(onClick = onCancel, modifier = Modifier.weight(1f)) {
                     Text(stringResource(R.string.crop_cancel))
                 }
-                FilledTonalButton(
+                Button(
                     onClick = { onApply(rect[0], rect[1], rect[2], rect[3]) },
                     modifier = Modifier.weight(1f),
                 ) {
@@ -509,7 +511,17 @@ fun IngredientsStep(
     viewModel: ReviewViewModel,
     index: Int,
 ) {
+    val allRecipes by viewModel.allRecipes.collectAsStateWithLifecycle()
+    var linking by remember { mutableStateOf(false) }
+    if (linking) {
+        LinkRecipeDialog(
+            recipes = linkable(allRecipes, recipe.id),
+            onPick = { viewModel.linkRecipe(index, it); linking = false },
+            onDismiss = { linking = false },
+        )
+    }
     ReorderableCardList(
+        onLink = { linking = true },
         items = recipe.ingredients,
         key = { it.rowKey },
         emptyHint = stringResource(R.string.wizard_no_ingredients),
@@ -543,6 +555,8 @@ fun IngredientsStep(
             onPasteList = { text -> viewModel.pasteIngredients(index, i, text) },
             onApplySuggestion = { viewModel.applySuggestion(index, i) },
             onRemove = { viewModel.removeIngredient(index, i) },
+            linkedName = allRecipes.firstOrNull { it.recipe.id == ingredient.linkedRecipeId }?.recipe?.name
+                ?: ingredient.name.takeIf { n -> allRecipes.any { it.recipe.name.equals(n.trim(), ignoreCase = true) } },
         )
     }
 }
@@ -556,6 +570,7 @@ private fun IngredientCard(
     onPasteList: (String) -> Unit,
     onApplySuggestion: () -> Unit,
     onRemove: () -> Unit,
+    linkedName: String? = null,
 ) {
     Card(
         modifier.fillMaxWidth(),
@@ -598,9 +613,12 @@ private fun IngredientCard(
                         onValueChange = { v -> onChange { it.copy(unit = v) } },
                         label = { Text(stringResource(R.string.wizard_ingredient_unit)) },
                         singleLine = true,
+                        // The amount counts in the linked recipe's own unit.
+                        readOnly = ingredient.linkedRecipeId != null,
                         modifier = Modifier.weight(1f).then(fieldModifier),
                     )
                 }
+                if (ingredient.linkedRecipeId != null) LinkedRecipeNote(linkedName)
                 when {
                     ingredient.suggestion != null -> TextButton(onClick = onApplySuggestion) {
                         Text(
@@ -1081,6 +1099,7 @@ private fun <T> ReorderableCardList(
     onMove: (from: Int, to: Int) -> Unit,
     extraLabel: String? = null,
     onExtra: () -> Unit = {},
+    onLink: (() -> Unit)? = null,
     card: @Composable (i: Int, item: T, modifier: Modifier, fieldModifier: Modifier) -> Unit,
 ) {
     val listState = rememberLazyListState()
@@ -1128,15 +1147,20 @@ private fun <T> ReorderableCardList(
                 }
             }
         }
-        FilledTonalButton(
-            onClick = onAdd,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = Spacing.screen, vertical = Spacing.sm),
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = Spacing.screen, vertical = Spacing.sm),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
         ) {
-            Icon(Icons.Outlined.Add, contentDescription = null)
-            Spacer(Modifier.width(Spacing.xs))
-            Text(addLabel)
+            FilledTonalButton(onClick = onAdd, modifier = Modifier.weight(1f)) {
+                Icon(Icons.Outlined.Add, contentDescription = null)
+                Spacer(Modifier.width(Spacing.xs))
+                Text(addLabel)
+            }
+            if (onLink != null) {
+                FilledTonalButton(onClick = onLink) {
+                    Icon(Icons.Outlined.Link, contentDescription = stringResource(R.string.link_recipe))
+                }
+            }
         }
         if (extraLabel != null) {
             FilledTonalButton(

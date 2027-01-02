@@ -18,6 +18,9 @@
 
 package com.food.opencook.ui.recipes
 
+import com.food.opencook.data.export.times
+import com.food.opencook.data.export.usedRecipes
+import com.food.opencook.data.export.withSubRecipes
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
 import com.food.opencook.data.export.scaledTo
@@ -66,7 +69,7 @@ data class PlannedDish(val name: String, val imageModel: Any?)
 
 @HiltViewModel
 class RecipeDetailViewModel @Inject constructor(
-    savedStateHandle: SavedStateHandle,
+    private val savedStateHandle: SavedStateHandle,
     private val repository: RecipeRepository,
     private val shoppingRepository: ShoppingRepository,
     private val pantryRepository: PantryRepository,
@@ -93,17 +96,28 @@ class RecipeDetailViewModel @Inject constructor(
         val ok = details != null && runCatching {
             // The PDF is for cooking from, so it shows the portions chosen on screen; the
             // other formats are the recipe as stored.
-            val shown = if (format == ExportFormat.PDF) details.scaledTo(_targetServings.value) else details
-            exporter.export(shown, target, format)
+            val pdf = format == ExportFormat.PDF
+            val shown = if (pdf) details.scaledTo(_targetServings.value) else details
+            exporter.export(shown, target, format, if (pdf) linkedFor(details) else emptyList())
         }.isSuccess
         onResult(ok)
     }
+
+    /** The recipes [details] uses, in the amounts the chosen portions need. */
+    private suspend fun linkedFor(details: RecipeWithDetails): List<RecipeWithDetails> {
+        val factor = _targetServings.value?.let { Numbers.scaleFor(details.recipe.portions, it) } ?: 1.0
+        return usedRecipes(details, repository.getAllRecipesOnce(), factor).map { it.details.times(it.factor) }
+    }
+
+    /** All recipes, to resolve the ingredient lines that link to one. */
+    val allRecipes: StateFlow<List<RecipeWithDetails>> =
+        repository.observeRecipes().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     /** The recipe as PDF with the chosen portions; [onResult] gets null if that failed. */
     fun buildPdf(onResult: (name: String, pdf: ByteArray?) -> Unit) = viewModelScope.launch {
         val details = repository.getRecipeOnce(recipeId)
         val pdf = details?.let {
-            withContext(Dispatchers.Default) { runCatching { exporter.pdf(it.scaledTo(_targetServings.value)) }.getOrNull() }
+            withContext(Dispatchers.Default) { runCatching { exporter.pdf(it.scaledTo(_targetServings.value), linkedFor(it)) }.getOrNull() }
         }
         onResult(suggestedFileName(ExportFormat.PDF), pdf)
     }
@@ -119,7 +133,7 @@ class RecipeDetailViewModel @Inject constructor(
     fun addToShoppingList(onDone: (added: Boolean) -> Unit) = viewModelScope.launch {
         val added = recipe.value?.let { r ->
             val scale = _targetServings.value?.let { Numbers.scaleFor(r.recipe.portions, it) } ?: 1.0
-            shoppingRepository.addFromRecipe(r, scale = scale)
+            shoppingRepository.addFromRecipe(withSubRecipes(r, repository.getAllRecipesOnce(), scale))
         } != null
         onDone(added)
     }
@@ -147,7 +161,8 @@ class RecipeDetailViewModel @Inject constructor(
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
 
     /** Target portions for the scaling stepper; null = show the recipe's own servings. */
-    private val _targetServings = MutableStateFlow<Double?>(null)
+    private val _targetServings =
+        MutableStateFlow(savedStateHandle.get<String>(Routes.ARG_SERVINGS)?.toDoubleOrNull())
     val targetServings: StateFlow<Double?> = _targetServings.asStateFlow()
 
     fun setServings(value: Double) { if (value > 0) _targetServings.value = value }
@@ -407,7 +422,9 @@ class RecipeDetailViewModel @Inject constructor(
 
     /** All of a recipe's ingredients are covered by the pantry — same notion as the "Alles da" badge. */
     private suspend fun fullyInPantry(rid: String): Boolean {
-        val r = repository.getRecipeOnce(rid) ?: return false
+        val stored = repository.getRecipeOnce(rid) ?: return false
+        // Linked recipes count with their ingredients, not as an item of their own.
+        val r = withSubRecipes(stored, repository.getAllRecipesOnce())
         val pantry = pantryRepository.stockedNames()
         val names = r.ingredients.map { it.name.trim() }.filter { it.isNotEmpty() }
         return names.isNotEmpty() && names.all { IngredientMatch.containsLike(pantry, it) }

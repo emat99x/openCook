@@ -581,7 +581,7 @@ fun RecipesScreen(
             title = { Text(pluralStringResource(R.plurals.recipes_delete_selected_title, count, count)) },
             text = { Text(pluralStringResource(R.plurals.recipes_delete_selected_text, count)) },
             confirmButton = {
-                TextButton(onClick = {
+                Button(onClick = {
                     confirmDelete = false
                     viewModel.deleteSelected()
                 }) { Text(stringResource(R.string.action_delete)) }
