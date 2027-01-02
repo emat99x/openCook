@@ -14,3 +14,17 @@ jobs:
       - run: ./gradlew assembleDebug testDebugUnitTest
       - if: failure()
         run: grep -rh -A8 '<failure' app/build/test-results || true
+      - name: Enable KVM
+        if: success()
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_6
+          script: ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.food.opencook.ForkLeaveHouseholdTest,com.food.opencook.RecipeDaoTest,com.food.opencook.ForkMigrationTest,com.food.opencook.ForkUiFlowTest
+      - if: always()
+        run: grep -rhE -A12 '<testsuite|<testcase|<failure' app/build/outputs/androidTest-results/connected | head -150 || echo NO-RESULTS
