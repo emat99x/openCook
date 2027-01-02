@@ -5,7 +5,7 @@
 # openCook – ematlabs version
 
 At its core this is **[openCook](https://github.com/oliexdev/openCook)** by olie.xdev, essentially unchanged:
-open source, no tracking, no ads. I have extended it with my own ideas and features. It is not an official
+open source, no tracking, no ads. I have extended it with my own ideas, features and some visual changes. It is not an official
 release of the original project, so please report problems with this version
 [here](https://github.com/ematlabs/openCook/issues), not to the original author.
 
@@ -98,8 +98,8 @@ every release is available here under its version tag.
 
 # The original openCook
 
-Everything below is the README of the original project. Its download links, F-Droid badge and donation
-links belong to the original app and its author.
+Everything below is the README of the original project. Its download links and F-Droid badge belong to the
+original app and its author.
 
 &nbsp; <img src="docs/original-icon.png" alt="openCook logo" height="60"/> &nbsp;openCook [![CI](https://github.com/oliexdev/openCook/actions/workflows/ci.yml/badge.svg)](https://github.com/oliexdev/openCook/actions/workflows/ci.yml)
 =========
@@ -224,10 +224,6 @@ Full guides live in [`docs/wiki/`](docs/wiki/README.md) — a **user** track (ho
 openCook has no ads, no tracking, and asks for no unnecessary permissions. There's no account and
 nothing in the cloud. Any AI runs on **your own** server, the family sync stays on your home
 network, and family members join with a simple invite code.
-
-# Donations :heart:
-
-If you would like to support this project's further development, the creator of this project or the continuous maintenance of this project, feel free to donate via [![PayPal Donation](https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=H5KSTQA6TKTE4&source=url) or become a [![GitHub Sponsor](https://img.shields.io/badge/sponsor-30363D?style=for-the-badge&logo=GitHub-Sponsors&logoColor=#white)](https://github.com/sponsors/oliexdev). Your donation is highly appreciated. Thank you!
 
 # Contributing :+1:
 

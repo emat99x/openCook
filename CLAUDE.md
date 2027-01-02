@@ -24,7 +24,7 @@ GitHub steps yourself.
 - **README:** everything below "The original openCook" (text, logo `docs/original-icon.png`,
   screenshots) is the original project's. Change it only when an update from the original source is
   merged into this fork. The fork's own part above it must stay complete then, and all features
-  of the fork must keep working.
+  of the fork must keep working. Exception: the donation links were removed and stay out.
 - **Save intermediate work.** Commit and push every finished item to its own working branch, so
   nothing is lost when a session is interrupted. Such a push publishes nothing.
 - **Screenshots only when the maintainer explicitly asks for them.** Tests run without them.

@@ -30,4 +30,7 @@ into `strings_fork.xml`; touch upstream files only where a call or a field has t
   `<release>` or `<release>-dev(<n>)`, and pre-releases must stay marked as such.
 - **Source field.** `recipes.sourceUrl` holds free text or a web address (`openCookSource` in
   exports for text).
+- **Donation links.** Removed on the maintainer's wish (`.github/FUNDING.yml`, the "Support" row under
+  About, the README section). Do not bring them back with an update.
+- **Base version.** After merging upstream, update `UPSTREAM_BASE` in `AboutScreen.kt`.
 - **Application id** `com.food.opencook.emat99x`, so the fork installs next to the original.

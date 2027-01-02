@@ -13,7 +13,7 @@
         <item quantity="other">%1$d Rezepte</item>
     </plurals>
     <string name="about_fork">Basiert auf openCook</string>
-    <string name="about_fork_subtitle">Von olie.xdev, GPL v3: github.com/oliexdev/openCook</string>
+    <string name="about_fork_subtitle">openCook %1$s von olie.xdev, GPL v3: github.com/oliexdev/openCook</string>
     <string name="recipes_folder_rename">Sammlung umbenennen</string>
     <string name="recipes_folder_rename_confirm">Umbenennen</string>
     <string name="recipes_folder_merge">Zusammenführen</string>

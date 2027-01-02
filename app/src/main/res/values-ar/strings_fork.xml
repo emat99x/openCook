@@ -96,7 +96,7 @@
     <string name="incoming_import_count">استيراد (%1$d)</string>
     <string name="incoming_unsupported">لا يمكن لـ openCook استيراد هذا الملف. الصيغ المدعومة: JSON وMarkdown وZIP.</string>
     <string name="about_fork">مبني على openCook</string>
-    <string name="about_fork_subtitle">من olie.xdev، رخصة GPL v3: github.com/oliexdev/openCook</string>
+    <string name="about_fork_subtitle">openCook %1$s من olie.xdev، رخصة GPL v3: github.com/oliexdev/openCook</string>
     <string name="recipes_folder_rename">إعادة تسمية المجموعة</string>
     <string name="recipes_folder_rename_confirm">إعادة التسمية</string>
     <string name="recipes_folder_merge">دمج</string>

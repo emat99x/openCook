@@ -26,7 +26,6 @@ import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.Gavel
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.material.icons.outlined.ForkRight
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
@@ -37,7 +36,9 @@ import com.food.opencook.R
 private const val REPO_URL = "https://github.com/oliexdev/openCook"
 private const val FORK_URL = "https://github.com/ematlabs/openCook"
 private const val LICENSE_URL = "https://www.gnu.org/licenses/gpl-3.0.html"
-private const val SPONSOR_URL = "https://github.com/sponsors/oliexdev"
+
+// openCook fork: the original version this fork is built on. Update after merging upstream (FORK.md).
+private const val UPSTREAM_BASE = "0.5+4 (e4616fa)"
 
 @Composable
 fun AboutScreen(onBack: () -> Unit) {
@@ -74,7 +75,7 @@ fun AboutScreen(onBack: () -> Unit) {
         SettingsRow(
             icon = Icons.Outlined.ForkRight,
             title = stringResource(R.string.about_fork),
-            subtitle = stringResource(R.string.about_fork_subtitle),
+            subtitle = stringResource(R.string.about_fork_subtitle, UPSTREAM_BASE),
             onClick = { open(REPO_URL) },
             showChevron = true,
         )
@@ -82,13 +83,6 @@ fun AboutScreen(onBack: () -> Unit) {
             icon = Icons.Outlined.Lock,
             title = stringResource(R.string.about_privacy),
             subtitle = stringResource(R.string.about_privacy_subtitle),
-        )
-        SettingsRow(
-            icon = Icons.Outlined.Favorite,
-            title = stringResource(R.string.about_support),
-            subtitle = stringResource(R.string.about_support_subtitle),
-            onClick = { open(SPONSOR_URL) },
-            showChevron = true,
         )
     }
 }

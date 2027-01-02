@@ -92,7 +92,7 @@
     <string name="incoming_import_count">Importar (%1$d)</string>
     <string name="incoming_unsupported">openCook no puede importar este archivo. Admite JSON, Markdown y ZIP.</string>
     <string name="about_fork">Basado en openCook</string>
-    <string name="about_fork_subtitle">De olie.xdev, GPL v3: github.com/oliexdev/openCook</string>
+    <string name="about_fork_subtitle">openCook %1$s de olie.xdev, GPL v3: github.com/oliexdev/openCook</string>
     <string name="recipes_folder_rename">Cambiar nombre de la colección</string>
     <string name="recipes_folder_rename_confirm">Cambiar nombre</string>
     <string name="recipes_folder_merge">Combinar</string>
