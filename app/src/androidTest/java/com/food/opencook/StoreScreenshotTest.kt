@@ -300,6 +300,79 @@ class StoreScreenshotTest {
     }
 
     @Test
+    fun linkWalk() {
+        val report = StringBuilder()
+        var failed = 0
+        fun note(line: String) { report.appendLine(line); android.util.Log.i("GUIWALK", line) }
+        fun check(name: String, block: () -> Unit) {
+            runCatching(block).onSuccess { note("PASS $name") }
+                .onFailure { failed++; note("FAIL $name: ${it.message?.take(700)}") }
+        }
+        fun icon(id: Int) = compose.onAllNodesWithContentDescription(string(id)).onFirst()
+        fun seen(part: String) { compose.onAllNodesWithText(part, substring = true).onFirst().assertExists() }
+        fun new(name: String, id: String, line: String, amount: Double, unit: String) = runBlocking {
+            recipes.saveRecipe(
+                recipe = RecipeEntity(id = id, name = name, servings = 4, createdAt = System.currentTimeMillis(), updatedAt = 1),
+                ingredients = listOf(IngredientEntity("$id-0", id, 0, amount, unit, line)),
+                instructions = listOf(InstructionEntity("$id-s", id, 0, "Kochen.")),
+                nutrition = null,
+                images = emptyList(),
+            )
+        }
+
+        localeManager().applicationLocales = LocaleList.forLanguageTags("de")
+        Thread.sleep(2000)
+        runBlocking { settings.setCollectionFolders(false); settings.setRecipeLayout("COMPACT"); settings.setDynamicColor(false) }
+        nightMode(false)
+        new("Testsauce", "sauce", "Milch", 1000.0, "ml")
+        new("Testauflauf", "dish", "Nudeln", 250.0, "g")
+        scenario.close()
+        context.getSharedPreferences("fork_whats_new", Context.MODE_PRIVATE).edit().putString("seen", "old").commit()
+        scenario = ActivityScenario.launch(Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        Thread.sleep(2500); settle()
+
+        check("update message") { seen("dev(2)"); click(string(R.string.backup_ok)) }
+        open(R.string.nav_recipes); Thread.sleep(1500)
+        check("link in editor and save") {
+            click("Testauflauf")
+            icon(R.string.recipe_edit).performClick(); settle()
+            click(string(R.string.wizard_next)); Thread.sleep(800)
+            icon(R.string.link_recipe).performClick(); settle()
+            compose.onNode(hasSetTextAction() and hasAnyAncestor(isDialog())).performTextReplacement("sauce"); settle()
+            click("Testsauce")
+            seen(string(R.string.link_recipe_linked, "Testsauce"))
+            repeat(3) { click(string(R.string.wizard_next)); Thread.sleep(800) }
+            click(string(R.string.review_save)); Thread.sleep(2000)
+            val line = runBlocking { recipes.getRecipeOnce("dish")!!.ingredients.first { it.name == "Testsauce" } }
+            assertEquals("sauce", line.linkedRecipeId)
+            assertEquals(4.0, line.quantity!!, 0.001)
+        }
+        check("open linked recipe with scaled portions") {
+            compose.onAllNodes(hasText("+") and hasClickAction()).onFirst().performScrollTo().performClick(); settle()
+            compose.onAllNodesWithText("Testsauce", substring = true).onFirst().performScrollTo().performClick(); settle(); Thread.sleep(1500)
+            seen("1250")
+        }
+        check("back to the dish keeps its portions") {
+            icon(R.string.back).performClick(); settle(); Thread.sleep(800)
+            seen("312")
+        }
+        check("shopping list gets the ingredients") {
+            compose.onAllNodesWithContentDescription(string(R.string.shopping_add_from_recipe)).onFirst().performScrollTo().performClick()
+            settle(); Thread.sleep(1500)
+            val items = runBlocking { shopping.observeItems().first() }.joinToString { "${it.text}=${it.quantity}" }
+            assertTrue(items, items.contains("Milch=1250") && items.contains("Nudeln=312") && !items.contains("Testsauce"))
+        }
+        check("print dialog opens") {
+            compose.onAllNodesWithContentDescription(string(R.string.recipe_print)).onFirst().performScrollTo().performClick()
+            Thread.sleep(4000)
+            val top = shell("dumpsys activity activities")
+            assertTrue("no print dialog", top.contains("printspooler"))
+        }
+        note("failed: $failed")
+        assertEquals(report.toString(), 0, failed)
+    }
+
+    @Test
     fun captureStoreScreenshots() {
         // Dark theme throughout; the recipe detail shows the light one.
         open(R.string.nav_recipes)
