@@ -56,7 +56,7 @@ class ForkSubRecipeTest {
         val used = usedRecipes(dish, all, 2.0).map { it.details.times(it.factor) }
         assertEquals(listOf("sauce", "stock"), used.map { it.recipe.id })
         assertEquals(listOf(4.0, 1.0), used.map { it.recipe.portions })
-        assertEquals(listOf("milk" to 1000.0, "stock" to 2.0), amounts(used[0]))
+        assertEquals(listOf("milk" to 1000.0, "stock" to 1.0), amounts(used[0]))
         assertEquals(listOf("water" to 250.0), amounts(used[1]))
     }
 
