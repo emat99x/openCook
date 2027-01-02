@@ -129,10 +129,10 @@ class ForkUiFlowTest {
 
         tapIcon("Edit")
         tap("Next")
-        tapIcon("Link recipe")
+        tapIcon("Link a recipe")
         tap("Sauce")
         tapIcon("Remove link")
-        compose.waitUntilAtLeastOneExists(hasContentDescription("Link recipe"), 15_000)
+        compose.waitUntilAtLeastOneExists(hasContentDescription("Link a recipe"), 15_000)
         waitFor("Eggs")
         waitFor("4-6")
 
