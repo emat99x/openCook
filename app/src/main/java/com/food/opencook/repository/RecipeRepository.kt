@@ -369,6 +369,17 @@ class RecipeRepository @Inject constructor(
         recordChanges(tombstones)
     }
 
+    /** openCook fork: replace the lines of [details] that have an entry in [fixed] (by id). */
+    suspend fun updateIngredients(details: RecipeWithDetails, fixed: Map<String, IngredientEntity>) {
+        write(
+            details.recipe.copy(updatedAt = System.currentTimeMillis()),
+            details.ingredients.map { fixed[it.id] ?: it },
+            details.instructions,
+            details.nutrition,
+            details.images,
+        )
+    }
+
     // --- Feedback (planner signals) ---------------------------------------
 
     /** This device's own like state for a recipe (drives the heart toggle). */

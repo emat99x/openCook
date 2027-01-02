@@ -159,4 +159,10 @@
     <string name="settings_leave_confirm_text_fork">This device leaves the household and returns to first-time setup. Your recipes stay on this phone and are added to a household you join later. Shopping list, pantry and meal plan are removed here.</string>
     <string name="settings_household_leave_hint_fork">Your recipes stay on this phone</string>
     <string name="ingredients_for">Ingredients for</string>
+    <string name="ingredient_check">Check ingredients</string>
+    <string name="ingredient_check_hint">Move amounts and units from the name into their own fields</string>
+    <string name="ingredient_check_none">Nothing to correct.</string>
+    <string name="ingredient_check_columns">Amount  |  Unit  |  Name</string>
+    <string name="ingredient_check_all">Select all</string>
+    <string name="ingredient_check_apply">Correct (%1$d)</string>
 </resources>

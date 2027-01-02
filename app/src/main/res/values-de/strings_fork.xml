@@ -157,4 +157,10 @@
     <string name="settings_leave_confirm_text_fork">Dieses Gerät trennt sich vom Haushalt und kehrt zur Ersteinrichtung zurück. Deine Rezepte bleiben auf diesem Handy und kommen in einen Haushalt mit, dem du später beitrittst. Einkaufsliste, Vorrat und Essensplan werden hier entfernt.</string>
     <string name="settings_household_leave_hint_fork">Deine Rezepte bleiben auf diesem Handy</string>
     <string name="ingredients_for">Zutaten für</string>
+    <string name="ingredient_check">Zutaten prüfen</string>
+    <string name="ingredient_check_hint">Mengen und Einheiten aus der Bezeichnung in die richtigen Felder verschieben</string>
+    <string name="ingredient_check_none">Nichts zu korrigieren.</string>
+    <string name="ingredient_check_columns">Menge  |  Einheit  |  Bezeichnung</string>
+    <string name="ingredient_check_all">Alle auswählen</string>
+    <string name="ingredient_check_apply">Korrigieren (%1$d)</string>
 </resources>

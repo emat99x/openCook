@@ -157,4 +157,10 @@
     <string name="settings_leave_confirm_text_fork">Este dispositivo sale del hogar y vuelve a la configuración inicial. Tus recetas se quedan en este teléfono y se añadirán al hogar al que te unas después. La lista de la compra, la despensa y el plan de comidas se eliminan aquí.</string>
     <string name="settings_household_leave_hint_fork">Tus recetas se quedan en este teléfono</string>
     <string name="ingredients_for">Ingredientes para</string>
+    <string name="ingredient_check">Revisar ingredientes</string>
+    <string name="ingredient_check_hint">Mover cantidades y unidades del nombre a sus campos</string>
+    <string name="ingredient_check_none">Nada que corregir.</string>
+    <string name="ingredient_check_columns">Cantidad  |  Unidad  |  Nombre</string>
+    <string name="ingredient_check_all">Seleccionar todo</string>
+    <string name="ingredient_check_apply">Corregir (%1$d)</string>
 </resources>

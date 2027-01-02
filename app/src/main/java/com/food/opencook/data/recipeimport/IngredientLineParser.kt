@@ -120,7 +120,7 @@ object IngredientLineParser {
      * "cuillère à café"), so a single-token test would leave them in the name.
      * A unit is only taken when something is left over to be the ingredient name.
      */
-    private fun splitUnit(rest: String): Pair<String?, String> {
+    internal fun splitUnit(rest: String): Pair<String?, String> {
         if (rest.isBlank()) return null to rest
         val parts = rest.trim().split(Regex("\\s+"))
         for (n in minOf(MAX_UNIT_WORDS, parts.size - 1) downTo 1) {

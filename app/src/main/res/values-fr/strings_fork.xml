@@ -157,4 +157,10 @@
     <string name="settings_leave_confirm_text_fork">Cet appareil quitte le foyer et revient à la configuration initiale. Vos recettes restent sur ce téléphone et seront ajoutées au foyer que vous rejoindrez plus tard. La liste de courses, le garde-manger et le menu sont supprimés ici.</string>
     <string name="settings_household_leave_hint_fork">Vos recettes restent sur ce téléphone</string>
     <string name="ingredients_for">Ingrédients pour</string>
+    <string name="ingredient_check">Vérifier les ingrédients</string>
+    <string name="ingredient_check_hint">Déplacer quantités et unités du nom vers leurs champs</string>
+    <string name="ingredient_check_none">Rien à corriger.</string>
+    <string name="ingredient_check_columns">Quantité  |  Unité  |  Nom</string>
+    <string name="ingredient_check_all">Tout sélectionner</string>
+    <string name="ingredient_check_apply">Corriger (%1$d)</string>
 </resources>
