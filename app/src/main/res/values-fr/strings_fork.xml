@@ -156,4 +156,5 @@
     <string name="settings_hub_general_joined">Repas prévus, planification automatique, tags</string>
     <string name="settings_leave_confirm_text_fork">Cet appareil quitte le foyer et revient à la configuration initiale. Vos recettes restent sur ce téléphone et seront ajoutées au foyer que vous rejoindrez plus tard. La liste de courses, le garde-manger et le menu sont supprimés ici.</string>
     <string name="settings_household_leave_hint_fork">Vos recettes restent sur ce téléphone</string>
+    <string name="ingredients_for">Ingrédients pour</string>
 </resources>

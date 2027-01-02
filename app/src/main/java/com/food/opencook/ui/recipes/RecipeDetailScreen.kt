@@ -731,17 +731,19 @@ private fun IngredientsSection(
     if (data.ingredients.isEmpty()) return
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
         if (showDivider) HorizontalDivider()
-        Text(stringResource(R.string.review_ingredients), style = MaterialTheme.typography.titleMedium)
-
         // Portions stepper — scales the displayed amounts (only if servings is known).
+        // openCook fork: heading and stepper are one line, as in the PDF: "Ingredients for 4 servings".
         val baseServings = data.recipe.portions
         val effectiveServings = targetServings ?: baseServings
         if (baseServings != null && baseServings > 0 && effectiveServings != null) {
             PortionScaler(
+                label = stringResource(R.string.ingredients_for),
                 value = effectiveServings,
                 unit = ServingsUnit.custom(data.recipe.servingsUnit) ?: stringResource(R.string.review_servings),
                 onChange = onServings,
             )
+        } else {
+            Text(stringResource(R.string.review_ingredients), style = MaterialTheme.typography.titleMedium)
         }
         val factor = Numbers.scaleFor(baseServings, effectiveServings ?: (baseServings ?: 1.0))
         // A tap ticks an ingredient off — got it out, or used it — and a second tap undoes it.

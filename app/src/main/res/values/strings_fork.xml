@@ -158,4 +158,5 @@
     <string name="settings_hub_general_joined">Planned meals, automatic planning, tags</string>
     <string name="settings_leave_confirm_text_fork">This device leaves the household and returns to first-time setup. Your recipes stay on this phone and are added to a household you join later. Shopping list, pantry and meal plan are removed here.</string>
     <string name="settings_household_leave_hint_fork">Your recipes stay on this phone</string>
+    <string name="ingredients_for">Ingredients for</string>
 </resources>
