@@ -271,7 +271,7 @@ class RecipeExportTest {
         val text = MessageText.recipe(sample(), servings = 2.0, labels = messageLabels)
         assertTrue(text, text.contains("2 Portionen"))
         assertTrue(text, text.contains("- 125 g Mehl"))
-        assertTrue(text, text.contains("- 1.5 Eier"))
+        assertTrue(text, text.contains("- 1,5 Eier"))
         // Nothing the chat can't show: no Markdown headings, no nutrition table, no notes.
         assertFalse(text, text.contains("#") || text.contains("|") || text.contains("ruhen"))
     }
