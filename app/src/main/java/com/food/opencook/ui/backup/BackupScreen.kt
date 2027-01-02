@@ -18,6 +18,8 @@
 
 package com.food.opencook.ui.backup
 
+import com.food.opencook.data.recipeimport.newerThanApp
+import com.food.opencook.ui.recipeimport.NewerVersionWarning
 import androidx.compose.material3.TextButton
 import androidx.activity.compose.BackHandler
 import androidx.compose.material.icons.outlined.MoveToInbox
@@ -126,6 +128,7 @@ fun BackupScreen(
                             counts.images,
                         ),
                     )
+                    newerThanApp(p.manifest.appVersionName)?.let { NewerVersionWarning(it) }
                     p.manifest.householdName?.let {
                         Text(stringResource(R.string.backup_restore_confirm_household, it))
                     }

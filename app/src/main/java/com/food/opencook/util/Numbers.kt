@@ -36,8 +36,8 @@ object Numbers {
     }
 
     /** "400 g Nudeln" / "1 Bund Basilikum" / "Salz" — display join of quantity+unit+name. */
-    fun displayIngredient(quantity: Double?, unit: String?, name: String): String =
-        listOfNotNull(formatQuantity(quantity), unit?.takeIf { it.isNotBlank() }, name.takeIf { it.isNotBlank() })
+    fun displayIngredient(quantity: Double?, unit: String?, name: String, quantityMax: Double? = null): String =
+        listOfNotNull(Quantities.format(quantity, quantityMax), unit?.takeIf { it.isNotBlank() }, name.takeIf { it.isNotBlank() })
             .joinToString(" ")
 
     /**

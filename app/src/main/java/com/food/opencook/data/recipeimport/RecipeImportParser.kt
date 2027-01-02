@@ -144,6 +144,7 @@ object RecipeImportParser {
             url = extractPageUrl(obj),
             openCookSource = obj.firstString("openCookSource"),
             openCookLastCookedAt = obj.firstString("openCookLastCookedAt"),
+            openCookAppVersion = obj.firstString("openCookAppVersion"),
             openCookCreatedAt = obj.firstString("openCookCreatedAt")?.toLongOrNull(),
             openCookUpdatedAt = obj.firstString("openCookUpdatedAt")?.toLongOrNull(),
         )
@@ -163,6 +164,8 @@ object RecipeImportParser {
                 name = n,
                 openCookId = o.firstString("openCookId"),
                 openCookSection = o.firstString("openCookSection"),
+                openCookRecipeId = o.firstString("openCookRecipeId"),
+                openCookQuantityMax = o.firstString("openCookQuantityMax")?.toDoubleOrNull(),
             )
         }
         return items.ifEmpty { null }

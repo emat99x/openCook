@@ -129,7 +129,7 @@
     <string name="import_tags_title">Take over tags</string>
     <string name="other_apps_title">Import from other apps</string>
     <string name="other_apps_subtitle">Recipes from “Mein Kochbuch”</string>
-    <string name="whats_new_text">dev(3)\n• Household settings are on More > Sync only\n• Leaving a household keeps your recipes\ndev(2)\n• Use a recipe as an ingredient of another one\n• Shopping list, print and PDF include linked recipes\n• Dialog buttons like \"Next\"\n• Larger folder symbols\n• Update size is rounded correctly\ndev(1)\n• Update message: changes listed per pre-release\n• Dialogs, headings, −/+ buttons and text fields look alike everywhere\n• \"Leave household\" and swipe-to-delete in a strong red\n• Planned meals: ticks and OK in the accent colour\n• New symbol for Material You</string>
+    <string name="whats_new_text">dev(4)\n• Recipe view: “Ingredients for 4 servings” in one line\n• Amounts can be ranges such as 4-6\n• Experimental: check and correct ingredients\n• Warning for files from a newer app version\n• Delete buttons in confirmations are red; deleting a step is confirmed\n• Copy a recipe (select it, then the pencil)\n• Link symbol in the ingredient field; tap again to unlink\ndev(3)\n• Household settings are on More > Sync only\n• Leaving a household keeps your recipes\ndev(2)\n• Use a recipe as an ingredient of another one\n• Shopping list, print and PDF include linked recipes\n• Dialog buttons like \"Next\"\n• Larger folder symbols\n• Update size is rounded correctly\ndev(1)\n• Update message: changes listed per pre-release\n• Dialogs, headings, −/+ buttons and text fields look alike everywhere\n• \"Leave household\" and swipe-to-delete in a strong red\n• Planned meals: ticks and OK in the accent colour\n• New symbol for Material You</string>
     <string name="import_collection_title">Save to which collection?</string>
     <string name="import_collection_none">No collection</string>
     <string name="import_collection_save">Save</string>
@@ -158,4 +158,19 @@
     <string name="settings_hub_general_joined">Planned meals, automatic planning, tags</string>
     <string name="settings_leave_confirm_text_fork">This device leaves the household and returns to first-time setup. Your recipes stay on this phone and are added to a household you join later. Shopping list, pantry and meal plan are removed here.</string>
     <string name="settings_household_leave_hint_fork">Your recipes stay on this phone</string>
+    <string name="ingredients_for">Ingredients for</string>
+    <string name="ingredient_check">Check ingredients</string>
+    <string name="ingredient_check_hint">Move amounts and units from the name into their own fields</string>
+    <string name="ingredient_check_none">Nothing to correct.</string>
+    <string name="ingredient_check_columns">Amount  |  Unit  |  Name</string>
+    <string name="ingredient_check_all">Select all</string>
+    <string name="ingredient_check_apply">Correct (%1$d)</string>
+    <string name="import_newer_version">This file comes from a newer app version (%1$s). Some entries may be missing.</string>
+    <string name="step_delete_title">Delete step %1$d?</string>
+    <string name="step_delete_empty">This step is empty.</string>
+    <string name="recipe_copy">Copy recipe</string>
+    <string name="recipe_copy_name">%1$s (copy)</string>
+    <string name="recipe_copy_name_numbered">%1$s (copy %2$d)</string>
+    <string name="recipe_copied">Copied: %1$s</string>
+    <string name="link_recipe_remove">Remove link</string>
 </resources>

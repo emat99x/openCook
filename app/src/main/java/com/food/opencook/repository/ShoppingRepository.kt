@@ -134,6 +134,7 @@ class ShoppingRepository @Inject constructor(
         sourceRecipeId: String? = null,
         sourceDate: String? = null,
         manual: Boolean = false,
+        quantityMax: Double? = null,
     ): Pair<String, ShoppingItemEntity?>? {
         val trimmed = text.trim()
         if (trimmed.isEmpty()) return null
@@ -152,7 +153,7 @@ class ShoppingRepository @Inject constructor(
             createdAt = now,
             updatedAt = now,
         )
-        val share = ShoppingContribution(sourceRecipeId?.takeIf { it.isNotBlank() }, sourceDate, quantity, cleanUnit)
+        val share = ShoppingContribution(sourceRecipeId?.takeIf { it.isNotBlank() }, sourceDate, quantity, cleanUnit, quantityMax)
         val shares = ShoppingContributions.plus(existing?.let(ShoppingContributions::of).orEmpty(), share)
         val item = ShoppingContributions.apply(line, shares)
             .copy(manual = line.manual || manual, updatedAt = now)
@@ -294,6 +295,7 @@ class ShoppingRepository @Inject constructor(
                     text = ingredient.name,
                     quantity = Numbers.scaleQuantity(ingredient.quantity, scale),
                     unit = ingredient.unit,
+                    quantityMax = Numbers.scaleQuantity(ingredient.quantityMax, scale),
                     sourceRecipeId = recipe.recipe.id,
                     sourceDate = sourceDate,
                 ) ?: return@forEach

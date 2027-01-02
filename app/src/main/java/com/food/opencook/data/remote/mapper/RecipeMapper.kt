@@ -61,7 +61,7 @@ fun RecipeDto.toMappedRecipe(
     val recipeId = identifier?.takeIf { it.isNotBlank() } ?: idFactory()
 
     val lines = if (openCookIngredients.isNotEmpty()) {
-        openCookIngredients.map { IngredientDraft(it.quantity, it.unit, it.name, it.openCookId, it.openCookSection, it.openCookRecipeId) }
+        openCookIngredients.map { IngredientDraft(it.quantity, it.unit, it.name, it.openCookId, it.openCookSection, it.openCookRecipeId, it.openCookQuantityMax) }
     } else {
         // Fallback: flattened "recipeIngredient" strings have no structure.
         recipeIngredient.map { IngredientDraft(null, null, it, null) }
@@ -84,6 +84,7 @@ fun RecipeDto.toMappedRecipe(
             recipeId = recipeId,
             position = index,
             quantity = draft.quantity,
+            quantityMax = draft.quantityMax,
             unit = draft.unit,
             name = draft.name,
             section = draft.section?.takeIf { it.isNotBlank() },
@@ -169,6 +170,7 @@ private data class IngredientDraft(
     val id: String? = null,
     val section: String? = null,
     val linkedRecipeId: String? = null,
+    val quantityMax: Double? = null,
 )
 
 private fun normalizeUnit(unit: String?): String? =
@@ -203,10 +205,18 @@ private fun dedupeIngredients(drafts: List<IngredientDraft>): List<IngredientDra
             val mergedQuantity = when {
                 existing.quantity == null -> draft.quantity
                 draft.quantity == null -> existing.quantity
-                existing.quantity == draft.quantity -> existing.quantity  // true repeat
+                existing.quantity == draft.quantity && existing.quantityMax == draft.quantityMax -> existing.quantity  // true repeat
                 else -> existing.quantity + draft.quantity                // split amount
             }
-            out[index] = existing.copy(quantity = mergedQuantity)
+            // A summed range adds up at both ends.
+            val mergedMax = when {
+                existing.quantity == null -> draft.quantityMax
+                draft.quantity == null -> existing.quantityMax
+                existing.quantity == draft.quantity && existing.quantityMax == draft.quantityMax -> existing.quantityMax
+                existing.quantityMax == null && draft.quantityMax == null -> null
+                else -> (existing.quantityMax ?: existing.quantity) + (draft.quantityMax ?: draft.quantity)
+            }
+            out[index] = existing.copy(quantity = mergedQuantity, quantityMax = mergedMax)
         }
     }
     return out

@@ -226,6 +226,8 @@ data class RecipeDto(
     /** ISO date this recipe was last cooked (openCook extension; backup round-trip). */
     val openCookLastCookedAt: String? = null,
     /** Epoch millis of creation/last edit (openCook extension; backup round-trip). */
+    /** openCook fork: app version that wrote a single recipe file. */
+    val openCookAppVersion: String? = null,
     val openCookCreatedAt: Long? = null,
     val openCookUpdatedAt: Long? = null,
 )
@@ -249,6 +251,8 @@ data class IngredientDto(
     val openCookId: String? = null,
     /** openCook fork: id of the recipe this line stands for. */
     val openCookRecipeId: String? = null,
+    /** openCook fork: upper end when the amount is a range. */
+    val openCookQuantityMax: Double? = null,
 )
 
 /** Nutrition values arrive as display strings with units ("560 kcal", "17 g"). */

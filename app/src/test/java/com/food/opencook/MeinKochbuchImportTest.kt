@@ -90,8 +90,9 @@ class MeinKochbuchImportTest {
         assertEquals(Triple(0.5, "TL", "X"), split("½ TL"))
         assertEquals(Triple(1.5, "kg", "X"), split("1,5kg"))
         assertEquals(Triple(1.5, null, "X"), split("1 1/2"))
-        assertEquals(Triple(null, null, "1-2 EL X"), split("1-2 EL"))
-        assertEquals(Triple(null, null, "80 -100 g X"), split("80 -100 g"))
+        // A range keeps its lower end here and the upper one beside it (ForkRangeTest).
+        assertEquals(Triple(1.0, "EL", "X"), split("1-2 EL"))
+        assertEquals(Triple(80.0, "g", "X"), split("80 -100 g"))
         assertEquals(Triple(null, null, "X (etwas)"), split("etwas"))
     }
 }

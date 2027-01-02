@@ -369,6 +369,45 @@ class RecipeRepository @Inject constructor(
         recordChanges(tombstones)
     }
 
+    /** openCook fork: replace the lines of [details] that have an entry in [fixed] (by id). */
+    suspend fun updateIngredients(details: RecipeWithDetails, fixed: Map<String, IngredientEntity>) {
+        write(
+            details.recipe.copy(updatedAt = System.currentTimeMillis()),
+            details.ingredients.map { fixed[it.id] ?: it },
+            details.instructions,
+            details.nutrition,
+            details.images,
+        )
+    }
+
+    /**
+     * openCook fork: a second recipe with the same content, to be changed into a variant.
+     * Returns its name — [numbered] builds it from the original's name and a running number.
+     * [copyImage] gives the copy a photo file of its own.
+     */
+    suspend fun copyRecipe(
+        recipeId: String,
+        numbered: (String, Int) -> String,
+        copyImage: suspend (String) -> String?,
+    ): String? {
+        val source = recipeDao.getByIdOnce(recipeId) ?: return null
+        var number = 1
+        var name = numbered(source.recipe.name.orEmpty(), number)
+        while (existingRecipeByName(name) != null) name = numbered(source.recipe.name.orEmpty(), ++number)
+        val id = UUID.randomUUID().toString()
+        val now = System.currentTimeMillis()
+        write(
+            source.recipe.copy(id = id, name = name, createdAt = now, updatedAt = now, lastCookedAt = null, sourcePhotoId = null),
+            source.ingredients.map { it.copy(id = UUID.randomUUID().toString(), recipeId = id) },
+            source.instructions.map { it.copy(id = UUID.randomUUID().toString(), recipeId = id) },
+            source.nutrition?.copy(recipeId = id),
+            source.images.map {
+                it.copy(id = UUID.randomUUID().toString(), recipeId = id, localPath = it.localPath?.let { path -> copyImage(path) })
+            },
+        )
+        return name
+    }
+
     // --- Feedback (planner signals) ---------------------------------------
 
     /** This device's own like state for a recipe (drives the heart toggle). */

@@ -15,6 +15,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -65,6 +66,8 @@ private fun ChoiceDialog(request: ChoiceRequest) {
         onDismissRequest = { request.answer.complete(null) },
         title = { Text(stringResource(R.string.incoming_title)) },
         text = {
+            Column {
+            request.newerVersion?.let { NewerVersionWarning(it) }
             if (single) {
                 Text(stringResource(R.string.incoming_single, request.names[0] ?: unnamed))
             } else {
@@ -82,6 +85,7 @@ private fun ChoiceDialog(request: ChoiceRequest) {
                     }
                 }
             }
+            }
         },
         confirmButton = {
             Button(onClick = { request.answer.complete(picked) }, enabled = picked.isNotEmpty()) {
@@ -96,6 +100,16 @@ private fun ChoiceDialog(request: ChoiceRequest) {
                 Text(stringResource(R.string.processing_cancel))
             }
         },
+    )
+}
+
+@Composable
+internal fun NewerVersionWarning(version: String) {
+    Text(
+        stringResource(R.string.import_newer_version, version),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.padding(bottom = 8.dp),
     )
 }
 

@@ -79,7 +79,7 @@ import com.food.opencook.data.local.entity.ShoppingItemEntity
     // v9: recipes.servingsUnit (nullable TEXT; null = the localized "servings").
     // v10: ingredients.section (nullable TEXT; subheading in the ingredient list).
     // v11: recipes.servingsExact, ovenTemperature, ovenMode (all nullable; null = not set).
-    version = 12,
+    version = 13,
     exportSchema = true,
 )
 abstract class OpenCookDatabase : RoomDatabase() {

@@ -33,6 +33,8 @@ data class ShoppingContribution(
     val date: String? = null,
     val quantity: Double? = null,
     val unit: String? = null,
+    /** Upper end when the share is a range ("4-6"); [quantity] is the lower one. */
+    val quantityMax: Double? = null,
 ) {
     /** Is this [recipeId]'s share — for [date], or for any day when that is null? */
     fun isFrom(recipeId: String, date: String?): Boolean =
@@ -50,8 +52,8 @@ data class ShoppingContribution(
  * the shares still read a correct line.
  */
 object ShoppingContributions {
-    private data class Amount(val quantity: Double?, val unit: String?) {
-        override fun toString() = Numbers.displayIngredient(quantity, unit, "")
+    private data class Amount(val quantity: Double?, val unit: String?, val quantityMax: Double?) {
+        override fun toString() = Numbers.displayIngredient(quantity, unit, "", quantityMax)
     }
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -86,9 +88,12 @@ object ShoppingContributions {
 
     /** [shares] with [add] on top, summed into the same dish's share of that day if it has one. */
     fun plus(shares: List<ShoppingContribution>, add: ShoppingContribution): List<ShoppingContribution> {
-        val same = shares.indexOfFirst { it.copy(quantity = null) == add.copy(quantity = null) }
+        val same = shares.indexOfFirst {
+            it.copy(quantity = null, quantityMax = null) == add.copy(quantity = null, quantityMax = null)
+        }
         if (same < 0) return shares + add
-        val summed = shares[same].copy(quantity = sum(listOf(shares[same].quantity, add.quantity)))
+        val both = listOf(shares[same], add)
+        val summed = shares[same].copy(quantity = sum(both.map { it.quantity }), quantityMax = upper(both))
         return shares.toMutableList().also { it[same] = summed }
     }
 
@@ -115,7 +120,11 @@ object ShoppingContributions {
     private fun amounts(shares: List<ShoppingContribution>): List<Amount> =
         shares.filter { it.quantity != null || it.unit != null }
             .groupBy { it.unit }
-            .map { (unit, same) -> Amount(sum(same.map { it.quantity }), unit) }
+            .map { (unit, same) -> Amount(sum(same.map { it.quantity }), unit, upper(same)) }
+
+    /** The upper end of the sum, if any of the shares is a range. */
+    private fun upper(shares: List<ShoppingContribution>): Double? =
+        if (shares.all { it.quantityMax == null }) null else sum(shares.map { it.quantityMax ?: it.quantity })
 
     /** Rounded like a scaled quantity, so 0.1 + 0.2 doesn't show as 0.30000000000000004. */
     private fun sum(quantities: List<Double?>): Double? =

@@ -233,6 +233,7 @@ class MessageApplier @Inject constructor(
                         name = str("name") ?: "",
                         section = str("section"),
                         linkedRecipeId = str("linkedRecipeId"),
+                        quantityMax = MessageCodec.decodeNullableDouble(winning["quantityMax"]),
                     ),
                 )
             }

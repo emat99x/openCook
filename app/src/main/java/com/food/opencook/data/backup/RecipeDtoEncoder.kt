@@ -18,6 +18,7 @@
 
 package com.food.opencook.data.backup
 
+import com.food.opencook.util.Quantities
 import com.food.opencook.util.SourceLink
 import com.food.opencook.data.local.relation.RecipeWithDetails
 import com.food.opencook.data.remote.dto.HowToStepDto
@@ -54,9 +55,9 @@ object RecipeDtoEncoder {
             openCookOvenTemperature = r.ovenTemperature,
             openCookOvenMode = r.ovenMode,
             openCookCategory = r.category,
-            recipeIngredient = ingredients.map { ingredientLine(it.quantity, it.unit, it.name) },
+            recipeIngredient = ingredients.map { ingredientLine(it.quantity, it.unit, it.name, it.quantityMax) },
             openCookIngredients = ingredients.map {
-                IngredientDto(quantity = it.quantity, unit = it.unit, name = it.name, openCookSection = it.section, openCookId = it.id, openCookRecipeId = it.linkedRecipeId)
+                IngredientDto(quantity = it.quantity, unit = it.unit, name = it.name, openCookSection = it.section, openCookId = it.id, openCookRecipeId = it.linkedRecipeId, openCookQuantityMax = it.quantityMax)
             },
             recipeInstructions = instructions.map {
                 HowToStepDto(type = "HowToStep", text = it.text, openCookId = it.id)
@@ -95,8 +96,8 @@ object RecipeDtoEncoder {
     /** "500 g Mehl" / "2 Eier" / "Salz" — the flattened form for foreign consumers.
      *  Also used by [com.food.opencook.data.export.RecipeMarkdown] so a Markdown export
      *  formats amounts exactly like `recipes.json` does. */
-    fun ingredientLine(quantity: Double?, unit: String?, name: String): String =
-        listOfNotNull(quantity?.let(::formatQuantity), unit?.takeIf { it.isNotBlank() }, name)
+    fun ingredientLine(quantity: Double?, unit: String?, name: String, quantityMax: Double? = null): String =
+        listOfNotNull(Quantities.format(quantity, quantityMax, ::formatQuantity), unit?.takeIf { it.isNotBlank() }, name)
             .joinToString(" ")
             .trim()
 

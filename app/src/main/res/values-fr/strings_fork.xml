@@ -127,7 +127,7 @@
     <string name="import_tags_title">Reprendre des tags</string>
     <string name="other_apps_title">Importer d’autres applis</string>
     <string name="other_apps_subtitle">Recettes de « Mein Kochbuch »</string>
-    <string name="whats_new_text">dev(3)\n• Les réglages du foyer sont uniquement sous Synchronisation\n• Quitter un foyer conserve vos recettes\ndev(2)\n• Utiliser une recette comme ingrédient d’une autre\n• Liste de courses, impression et PDF incluent les recettes liées\n• Boutons de dialogue comme « Suivant »\n• Symboles de dossier plus grands\n• Taille de mise à jour arrondie\ndev(1)\n• Message de mise à jour : changements par préversion\n• Dialogues, titres, boutons −/+ et champs uniformisés\n• « Quitter le foyer » et suppression par balayage en rouge vif\n• Repas planifiés : coches et OK dans la couleur d’accent\n• Nouveau symbole pour Material You</string>
+    <string name="whats_new_text">dev(4)\n• Vue recette : « Ingrédients pour 4 portions » sur une ligne\n• Quantités en fourchette, par ex. 4-6\n• Expérimental : vérifier et corriger les ingrédients\n• Avertissement pour les fichiers d’une version plus récente\n• Confirmations de suppression en rouge ; suppression d’une étape confirmée\n• Copier une recette (la sélectionner, puis le crayon)\n• Lien dans le champ d’ingrédient ; toucher à nouveau pour le retirer\ndev(3)\n• Les réglages du foyer sont uniquement sous Synchronisation\n• Quitter un foyer conserve vos recettes\ndev(2)\n• Utiliser une recette comme ingrédient d’une autre\n• Liste de courses, impression et PDF incluent les recettes liées\n• Boutons de dialogue comme « Suivant »\n• Symboles de dossier plus grands\n• Taille de mise à jour arrondie\ndev(1)\n• Message de mise à jour : changements par préversion\n• Dialogues, titres, boutons −/+ et champs uniformisés\n• « Quitter le foyer » et suppression par balayage en rouge vif\n• Repas planifiés : coches et OK dans la couleur d’accent\n• Nouveau symbole pour Material You</string>
     <string name="import_collection_title">Enregistrer dans quelle collection ?</string>
     <string name="import_collection_none">Aucune collection</string>
     <string name="import_collection_save">Enregistrer</string>
@@ -156,4 +156,19 @@
     <string name="settings_hub_general_joined">Repas prévus, planification automatique, tags</string>
     <string name="settings_leave_confirm_text_fork">Cet appareil quitte le foyer et revient à la configuration initiale. Vos recettes restent sur ce téléphone et seront ajoutées au foyer que vous rejoindrez plus tard. La liste de courses, le garde-manger et le menu sont supprimés ici.</string>
     <string name="settings_household_leave_hint_fork">Vos recettes restent sur ce téléphone</string>
+    <string name="ingredients_for">Ingrédients pour</string>
+    <string name="ingredient_check">Vérifier les ingrédients</string>
+    <string name="ingredient_check_hint">Déplacer quantités et unités du nom vers leurs champs</string>
+    <string name="ingredient_check_none">Rien à corriger.</string>
+    <string name="ingredient_check_columns">Quantité  |  Unité  |  Nom</string>
+    <string name="ingredient_check_all">Tout sélectionner</string>
+    <string name="ingredient_check_apply">Corriger (%1$d)</string>
+    <string name="import_newer_version">Ce fichier vient d’une version plus récente (%1$s). Des éléments peuvent manquer.</string>
+    <string name="step_delete_title">Supprimer l’étape %1$d ?</string>
+    <string name="step_delete_empty">Cette étape est vide.</string>
+    <string name="recipe_copy">Copier la recette</string>
+    <string name="recipe_copy_name">%1$s (copie)</string>
+    <string name="recipe_copy_name_numbered">%1$s (copie %2$d)</string>
+    <string name="recipe_copied">Copiée : %1$s</string>
+    <string name="link_recipe_remove">Supprimer le lien</string>
 </resources>

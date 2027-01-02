@@ -127,7 +127,7 @@
     <string name="import_tags_title">Copiar etiquetas</string>
     <string name="other_apps_title">Importar de otras apps</string>
     <string name="other_apps_subtitle">Recetas de «Mein Kochbuch»</string>
-    <string name="whats_new_text">dev(3)\n• Los ajustes del hogar están solo en Sincronización\n• Al salir de un hogar se conservan tus recetas\ndev(2)\n• Usar una receta como ingrediente de otra\n• La lista de compra, impresión y PDF incluyen las recetas enlazadas\n• Botones de diálogo como «Siguiente»\n• Símbolos de carpeta más grandes\n• Tamaño de actualización redondeado\ndev(1)\n• Aviso de actualización: cambios por versión preliminar\n• Diálogos, títulos, botones −/+ y campos unificados\n• «Salir del hogar» y borrar deslizando en rojo intenso\n• Comidas planificadas: casillas y OK en el color de acento\n• Nuevo símbolo para Material You</string>
+    <string name="whats_new_text">dev(4)\n• Vista de receta: «Ingredientes para 4 raciones» en una línea\n• Cantidades en rango, p. ej. 4-6\n• Experimental: revisar y corregir ingredientes\n• Aviso para archivos de una versión más nueva\n• Confirmaciones de borrado en rojo; borrar un paso pide confirmación\n• Copiar una receta (selecciónala y pulsa el lápiz)\n• Enlace en el campo del ingrediente; tócalo otra vez para quitarlo\ndev(3)\n• Los ajustes del hogar están solo en Sincronización\n• Al salir de un hogar se conservan tus recetas\ndev(2)\n• Usar una receta como ingrediente de otra\n• La lista de compra, impresión y PDF incluyen las recetas enlazadas\n• Botones de diálogo como «Siguiente»\n• Símbolos de carpeta más grandes\n• Tamaño de actualización redondeado\ndev(1)\n• Aviso de actualización: cambios por versión preliminar\n• Diálogos, títulos, botones −/+ y campos unificados\n• «Salir del hogar» y borrar deslizando en rojo intenso\n• Comidas planificadas: casillas y OK en el color de acento\n• Nuevo símbolo para Material You</string>
     <string name="import_collection_title">¿En qué colección guardar?</string>
     <string name="import_collection_none">Sin colección</string>
     <string name="import_collection_save">Guardar</string>
@@ -156,4 +156,19 @@
     <string name="settings_hub_general_joined">Comidas planificadas, planificación automática, etiquetas</string>
     <string name="settings_leave_confirm_text_fork">Este dispositivo sale del hogar y vuelve a la configuración inicial. Tus recetas se quedan en este teléfono y se añadirán al hogar al que te unas después. La lista de la compra, la despensa y el plan de comidas se eliminan aquí.</string>
     <string name="settings_household_leave_hint_fork">Tus recetas se quedan en este teléfono</string>
+    <string name="ingredients_for">Ingredientes para</string>
+    <string name="ingredient_check">Revisar ingredientes</string>
+    <string name="ingredient_check_hint">Mover cantidades y unidades del nombre a sus campos</string>
+    <string name="ingredient_check_none">Nada que corregir.</string>
+    <string name="ingredient_check_columns">Cantidad  |  Unidad  |  Nombre</string>
+    <string name="ingredient_check_all">Seleccionar todo</string>
+    <string name="ingredient_check_apply">Corregir (%1$d)</string>
+    <string name="import_newer_version">Este archivo es de una versión más nueva (%1$s). Pueden faltar datos.</string>
+    <string name="step_delete_title">¿Eliminar el paso %1$d?</string>
+    <string name="step_delete_empty">Este paso está vacío.</string>
+    <string name="recipe_copy">Copiar receta</string>
+    <string name="recipe_copy_name">%1$s (copia)</string>
+    <string name="recipe_copy_name_numbered">%1$s (copia %2$d)</string>
+    <string name="recipe_copied">Copiada: %1$s</string>
+    <string name="link_recipe_remove">Quitar enlace</string>
 </resources>

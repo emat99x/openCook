@@ -4,6 +4,7 @@
 
 package com.food.opencook.data.export
 
+import com.food.opencook.util.ServingsUnit
 import com.food.opencook.data.local.entity.IngredientEntity
 import com.food.opencook.data.local.relation.RecipeWithDetails
 import com.food.opencook.util.Numbers
@@ -29,8 +30,20 @@ fun IngredientEntity.linkedIn(all: List<RecipeWithDetails>): RecipeWithDetails? 
 private val RecipeWithDetails.basePortions: Double? get() = recipe.portions?.takeIf { it > 0 }
 
 /** The factor for [sub] as used by [line] of a recipe that is itself multiplied by [factor]. */
-fun subFactor(line: IngredientEntity, sub: RecipeWithDetails, factor: Double): Double =
-    line.quantity?.let { it * factor / (sub.basePortions ?: 1.0) } ?: factor
+fun subFactor(line: IngredientEntity, sub: RecipeWithDetails, factor: Double): Double {
+    val amount = line.quantityMax ?: line.quantity ?: return factor
+    val unit = line.unit?.trim().orEmpty()
+    val base = sub.basePortions
+    return when {
+        // A bare number counts whole recipes: "2 pizza dough".
+        unit.isEmpty() -> amount * factor
+        base == null -> if (unit == "×") amount * factor else factor
+        ServingsUnit.custom(unit)?.lowercase() == ServingsUnit.custom(sub.recipe.servingsUnit)?.lowercase() ->
+            amount * factor / base
+        // "200 g tomato sauce": how much of the recipe that is can't be told, so all of it.
+        else -> factor
+    }
+}
 
 /** The portions [sub] is needed in, or null if it has none to set. */
 fun subPortions(line: IngredientEntity, sub: RecipeWithDetails, factor: Double): Double? =
@@ -58,7 +71,7 @@ fun RecipeWithDetails.times(factor: Double): RecipeWithDetails {
     val portions = basePortions?.let { Math.round(it * factor * 100.0) / 100.0 }
     return copy(
         recipe = if (portions == null) recipe else recipe.copy(servings = Portions.whole(portions), servingsExact = portions),
-        ingredients = ingredients.map { it.copy(quantity = Numbers.scaleQuantity(it.quantity, factor)) },
+        ingredients = ingredients.map { it.copy(quantity = Numbers.scaleQuantity(it.quantity, factor), quantityMax = Numbers.scaleQuantity(it.quantityMax, factor)) },
     )
 }
 
@@ -71,7 +84,7 @@ fun withSubRecipes(root: RecipeWithDetails, all: List<RecipeWithDetails>, factor
         recipe.ingredients.sortedBy { it.position }.flatMap { line ->
             val sub = line.linkedIn(all)
             if (sub == null || sub.recipe.id in path || sub.ingredients.isEmpty()) {
-                listOf(line.copy(quantity = Numbers.scaleQuantity(line.quantity, f)))
+                listOf(line.copy(quantity = Numbers.scaleQuantity(line.quantity, f), quantityMax = Numbers.scaleQuantity(line.quantityMax, f)))
             } else {
                 lines(sub, subFactor(line, sub, f), path + sub.recipe.id)
             }

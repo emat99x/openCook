@@ -44,6 +44,7 @@ import com.food.opencook.ui.navigation.Routes
 import com.food.opencook.util.DurationFormat
 import com.food.opencook.util.MealTypes
 import com.food.opencook.util.Numbers
+import com.food.opencook.util.Quantities
 import com.food.opencook.util.PastedList
 import com.food.opencook.util.ServingsUnit
 import com.food.opencook.util.SourceLink
@@ -284,23 +285,33 @@ class ReviewViewModel @Inject constructor(
     val allRecipes: StateFlow<List<RecipeWithDetails>> =
         repository.observeRecipes().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    /** Adds [recipe] as an ingredient, with its own portions as the amount. */
-    fun linkRecipe(index: Int, recipe: RecipeWithDetails) {
-        val portions = recipe.recipe.portions?.takeIf { it > 0 }
-        val unit = if (portions == null) "×"
-        else ServingsUnit.custom(recipe.recipe.servingsUnit) ?: context.getString(R.string.review_servings)
-        val line = EditableIngredient(
-            id = null,
-            quantity = Numbers.formatQuantity(portions ?: 1.0).orEmpty(),
-            unit = unit,
-            name = recipe.recipe.name.orEmpty(),
-            linkedRecipeId = recipe.recipe.id,
-        )
-        updateRecipe(index) { r ->
-            // The empty row of a new recipe is filled rather than left behind.
-            val rows = r.ingredients.filterNot { !it.isHeading && it.name.isBlank() && it.quantity.isBlank() && it.unit.isBlank() }
-            r.copy(ingredients = rows + line)
-        }
+    /**
+     * openCook fork: make ingredient row [at] stand for [recipe]. What the row already says
+     * (name, amount, unit) stays; an empty row is filled from the recipe.
+     */
+    fun linkRecipe(index: Int, at: Int, recipe: RecipeWithDetails) = updateRecipe(index) { r ->
+        r.copy(ingredients = r.ingredients.mapIndexed { i, line ->
+            if (i != at) {
+                line
+            } else if (line.name.isBlank() && line.quantity.isBlank() && line.unit.isBlank()) {
+                val portions = recipe.recipe.portions?.takeIf { it > 0 }
+                val unit = if (portions == null) "×"
+                else ServingsUnit.custom(recipe.recipe.servingsUnit) ?: context.getString(R.string.review_servings)
+                line.copy(
+                    quantity = Numbers.formatQuantity(portions ?: 1.0).orEmpty(),
+                    unit = unit,
+                    name = recipe.recipe.name.orEmpty(),
+                    linkedRecipeId = recipe.recipe.id,
+                )
+            } else {
+                line.copy(linkedRecipeId = recipe.recipe.id, suggestion = null, autoCorrected = false)
+            }
+        })
+    }
+
+    /** openCook fork: the row stays as it is, only the link goes. */
+    fun unlinkRecipe(index: Int, at: Int) = updateRecipe(index) { r ->
+        r.copy(ingredients = r.ingredients.mapIndexed { i, line -> if (i == at) line.copy(linkedRecipeId = null) else line })
     }
 
     fun addSubheading(index: Int) = updateRecipe(index) {
@@ -342,7 +353,7 @@ class ReviewViewModel @Inject constructor(
         val headings = ForkHeadings.titles(dtos) { ForkHeadings.title(it.quantity, it.unit, it.name) }
         val parsed = dtos.mapIndexed { i, dto ->
             headings[i]?.let { EditableIngredient(null, "", "", it, isHeading = true) }
-                ?: EditableIngredient(null, Numbers.formatQuantity(dto.quantity).orEmpty(), dto.unit.orEmpty(), dto.name)
+                ?: EditableIngredient(null, Quantities.format(dto.quantity, dto.openCookQuantityMax).orEmpty(), dto.unit.orEmpty(), dto.name)
         }
         if (parsed.size < 2) {
             // A single line after all (e.g. "Salz\n"): just its text, as if typed.
@@ -606,11 +617,13 @@ class ReviewViewModel @Inject constructor(
                 }
             }
             .mapIndexed { i, (ing, heading) ->
+                val amount = Quantities.parse(ing.quantity)
                 IngredientEntity(
                     id = ing.id ?: UUID.randomUUID().toString(), // reuse stable id on edit
                     recipeId = e.id,
                     position = i,
-                    quantity = TextFold.digits(ing.quantity.trim()).replace(',', '.').toDoubleOrNull(),
+                    quantity = amount.low,
+                    quantityMax = amount.high,
                     unit = ing.unit.ifBlank { null },
                     name = ing.name,
                     section = heading,
@@ -666,7 +679,7 @@ private fun RecipeWithDetails.toEditable() = EditableRecipe(
             listOfNotNull(
                 lines.headingAt(i)?.let { title -> EditableIngredient(null, "", "", title, isHeading = true) },
                 EditableIngredient(
-                    it.id, Numbers.formatQuantity(it.quantity).orEmpty(), it.unit.orEmpty(), it.name,
+                    it.id, Quantities.format(it.quantity, it.quantityMax).orEmpty(), it.unit.orEmpty(), it.name,
                     linkedRecipeId = it.linkedRecipeId,
                 ),
             )

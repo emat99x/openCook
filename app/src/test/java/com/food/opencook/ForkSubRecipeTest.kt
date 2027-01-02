@@ -23,7 +23,7 @@ class ForkSubRecipeTest {
     private fun recipe(id: String, servings: Int?, vararg lines: Triple<Double?, String, String?>) = RecipeWithDetails(
         recipe = RecipeEntity(id = id, name = id, servings = servings, createdAt = 1, updatedAt = 1),
         ingredients = lines.mapIndexed { i, (quantity, name, link) ->
-            IngredientEntity("$id-$i", id, i, quantity, "g", name, linkedRecipeId = link)
+            IngredientEntity("$id-$i", id, i, quantity, if (link == null) "g" else "servings", name, linkedRecipeId = link)
         },
         instructions = emptyList(),
         images = emptyList(),
@@ -58,6 +58,16 @@ class ForkSubRecipeTest {
         assertEquals(listOf(4.0, 1.0), used.map { it.recipe.portions })
         assertEquals(listOf("milk" to 1000.0, "stock" to 1.0), amounts(used[0]))
         assertEquals(listOf("water" to 250.0), amounts(used[1]))
+    }
+
+    @Test
+    fun anAmountInAnotherUnitTakesTheWholeRecipeOnce() {
+        val line = dish.ingredients[1].copy(quantity = 200.0, unit = "g")
+        val linked = dish.copy(ingredients = listOf(dish.ingredients[0], line))
+        assertEquals(
+            listOf("pasta" to 250.0, "milk" to 1000.0, "water" to 250.0),
+            amounts(withSubRecipes(linked, all)),
+        )
     }
 
     @Test

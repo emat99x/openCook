@@ -18,6 +18,7 @@
 
 package com.food.opencook.data.recipeimport
 
+import com.food.opencook.util.Quantities
 import com.food.opencook.data.remote.dto.IngredientDto
 import com.food.opencook.util.TextFold
 
@@ -84,7 +85,7 @@ object IngredientLineParser {
         val quantity = parseQuantity(match.groupValues[1]) ?: return IngredientDto(null, null, raw.trim())
         val rest = s.substring(match.range.last + 1).trim()
         val (unit, name) = splitUnit(rest)
-        return IngredientDto(quantity, unit, name.ifBlank { s })
+        return IngredientDto(quantity, unit, name.ifBlank { s }, openCookQuantityMax = rangeEnd(match.groupValues[1]))
     }
 
     private fun parseQuantity(token: String): Double? {
@@ -95,11 +96,13 @@ object IngredientLineParser {
                 whole.toDoubleOrNull()?.let { w -> fraction(frac)?.let { w + it } }
             }
             t.contains('/') -> fraction(t)
-            t.contains('-') || t.contains('–') -> // range → take the lower bound
-                t.split('-', '–').first().replace(',', '.').toDoubleOrNull()
+            t.contains('-') || t.contains('–') -> Quantities.parse(t).low
             else -> t.replace(',', '.').toDoubleOrNull()
         }
     }
+
+    private fun rangeEnd(token: String): Double? =
+        if ('-' in token || '–' in token) Quantities.parse(token).high else null
 
     private fun fraction(t: String): Double? {
         val (n, d) = t.split('/').let { if (it.size == 2) it else return null }
@@ -117,7 +120,7 @@ object IngredientLineParser {
      * "cuillère à café"), so a single-token test would leave them in the name.
      * A unit is only taken when something is left over to be the ingredient name.
      */
-    private fun splitUnit(rest: String): Pair<String?, String> {
+    internal fun splitUnit(rest: String): Pair<String?, String> {
         if (rest.isBlank()) return null to rest
         val parts = rest.trim().split(Regex("\\s+"))
         for (n in minOf(MAX_UNIT_WORDS, parts.size - 1) downTo 1) {

@@ -4,6 +4,31 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [ematlabs/openCook](https://github.com/ematlabs/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
+## 0.5.4-dev(4) – 2027-01-02
+
+**The recipe structure changed** (recipe format 0.5.4-dev(4), database version 13): phones only
+sync when both run this build or a newer one with the same format.
+
+### Added
+- Amounts can be a range such as "4-6": typed in the editor, imported, scaled on both ends,
+  shared, printed and summed on the shopping list.
+- More > Experimental features > "Check ingredients": finds amounts and units written into the
+  wrong field and corrects the ones you select.
+- A recipe can be copied: select it in the list, tap the pencil, "Copy recipe".
+- Files from a newer app version show a warning before import or restore. Single recipe files
+  (JSON, Markdown) now name the version that wrote them.
+
+### Changed
+- Recipe view: "Ingredients for [number] [unit]" in one line.
+- The confirm button of every delete dialog is a strong red; deleting a step asks first.
+- The link symbol moved into the ingredient's name field. It links an existing line, which keeps
+  its amount and unit; a second tap removes only the link. A linked line counts in the linked
+  recipe's unit if it names that unit, as whole recipes if it has no unit, and otherwise (for
+  example "200 g") as that recipe once.
+
+### Fixed
+- Importing a recipe file no longer loses the links to other recipes.
+
 ## 0.5.4-dev(3) – 2027-01-02
 
 ### Changed

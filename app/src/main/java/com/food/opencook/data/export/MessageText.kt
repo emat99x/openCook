@@ -77,7 +77,7 @@ object MessageText {
         val ingredients = details.ingredients.sortedBy { it.position }
         if (ingredients.isNotEmpty()) {
             blocks += bold(labels.ingredients) + "\n" + ingredients.mapIndexed { i, it ->
-                val line = "- " + Numbers.displayIngredient(Numbers.scaleQuantity(it.quantity, factor), it.unit, it.name)
+                val line = "- " + Numbers.displayIngredient(Numbers.scaleQuantity(it.quantity, factor), it.unit, it.name, Numbers.scaleQuantity(it.quantityMax, factor))
                 val heading = ingredients.headingAt(i) ?: return@mapIndexed line
                 bold(heading) + "\n" + line
             }.joinToString("\n")
