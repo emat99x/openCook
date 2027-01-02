@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2027-01-02T02:36:32" hostname="localhost">
+  <testsuite name="com.food.opencook.ForkMigrationTest" tests="1" failures="0" errors="0" skipped="0" time="0.234" timestamp="2027-01-02T02:36:32" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="from11To12" classname="com.food.opencook.ForkMigrationTest" time="0.234" />
+  </testsuite>
+</testsuites>
