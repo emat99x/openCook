@@ -1,9 +1,0 @@
-01-01 08:37:15.553  2446  2465 I GUIWALK : PASS update message
-01-01 08:37:17.717  2446  2465 I GUIWALK : PASS persons buttons
-01-01 08:37:18.703  2446  2465 I GUIWALK : PASS planned meals: last one locked, OK closes
-01-01 08:37:20.634  2446  2465 I GUIWALK : PASS appearance dialogs
-01-01 08:37:29.884  2446  2465 I GUIWALK : PASS search field
-01-01 08:37:31.015  2446  2465 I GUIWALK : PASS recipe view portions
-01-01 08:37:31.583  2446  2465 I GUIWALK : PASS delete dialog cancel
-01-01 08:37:36.631  2446  2465 I GUIWALK : PASS editor headings and steppers
-01-01 08:37:36.632  2446  2465 I GUIWALK : failed: 0
