@@ -18,6 +18,9 @@
 
 package com.food.opencook.data.recipeimport
 
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import com.food.opencook.data.remote.dto.RecipeDto
 import kotlinx.serialization.json.Json
 import java.util.Base64
@@ -30,6 +33,8 @@ data class ImportedRecipe(
     val imageBytes: ByteArray? = null,
     /** An http(s) image URL to fetch best-effort (only when no local bytes), or null. */
     val imageUrl: String? = null,
+    /** openCook fork: version of the app that wrote the file, if it says so. */
+    val appVersion: String? = null,
 )
 
 /**
@@ -59,13 +64,14 @@ object RecipeBundle {
     private fun readJson(text: String, json: Json): List<ImportedRecipe> =
         RecipeImportParser.parse(text, json).map { dto ->
             when (val ref = dto.image.firstOrNull()) {
-                null -> ImportedRecipe(dto)
+                null -> ImportedRecipe(dto, appVersion = dto.openCookAppVersion)
                 else -> {
                     val data = dataUriBytes(ref)
                     ImportedRecipe(
                         dto = dto,
                         imageBytes = data,
                         imageUrl = ref.takeIf { data == null && it.startsWith("http") },
+                        appVersion = dto.openCookAppVersion,
                     )
                 }
             }
@@ -84,12 +90,20 @@ object RecipeBundle {
         val recipesEntry = entries.keys.firstOrNull { it.endsWith("recipes.json", ignoreCase = true) }
             ?: entries.keys.firstOrNull { it.endsWith(".json", ignoreCase = true) }
             ?: return emptyList()
+        // openCook fork: a backup or ZIP names its version in the manifest.
+        val version = entries.entries.firstOrNull { it.key.endsWith("manifest.json") }?.let { manifest ->
+            runCatching {
+                json.parseToJsonElement(manifest.value.decodeToString())
+                    .jsonObject["appVersionName"]?.jsonPrimitive?.contentOrNull
+            }.getOrNull()
+        }
         return RecipeImportParser.parse(entries.getValue(recipesEntry).decodeToString(), json).map { dto ->
             val ref = dto.image.firstOrNull()
             ImportedRecipe(
                 dto = dto,
                 imageBytes = ref?.let { dataUriBytes(it) ?: zipBytes(it, entries) },
                 imageUrl = ref?.takeIf { it.startsWith("http") },
+                appVersion = version ?: dto.openCookAppVersion,
             )
         }
     }

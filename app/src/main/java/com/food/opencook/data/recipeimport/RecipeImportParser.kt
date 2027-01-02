@@ -144,6 +144,7 @@ object RecipeImportParser {
             url = extractPageUrl(obj),
             openCookSource = obj.firstString("openCookSource"),
             openCookLastCookedAt = obj.firstString("openCookLastCookedAt"),
+            openCookAppVersion = obj.firstString("openCookAppVersion"),
             openCookCreatedAt = obj.firstString("openCookCreatedAt")?.toLongOrNull(),
             openCookUpdatedAt = obj.firstString("openCookUpdatedAt")?.toLongOrNull(),
         )

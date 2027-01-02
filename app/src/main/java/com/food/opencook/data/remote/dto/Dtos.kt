@@ -226,6 +226,8 @@ data class RecipeDto(
     /** ISO date this recipe was last cooked (openCook extension; backup round-trip). */
     val openCookLastCookedAt: String? = null,
     /** Epoch millis of creation/last edit (openCook extension; backup round-trip). */
+    /** openCook fork: app version that wrote a single recipe file. */
+    val openCookAppVersion: String? = null,
     val openCookCreatedAt: Long? = null,
     val openCookUpdatedAt: Long? = null,
 )

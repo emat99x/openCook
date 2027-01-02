@@ -167,4 +167,5 @@
     <string name="ingredient_check_columns">الكمية  |  الوحدة  |  الاسم</string>
     <string name="ingredient_check_all">تحديد الكل</string>
     <string name="ingredient_check_apply">تصحيح (%1$d)</string>
+    <string name="import_newer_version">هذا الملف من إصدار أحدث للتطبيق (%1$s). قد تكون بعض البيانات ناقصة.</string>
 </resources>

@@ -163,4 +163,5 @@
     <string name="ingredient_check_columns">Cantidad  |  Unidad  |  Nombre</string>
     <string name="ingredient_check_all">Seleccionar todo</string>
     <string name="ingredient_check_apply">Corregir (%1$d)</string>
+    <string name="import_newer_version">Este archivo es de una versión más nueva (%1$s). Pueden faltar datos.</string>
 </resources>
