@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="4" failures="0" errors="0" skipped="0" time="0.000" timestamp="2027-01-02T02:20:40" hostname="localhost">
+  <testsuite name="com.food.opencook.RecipeDaoTest" tests="3" failures="0" errors="0" skipped="0" time="0.231" timestamp="2027-01-02T02:20:40" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="insertsAndReadsRelations" classname="com.food.opencook.RecipeDaoTest" time="0.152" />
+    <testcase name="deletingRecipeCascadesToChildren" classname="com.food.opencook.RecipeDaoTest" time="0.042" />
+    <testcase name="upsertReplacesChildRows" classname="com.food.opencook.RecipeDaoTest" time="0.037" />
+  </testsuite>
+  <testsuite name="com.food.opencook.StoreScreenshotTest" tests="1" failures="0" errors="0" skipped="0" time="48.442" timestamp="2027-01-02T02:20:40" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="guiWalk" classname="com.food.opencook.StoreScreenshotTest" time="48.442" />
+  </testsuite>
+</testsuites>
