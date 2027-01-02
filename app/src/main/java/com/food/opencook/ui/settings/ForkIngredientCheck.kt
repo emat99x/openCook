@@ -13,7 +13,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Rule
+import androidx.compose.material.icons.automirrored.outlined.Rule
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
@@ -94,7 +94,7 @@ class IngredientCheckViewModel @Inject constructor(
 internal fun IngredientCheckRow(viewModel: IngredientCheckViewModel = hiltViewModel()) {
     val proposals by viewModel.proposals.collectAsStateWithLifecycle()
     SettingsRow(
-        icon = Icons.Outlined.Rule,
+        icon = Icons.AutoMirrored.Outlined.Rule,
         title = stringResource(R.string.ingredient_check),
         subtitle = stringResource(R.string.ingredient_check_hint),
         onClick = { viewModel.check() },
