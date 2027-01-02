@@ -18,6 +18,9 @@
 
 package com.food.opencook.ui.recipes
 
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material.icons.outlined.ContentCopy
 import com.food.opencook.ui.components.ForkDangerButton
 import com.food.opencook.ui.review.CompactTextField
 import androidx.activity.compose.BackHandler
@@ -572,6 +575,19 @@ fun RecipesScreen(
                 scope.launch { snackbarHostState.showSnackbar(message) }
             },
             onDismiss = { bulkEditing = false },
+            onCopy = {
+                bulkEditing = false
+                viewModel.copySelected(
+                    numbered = { name, n ->
+                        context.getString(
+                            if (n == 1) R.string.recipe_copy_name else R.string.recipe_copy_name_numbered, name, n,
+                        )
+                    },
+                    onDone = { name ->
+                        scope.launch { snackbarHostState.showSnackbar(context.getString(R.string.recipe_copied, name)) }
+                    },
+                )
+            },
         )
     }
 
@@ -715,6 +731,7 @@ private fun BulkEditSheet(
     /** cookbook / category: null = untouched ("" clears the cookbook). */
     onApply: (cookbook: String?, category: String?, addMeals: Set<String>, removeMeals: Set<String>, cooked: Boolean?) -> Unit,
     onDismiss: () -> Unit,
+    onCopy: () -> Unit,
 ) {
     // Cookbook: prefilled when they agree. Touching the field while they differ is a
     // change even when it ends up empty — that is how "take them all out" is said.
@@ -765,6 +782,14 @@ private fun BulkEditSheet(
                 .padding(horizontal = Spacing.lg)
                 .padding(bottom = Spacing.lg),
         ) {
+            // openCook fork: one recipe can be copied, for a variant of the same dish.
+            if (picked.size == 1) {
+                FilledTonalButton(onClick = onCopy, modifier = Modifier.fillMaxWidth().padding(top = Spacing.lg)) {
+                    Icon(Icons.Outlined.ContentCopy, contentDescription = null)
+                    Spacer(Modifier.width(Spacing.xs))
+                    Text(stringResource(R.string.recipe_copy))
+                }
+            }
             BulkSection(title = stringResource(R.string.review_cookbook)) {
                 ExposedDropdownMenuBox(
                     expanded = bookMenu && bookSuggestions.isNotEmpty(),

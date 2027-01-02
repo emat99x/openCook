@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.review
 
+import androidx.compose.material.icons.outlined.LinkOff
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.material3.AlertDialog
 import com.food.opencook.ui.components.ForkDangerButton
@@ -515,16 +516,16 @@ fun IngredientsStep(
     index: Int,
 ) {
     val allRecipes by viewModel.allRecipes.collectAsStateWithLifecycle()
-    var linking by remember { mutableStateOf(false) }
-    if (linking) {
+    // The ingredient row a recipe is being picked for.
+    var linking by remember { mutableStateOf<Int?>(null) }
+    linking?.let { row ->
         LinkRecipeDialog(
             recipes = linkable(allRecipes, recipe.id),
-            onPick = { viewModel.linkRecipe(index, it); linking = false },
-            onDismiss = { linking = false },
+            onPick = { viewModel.linkRecipe(index, row, it); linking = null },
+            onDismiss = { linking = null },
         )
     }
     ReorderableCardList(
-        onLink = { linking = true },
         items = recipe.ingredients,
         key = { it.rowKey },
         emptyHint = stringResource(R.string.wizard_no_ingredients),
@@ -558,6 +559,9 @@ fun IngredientsStep(
             onPasteList = { text -> viewModel.pasteIngredients(index, i, text) },
             onApplySuggestion = { viewModel.applySuggestion(index, i) },
             onRemove = { viewModel.removeIngredient(index, i) },
+            onLink = {
+                if (ingredient.linkedRecipeId == null) linking = i else viewModel.unlinkRecipe(index, i)
+            },
             linkedName = allRecipes.firstOrNull { it.recipe.id == ingredient.linkedRecipeId }?.recipe?.name
                 ?: ingredient.name.takeIf { n -> allRecipes.any { it.recipe.name.equals(n.trim(), ignoreCase = true) } },
         )
@@ -574,6 +578,7 @@ private fun IngredientCard(
     onApplySuggestion: () -> Unit,
     onRemove: () -> Unit,
     linkedName: String? = null,
+    onLink: () -> Unit,
 ) {
     Card(
         modifier.fillMaxWidth(),
@@ -600,6 +605,17 @@ private fun IngredientCard(
                         ))
                     },
                     singleLine = true,
+                    // openCook fork: link an existing line to a recipe; a second tap unlinks it.
+                    trailingIcon = {
+                        val linked = ingredient.linkedRecipeId != null
+                        IconButton(onClick = onLink, modifier = Modifier.size(32.dp)) {
+                            Icon(
+                                if (linked) Icons.Outlined.LinkOff else Icons.Outlined.Link,
+                                contentDescription = stringResource(if (linked) R.string.link_recipe_remove else R.string.link_recipe),
+                                tint = if (linked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    },
                     modifier = Modifier.fillMaxWidth().then(fieldModifier),
                 )
                 Spacer(Modifier.height(Spacing.xs))
@@ -616,8 +632,6 @@ private fun IngredientCard(
                         onValueChange = { v -> onChange { it.copy(unit = v) } },
                         label = { Text(stringResource(R.string.wizard_ingredient_unit)) },
                         singleLine = true,
-                        // The amount counts in the linked recipe's own unit.
-                        readOnly = ingredient.linkedRecipeId != null,
                         modifier = Modifier.weight(1f).then(fieldModifier),
                     )
                 }
@@ -1117,7 +1131,6 @@ private fun <T> ReorderableCardList(
     onMove: (from: Int, to: Int) -> Unit,
     extraLabel: String? = null,
     onExtra: () -> Unit = {},
-    onLink: (() -> Unit)? = null,
     card: @Composable (i: Int, item: T, modifier: Modifier, fieldModifier: Modifier) -> Unit,
 ) {
     val listState = rememberLazyListState()
@@ -1173,11 +1186,6 @@ private fun <T> ReorderableCardList(
                 Icon(Icons.Outlined.Add, contentDescription = null)
                 Spacer(Modifier.width(Spacing.xs))
                 Text(addLabel)
-            }
-            if (onLink != null) {
-                FilledTonalButton(onClick = onLink) {
-                    Icon(Icons.Outlined.Link, contentDescription = stringResource(R.string.link_recipe))
-                }
             }
         }
         if (extraLabel != null) {

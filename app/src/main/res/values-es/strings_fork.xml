@@ -166,4 +166,9 @@
     <string name="import_newer_version">Este archivo es de una versión más nueva (%1$s). Pueden faltar datos.</string>
     <string name="step_delete_title">¿Eliminar el paso %1$d?</string>
     <string name="step_delete_empty">Este paso está vacío.</string>
+    <string name="recipe_copy">Copiar receta</string>
+    <string name="recipe_copy_name">%1$s (copia)</string>
+    <string name="recipe_copy_name_numbered">%1$s (copia %2$d)</string>
+    <string name="recipe_copied">Copiada: %1$s</string>
+    <string name="link_recipe_remove">Quitar enlace</string>
 </resources>

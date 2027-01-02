@@ -170,4 +170,9 @@
     <string name="import_newer_version">هذا الملف من إصدار أحدث للتطبيق (%1$s). قد تكون بعض البيانات ناقصة.</string>
     <string name="step_delete_title">حذف الخطوة %1$d؟</string>
     <string name="step_delete_empty">هذه الخطوة فارغة.</string>
+    <string name="recipe_copy">نسخ الوصفة</string>
+    <string name="recipe_copy_name">%1$s (نسخة)</string>
+    <string name="recipe_copy_name_numbered">%1$s (نسخة %2$d)</string>
+    <string name="recipe_copied">تم النسخ: %1$s</string>
+    <string name="link_recipe_remove">إزالة الرابط</string>
 </resources>

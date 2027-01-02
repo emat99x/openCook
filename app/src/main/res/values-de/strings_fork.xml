@@ -166,4 +166,9 @@
     <string name="import_newer_version">Diese Datei stammt aus einer neueren App-Version (%1$s). Einträge können fehlen.</string>
     <string name="step_delete_title">Schritt %1$d löschen?</string>
     <string name="step_delete_empty">Dieser Schritt ist leer.</string>
+    <string name="recipe_copy">Rezept kopieren</string>
+    <string name="recipe_copy_name">%1$s (Kopie)</string>
+    <string name="recipe_copy_name_numbered">%1$s (Kopie %2$d)</string>
+    <string name="recipe_copied">Kopiert: %1$s</string>
+    <string name="link_recipe_remove">Verlinkung entfernen</string>
 </resources>

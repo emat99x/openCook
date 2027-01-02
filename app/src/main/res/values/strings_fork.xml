@@ -168,4 +168,9 @@
     <string name="import_newer_version">This file comes from a newer app version (%1$s). Some entries may be missing.</string>
     <string name="step_delete_title">Delete step %1$d?</string>
     <string name="step_delete_empty">This step is empty.</string>
+    <string name="recipe_copy">Copy recipe</string>
+    <string name="recipe_copy_name">%1$s (copy)</string>
+    <string name="recipe_copy_name_numbered">%1$s (copy %2$d)</string>
+    <string name="recipe_copied">Copied: %1$s</string>
+    <string name="link_recipe_remove">Remove link</string>
 </resources>
