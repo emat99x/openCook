@@ -156,6 +156,8 @@ class ForkUiFlowTest {
         tap("Copy")
         waitFor("Log copied")
         scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        waitFor("Log for finding crashes")
+        compose.waitForIdle()
         scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         tapScrolled("About")
         waitFor("openCook 0.5+4")
