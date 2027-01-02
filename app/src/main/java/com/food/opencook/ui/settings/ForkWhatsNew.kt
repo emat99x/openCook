@@ -5,8 +5,6 @@
 package com.food.opencook.ui.settings
 
 import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -25,6 +23,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.food.opencook.BuildConfig
 import com.food.opencook.R
+import com.food.opencook.data.update.ForkChangelog
 import com.food.opencook.data.update.WhatsNew
 
 /** Once after an update: what changed. */
@@ -37,17 +36,14 @@ fun ForkWhatsNewDialog() {
         WhatsNew.seen(context, BuildConfig.VERSION_NAME)
         show = false
     }
+    val since = stringResource(R.string.whats_new_since)
+    val releases = ForkChangelog.after(rememberUpdateLog(), since)
     AlertDialog(
         onDismissRequest = close,
-        title = { Text(stringResource(R.string.whats_new_title, stringResource(R.string.whats_new_since))) },
+        title = { Text(stringResource(R.string.whats_new_title, since)) },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState())) {
-                // One block per pre-release: a line without bullet is its heading.
-                stringResource(R.string.whats_new_text).lines().filter { it.isNotBlank() }.forEach { line ->
-                    if (line.startsWith("•")) Text(line)
-                    else Text(line, style = MaterialTheme.typography.titleSmall)
-                }
-            }
+            // The same timeline as the update log under About.
+            UpdateTimeline(releases, Modifier.verticalScroll(rememberScrollState()))
         },
         confirmButton = { Button(onClick = close) { Text(stringResource(R.string.backup_ok)) } },
     )

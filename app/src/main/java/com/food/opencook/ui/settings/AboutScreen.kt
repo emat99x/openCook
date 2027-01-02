@@ -24,6 +24,7 @@ import android.net.Uri
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.Gavel
+import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.ForkRight
@@ -40,8 +41,10 @@ private const val LICENSE_URL = "https://www.gnu.org/licenses/gpl-3.0.html"
 // openCook fork: the original version this fork is built on. Update after merging upstream (FORK.md).
 private const val UPSTREAM_BASE = "0.5+4 (e4616fa)"
 
+const val UPDATE_LOG_ROUTE = "settings_update_log"
+
 @Composable
-fun AboutScreen(onBack: () -> Unit) {
+fun AboutScreen(onBack: () -> Unit, onOpenUpdateLog: () -> Unit = {}) {
     val context = LocalContext.current
 
     fun open(url: String) {
@@ -57,6 +60,13 @@ fun AboutScreen(onBack: () -> Unit) {
             icon = Icons.Outlined.Info,
             title = stringResource(R.string.about_version),
             subtitle = BuildConfig.VERSION_NAME,
+        )
+        SettingsRow(
+            icon = Icons.Outlined.History,
+            title = stringResource(R.string.changelog_title),
+            subtitle = stringResource(R.string.changelog_subtitle),
+            onClick = onOpenUpdateLog,
+            showChevron = true,
         )
         SettingsRow(
             icon = Icons.Outlined.Gavel,

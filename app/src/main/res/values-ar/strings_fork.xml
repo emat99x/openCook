@@ -185,4 +185,11 @@
     <string name="debug_last_crash">آخر عطل</string>
     <string name="debug_no_crash">لم يُسجَّل أي عطل.</string>
     <string name="debug_log">السجل</string>
+    <string name="changelog_title">سجل التحديثات</string>
+    <string name="changelog_subtitle">ما تغير في كل إصدار</string>
+    <string name="changelog_installed">مثبَّت</string>
+    <string name="changelog_prerelease">إصدار تجريبي</string>
+    <string name="changelog_added">جديد</string>
+    <string name="changelog_changed">تغييرات</string>
+    <string name="changelog_fixed">إصلاحات</string>
 </resources>

@@ -181,4 +181,11 @@
     <string name="debug_last_crash">Dernier plantage</string>
     <string name="debug_no_crash">Aucun plantage enregistré.</string>
     <string name="debug_log">Journal</string>
+    <string name="changelog_title">Journal des mises à jour</string>
+    <string name="changelog_subtitle">Ce qui a changé dans chaque version</string>
+    <string name="changelog_installed">Installée</string>
+    <string name="changelog_prerelease">Préversion</string>
+    <string name="changelog_added">Ajouts</string>
+    <string name="changelog_changed">Modifications</string>
+    <string name="changelog_fixed">Corrections</string>
 </resources>

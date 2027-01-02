@@ -151,8 +151,26 @@ ksp {
 // parentheses, so "0.5-dev(8)" becomes "0.5-dev-8" in the filename only.
 val debugFileVersion =
     (baseVersionName + devVersionSuffix).replace("(", "-").replace(")", "")
+// openCook fork: CHANGELOG.md goes into the app as an asset, for the update log under About.
+abstract class CopyChangelog : DefaultTask() {
+    @get:InputFile
+    abstract val source: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val target: DirectoryProperty
+
+    @TaskAction
+    fun copy() {
+        source.get().asFile.copyTo(target.get().file("CHANGELOG.md").asFile, overwrite = true)
+    }
+}
+
 androidComponents {
     onVariants { variant ->
+        val changelog = tasks.register<CopyChangelog>("copyChangelog${variant.name.replaceFirstChar { it.uppercase() }}") {
+            source.set(rootProject.file("CHANGELOG.md"))
+        }
+        variant.sources.assets?.addGeneratedSourceDirectory(changelog, CopyChangelog::target)
         variant.outputs.forEach { output ->
             if (output is com.android.build.api.variant.impl.VariantOutputImpl) {
                 output.outputFileName.set(

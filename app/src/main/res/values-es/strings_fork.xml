@@ -181,4 +181,11 @@
     <string name="debug_last_crash">Último fallo</string>
     <string name="debug_no_crash">No hay fallos registrados.</string>
     <string name="debug_log">Registro</string>
+    <string name="changelog_title">Registro de cambios</string>
+    <string name="changelog_subtitle">Qué cambió en cada versión</string>
+    <string name="changelog_installed">Instalada</string>
+    <string name="changelog_prerelease">Versión preliminar</string>
+    <string name="changelog_added">Añadido</string>
+    <string name="changelog_changed">Cambiado</string>
+    <string name="changelog_fixed">Corregido</string>
 </resources>

@@ -100,6 +100,8 @@ import com.food.opencook.ui.settings.CONNECT_SETUP_ROUTE
 import com.food.opencook.ui.settings.ForkConnectScreen
 import com.food.opencook.ui.settings.ForkConnectSetup
 import com.food.opencook.ui.settings.ForkWhatsNewDialog
+import com.food.opencook.ui.settings.UPDATE_LOG_ROUTE
+import com.food.opencook.ui.settings.UpdateLogScreen
 import com.food.opencook.ui.settings.connectSetupRoute
 import com.food.opencook.ui.recipeimport.ImportViewModel
 import com.food.opencook.ui.recipeimport.ShareImportState
@@ -371,7 +373,7 @@ private fun MainScaffold() {
  */
 private val FORK_MORE_PAGES = setOf(
     Routes.SETTINGS_HOUSEHOLD, Routes.SETTINGS_SYNC, Routes.SETTINGS_APPEARANCE, Routes.SETTINGS_ABOUT,
-    Routes.BACKUP, EXPERIMENTAL_ROUTE, CONNECT_ROUTE, DEBUG_ROUTE,
+    Routes.BACKUP, EXPERIMENTAL_ROUTE, CONNECT_ROUTE, DEBUG_ROUTE, UPDATE_LOG_ROUTE,
 )
 
 @Composable
@@ -437,10 +439,16 @@ private fun AppNavHost(
             AppearanceSettingsScreen(onBack = { navController.popBackStack() })
         }
         composable(Routes.SETTINGS_ABOUT) {
-            AboutScreen(onBack = { navController.popBackStack() })
+            AboutScreen(
+                onBack = { navController.popBackStack() },
+                onOpenUpdateLog = { navController.navigate(UPDATE_LOG_ROUTE) },
+            )
         }
         composable(EXPERIMENTAL_ROUTE) {
             ForkExperimentalScreen(onBack = { navController.popBackStack() })
+        }
+        composable(UPDATE_LOG_ROUTE) {
+            UpdateLogScreen(onBack = { navController.popBackStack() })
         }
         composable(DEBUG_ROUTE) {
             ForkDebugScreen(onBack = { navController.popBackStack() })

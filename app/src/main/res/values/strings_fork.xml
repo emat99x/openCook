@@ -183,4 +183,11 @@
     <string name="debug_last_crash">Last crash</string>
     <string name="debug_no_crash">No crash recorded.</string>
     <string name="debug_log">Log</string>
+    <string name="changelog_title">Update log</string>
+    <string name="changelog_subtitle">What changed in each version</string>
+    <string name="changelog_installed">Installed</string>
+    <string name="changelog_prerelease">Pre-release</string>
+    <string name="changelog_added">Added</string>
+    <string name="changelog_changed">Changed</string>
+    <string name="changelog_fixed">Fixed</string>
 </resources>

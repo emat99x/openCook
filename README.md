@@ -88,6 +88,11 @@ over by the other app for that one occasion.
 It may ask for the camera (scanning), notifications, access to devices on your local network (sync) and,
 for updates, permission to install apps.
 
+## Inspiration
+
+The timeline layout of the update log is inspired by [Morphe Manager](https://github.com/MorpheApp/morphe-manager)
+(GPL v3). It is written from scratch; no code, graphics or names were taken from it.
+
 ## Licence
 
 GNU GPL v3 or later, like the original (see [`LICENSE`](LICENSE)). Original work © 2026 olie.xdev;
