@@ -4,6 +4,12 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [ematlabs/openCook](https://github.com/ematlabs/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
+## 0.5.4-dev(3) – 2027-01-02
+
+### Changed
+- What you enter when creating a household (name, invite code, number of persons) and "Leave
+  household" are now on More > Sync only, no longer under More > General.
+
 ## 0.5.4-dev(2) – 2027-01-02
 
 **The recipe structure changed** (recipe format 0.5.4): phones only sync when both run this build

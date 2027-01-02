@@ -12,7 +12,6 @@
         <item quantity="one">%1$d recette</item>
         <item quantity="other">%1$d recettes</item>
     </plurals>
-    <string name="settings_hub_household_summary_short">%1$s · Personnes : %2$d</string>
     <string name="time_hours">Heures</string>
     <string name="time_minutes">Minutes</string>
     <string name="oven_title">Four</string>
@@ -154,4 +153,5 @@
     <string name="link_recipe_none">Aucune recette trouvée</string>
     <string name="link_recipe_linked">Recette liée : %1$s</string>
     <string name="link_recipe_missing">La recette liée est introuvable</string>
+    <string name="settings_hub_general_joined">Repas prévus, planification automatique, tags</string>
 </resources>

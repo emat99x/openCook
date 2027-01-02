@@ -16,7 +16,6 @@
         <item quantity="many">%1$d وصفة</item>
         <item quantity="other">%1$d وصفة</item>
     </plurals>
-    <string name="settings_hub_household_summary_short">%1$s · عدد الأشخاص: %2$d</string>
     <string name="time_hours">ساعات</string>
     <string name="time_minutes">دقائق</string>
     <string name="oven_title">الفرن</string>
@@ -158,4 +157,5 @@
     <string name="link_recipe_none">لا توجد وصفة مطابقة</string>
     <string name="link_recipe_linked">الوصفة المرتبطة: %1$s</string>
     <string name="link_recipe_missing">الوصفة المرتبطة مفقودة</string>
+    <string name="settings_hub_general_joined">الوجبات المخططة، التخطيط التلقائي، الوسوم</string>
 </resources>

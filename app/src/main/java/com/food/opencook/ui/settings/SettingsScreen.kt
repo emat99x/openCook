@@ -81,11 +81,7 @@ fun SettingsScreen(
                 icon = Icons.Outlined.Home,
                 title = stringResource(R.string.settings_general),
                 subtitle = if (joined) {
-                    stringResource(
-                        R.string.settings_hub_household_summary_short,
-                        state.householdName.ifBlank { "—" },
-                        state.householdSize,
-                    )
+                    stringResource(R.string.settings_hub_general_joined)
                 } else {
                     stringResource(R.string.settings_hub_household_local_only)
                 },
@@ -98,7 +94,7 @@ fun SettingsScreen(
                 SettingsRow(
                     icon = Icons.Outlined.Sync,
                     title = stringResource(R.string.settings_sync_section),
-                    subtitle = syncSummary(state.serverUrl, p2pEnabled),
+                    subtitle = state.householdName.ifBlank { "—" } + " · " + syncSummary(state.serverUrl, p2pEnabled),
                     onClick = onOpenSync,
                     showChevron = true,
                 )

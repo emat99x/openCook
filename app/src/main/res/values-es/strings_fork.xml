@@ -12,7 +12,6 @@
         <item quantity="one">%1$d receta</item>
         <item quantity="other">%1$d recetas</item>
     </plurals>
-    <string name="settings_hub_household_summary_short">%1$s · Personas: %2$d</string>
     <string name="time_hours">Horas</string>
     <string name="time_minutes">Minutos</string>
     <string name="oven_title">Horno</string>
@@ -154,4 +153,5 @@
     <string name="link_recipe_none">Ninguna receta coincide</string>
     <string name="link_recipe_linked">Receta enlazada: %1$s</string>
     <string name="link_recipe_missing">Falta la receta enlazada</string>
+    <string name="settings_hub_general_joined">Comidas planificadas, planificación automática, etiquetas</string>
 </resources>
