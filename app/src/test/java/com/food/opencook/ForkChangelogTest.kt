@@ -61,6 +61,6 @@ class ForkChangelogTest {
         val file = listOf(File("../CHANGELOG.md"), File("CHANGELOG.md")).first { it.exists() }
         val releases = ForkChangelog.parse(file.readText())
         assertEquals(file.readLines().count { it.startsWith("## ") }, releases.size)
-        assertTrue(releases.all { it.sections.isNotEmpty() })
+        assertTrue(releases.all { it.sections.isNotEmpty() || it.note != null })
     }
 }

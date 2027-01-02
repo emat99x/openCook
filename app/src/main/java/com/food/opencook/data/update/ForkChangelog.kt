@@ -20,7 +20,7 @@ data class LogSection(val title: String?, val items: List<String>)
 /** Reads the fork's part of the update log out of CHANGELOG.md, which the app carries along. */
 object ForkChangelog {
     const val ASSET = "CHANGELOG.md"
-    private val RELEASE = Regex("""^##\s+(\S+)(?:\s+[–-]\s+(\d{4}-\d{2}-\d{2}))?\s*$""")
+    private val RELEASE = Regex("""^##\s+(.+?)(?:\s+[–-]\s+(\d{4}-\d{2}-\d{2}))?\s*$""")
 
     fun parse(markdown: String): List<LogRelease> {
         val releases = mutableListOf<LogRelease>()
@@ -41,7 +41,7 @@ object ForkChangelog {
             val release = RELEASE.matchEntire(line)
             val text = line.trim()
             when {
-                release != null && AppVersion.parse(release.groupValues[1]) != null -> {
+                release != null -> {
                     close()
                     version = release.groupValues[1]
                     date = release.groupValues[2].ifEmpty { null }
