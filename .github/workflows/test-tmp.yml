@@ -26,5 +26,6 @@ jobs:
           arch: x86_64
           profile: pixel_6
           script: |
+            ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.food.opencook.ForkUiFlowTest#ingredientCheckCorrectsWhatIsSelected || { grep -rh -A12 '<failure' app/build/outputs/androidTest-results/connected | head -30; exit 1; }
             ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.food.opencook.ForkUiFlowTest#copyFromTheSelection
             ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.food.opencook.ForkUiFlowTest#recipeViewAndEditor || { grep -rh -A12 '<failure' app/build/outputs/androidTest-results/connected | head -30; exit 1; }
