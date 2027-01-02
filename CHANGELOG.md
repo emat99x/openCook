@@ -4,6 +4,24 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [ematlabs/openCook](https://github.com/ematlabs/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
+## 0.5.4-dev(2) – 2027-01-02
+
+**The recipe structure changed** (recipe format 0.5.4): phones only sync when both run this build
+or a newer one with the same format.
+
+### Added
+- A recipe can be an ingredient of another one (link button in the editor, with search). In the
+  recipe view it is a link that opens it with the needed portions. The shopping list takes its
+  ingredients instead of the recipe itself, and print and PDF append it, through any number of
+  levels. Sharing or exporting a single recipe as file does not include the linked recipes yet.
+
+### Changed
+- Dialog confirm buttons look like "Next" in the editor; the other buttons stay text buttons.
+- Larger folder symbols in tile views (tile size unchanged).
+
+### Fixed
+- The update message showed the download size cut off instead of rounded.
+
 ## 0.5.4-dev(1) – 2027-01-01
 
 ### Changed

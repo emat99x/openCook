@@ -128,7 +128,7 @@
     <string name="import_tags_title">Tags übernehmen</string>
     <string name="other_apps_title">Import aus anderen Apps</string>
     <string name="other_apps_subtitle">Rezepte aus „Mein Kochbuch“</string>
-    <string name="whats_new_text">dev(1)\n• Update-Hinweis: Änderungen nach Pre-Releases unterteilt\n• Dialoge, Überschriften, −/+ und Textfelder überall einheitlich\n• „Haushalt verlassen“ und Wisch-Löschen in kräftigem Rot\n• Geplante Mahlzeiten: Haken und OK in Akzentfarbe\n• Neues Symbol für Material You</string>
+    <string name="whats_new_text">dev(2)\n• Rezept als Zutat eines anderen Rezepts verlinken\n• Einkaufsliste, Druck und PDF nehmen verlinkte Rezepte mit\n• Dialog-Buttons wie „Weiter“\n• Größere Ordnersymbole\n• Update-Größe richtig gerundet\ndev(1)\n• Update-Hinweis: Änderungen nach Pre-Releases unterteilt\n• Dialoge, Überschriften, −/+ und Textfelder überall einheitlich\n• „Haushalt verlassen“ und Wisch-Löschen in kräftigem Rot\n• Geplante Mahlzeiten: Haken und OK in Akzentfarbe\n• Neues Symbol für Material You</string>
     <string name="import_collection_title">In welche Sammlung speichern?</string>
     <string name="import_collection_none">Keine Sammlung</string>
     <string name="import_collection_save">Speichern</string>
