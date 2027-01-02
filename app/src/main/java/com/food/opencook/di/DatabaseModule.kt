@@ -129,7 +129,7 @@ object DatabaseModule {
         }
     }
 
-    /** v10 → v11: decimal portions and the oven setting (nullable — null is "not set"). */
+    /** v11 → v12: ingredient lines that link to another recipe (nullable — null is a plain line). */
     private val MIGRATION_11_12 = object : Migration(11, 12) {
         override fun migrate(db: SupportSQLiteDatabase) {
             // openCook fork: an ingredient line can link to another recipe.
@@ -137,6 +137,7 @@ object DatabaseModule {
         }
     }
 
+    /** v10 → v11: decimal portions and the oven setting (nullable — null is "not set"). */
     private val MIGRATION_10_11 = object : Migration(10, 11) {
         override fun migrate(db: SupportSQLiteDatabase) {
             db.execSQL("ALTER TABLE recipes ADD COLUMN servingsExact REAL")

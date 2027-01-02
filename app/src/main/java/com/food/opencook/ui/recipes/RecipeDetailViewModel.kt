@@ -422,7 +422,9 @@ class RecipeDetailViewModel @Inject constructor(
 
     /** All of a recipe's ingredients are covered by the pantry — same notion as the "Alles da" badge. */
     private suspend fun fullyInPantry(rid: String): Boolean {
-        val r = repository.getRecipeOnce(rid) ?: return false
+        val stored = repository.getRecipeOnce(rid) ?: return false
+        // Linked recipes count with their ingredients, not as an item of their own.
+        val r = withSubRecipes(stored, repository.getAllRecipesOnce())
         val pantry = pantryRepository.stockedNames()
         val names = r.ingredients.map { it.name.trim() }.filter { it.isNotEmpty() }
         return names.isNotEmpty() && names.all { IngredientMatch.containsLike(pantry, it) }
