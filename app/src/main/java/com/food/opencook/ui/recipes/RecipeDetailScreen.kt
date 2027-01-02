@@ -365,6 +365,7 @@ fun RecipeDetailScreen(
             ) {
                 ExtendedFloatingActionButton(
                     onClick = { showIngredientsSheet = true },
+                    shape = CircleShape,
                     icon = { Icon(Icons.AutoMirrored.Outlined.FormatListBulleted, contentDescription = null) },
                     text = { Text(stringResource(R.string.review_ingredients)) },
                 )

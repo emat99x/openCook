@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.mealplan
 
+import androidx.compose.foundation.shape.CircleShape
 import android.content.ClipData
 import java.time.format.FormatStyle
 import java.time.format.DateTimeFormatter
@@ -356,6 +357,7 @@ fun MealPlanScreen(
                 val label = stringResource(R.string.mealplan_jump_today)
                 ExtendedFloatingActionButton(
                     onClick = { scope.launch { listState.animateScrollToItem(todayIndex, headerOffsetPx) } },
+                    shape = CircleShape,
                     icon = { Icon(Icons.Outlined.Today, contentDescription = null) },
                     text = { Text(label) },
                     containerColor = MaterialTheme.colorScheme.primaryContainer,

@@ -16,6 +16,7 @@ GitHub steps yourself.
   proposed, but are added only after they were discussed and approved.
 - **One look.** New features must fit the app's overall design: same field, button, spacing and
   menu patterns as what is already there.
+  The binding rules are in `docs/DESIGN.md`; update it with every change or new wish about the look.
 - **Licence and copyright.** Before adding or changing an icon (and any other third-party
   material such as images, fonts or code), make sure and state that it breaks no licence or
   copyright. The app is GPL v3.

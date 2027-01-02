@@ -698,8 +698,7 @@ private fun BulkSection(title: String, hint: String? = null, content: @Composabl
     Column(Modifier.fillMaxWidth().padding(top = Spacing.lg)) {
         Text(
             title,
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.padding(bottom = Spacing.sm),
         )
         content()
@@ -815,7 +814,6 @@ private fun BulkEditSheet(
                             }
                         },
                         singleLine = true,
-                        shape = MaterialTheme.shapes.large,
                         modifier = Modifier
                             .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryEditable)
                             .fillMaxWidth(),
@@ -946,8 +944,7 @@ private fun FilterSheet(
             // Order first: it always applies, the filters below only when picked.
             Text(
                 stringResource(R.string.recipes_sort),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(top = Spacing.sm, bottom = Spacing.xs),
             )
             SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
@@ -966,8 +963,7 @@ private fun FilterSheet(
 
             Text(
                 stringResource(R.string.recipe_mealtypes_label),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(top = Spacing.sm),
             )
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
@@ -982,8 +978,7 @@ private fun FilterSheet(
 
             Text(
                 stringResource(R.string.review_category),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(top = Spacing.md),
             )
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
@@ -1021,8 +1016,7 @@ private fun FilterSheet(
             // is also what makes room for the cooking status below.
             Text(
                 stringResource(R.string.recipes_filter_status),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(top = Spacing.md),
             )
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
@@ -1046,8 +1040,7 @@ private fun FilterSheet(
             // contradict each other — "cooked before" and "never" cannot both be wanted.
             Text(
                 stringResource(R.string.recipes_filter_cooked_group),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(top = Spacing.md),
             )
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
@@ -1092,8 +1085,7 @@ private fun LibraryFacet(
 
     Text(
         title,
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        style = MaterialTheme.typography.titleMedium,
         modifier = Modifier.padding(top = Spacing.md),
     )
     if (expanded) {

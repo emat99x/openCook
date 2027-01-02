@@ -86,7 +86,7 @@ internal fun OvenFields(
     mode: String,
     onMode: (String) -> Unit,
 ) {
-    Text(stringResource(R.string.oven_title), style = MaterialTheme.typography.titleSmall)
+    Text(stringResource(R.string.oven_title), style = MaterialTheme.typography.titleMedium)
     NumberField(temperature, stringResource(R.string.oven_temperature), Modifier.width(180.dp), onTemperature)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         FilterChip(

@@ -790,11 +790,11 @@ fun DetailsStep(
         )
         Spacer(Modifier.height(Spacing.lg))
 
-        Text(stringResource(R.string.review_notes), style = MaterialTheme.typography.titleSmall)
         CompactTextField(
             value = recipe.notes,
             onValueChange = { v -> viewModel.updateRecipe(index) { it.copy(notes = v) } },
-            modifier = Modifier.fillMaxWidth().padding(top = Spacing.xs),
+            label = { Text(stringResource(R.string.review_notes)) },
+            modifier = Modifier.fillMaxWidth(),
             minLines = 3,
         )
 
@@ -816,7 +816,6 @@ private fun TagsEditor(tags: String?, onChange: (String?) -> Unit) {
     val current = tags.orEmpty().split("\n").map { it.trim() }.filter { it.isNotEmpty() }
     fun pack(list: List<String>): String? = list.takeIf { it.isNotEmpty() }?.joinToString("\n")
 
-    Text(stringResource(R.string.review_tags), style = MaterialTheme.typography.titleSmall)
     if (current.isNotEmpty()) {
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
@@ -851,7 +850,8 @@ private fun TagsEditor(tags: String?, onChange: (String?) -> Unit) {
     CompactTextField(
         value = draft,
         onValueChange = { draft = it },
-        placeholder = { Text(stringResource(R.string.review_tags_add_hint)) },
+        label = { Text(stringResource(R.string.review_tags)) },
+        hint = stringResource(R.string.review_tags_add_hint),
         singleLine = true,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
         keyboardActions = KeyboardActions(onDone = { commit() }),
@@ -877,7 +877,7 @@ private fun TimeStepper(
     onChange: (String) -> Unit,
 ) {
     val currentMinutes = parseHumanMinutes(humanValue)
-    Text(label, style = MaterialTheme.typography.titleSmall)
+    Text(label, style = MaterialTheme.typography.titleMedium)
     // openCook fork: no extra line with the value — fields and chips show it, as for the temperature.
     Spacer(Modifier.height(Spacing.xs))
     HoursMinutesFields(currentMinutes) { onChange(formatHumanMinutes(it)) }
@@ -946,7 +946,7 @@ private fun NutritionSection(
     ) {
         Text(
             stringResource(R.string.wizard_nutrition_toggle),
-            style = MaterialTheme.typography.titleSmall,
+            style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.weight(1f),
         )
         Switch(
@@ -1077,7 +1077,7 @@ fun SummaryStep(
             HorizontalDivider()
             Text(
                 stringResource(R.string.review_ingredients),
-                style = MaterialTheme.typography.titleSmall,
+                style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(top = Spacing.sm),
             )
             recipe.ingredients.filter { it.name.isNotBlank() }.forEach { ing ->
@@ -1090,7 +1090,7 @@ fun SummaryStep(
             HorizontalDivider()
             Text(
                 stringResource(R.string.review_instructions),
-                style = MaterialTheme.typography.titleSmall,
+                style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(top = Spacing.sm),
             )
             recipe.instructions.filter { it.text.isNotBlank() }.forEachIndexed { i, s ->
@@ -1295,7 +1295,7 @@ internal fun MealTypeChips(
         if (showLabel) {
             Text(
                 stringResource(R.string.recipe_mealtypes_label),
-                style = MaterialTheme.typography.titleSmall,
+                style = MaterialTheme.typography.titleMedium,
             )
             Spacer(Modifier.height(Spacing.xs))
         }
@@ -1325,7 +1325,7 @@ internal fun CategoryChips(current: String, onPick: (String) -> Unit, showLabel:
         if (showLabel) {
             Text(
                 stringResource(R.string.review_category),
-                style = MaterialTheme.typography.titleSmall,
+                style = MaterialTheme.typography.titleMedium,
             )
             Spacer(Modifier.height(Spacing.xs))
         }
