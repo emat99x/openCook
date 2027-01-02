@@ -85,7 +85,7 @@ fun ForkLeaveHouseholdRow(onLeave: () -> Unit) {
         AlertDialog(
             onDismissRequest = { confirm = false },
             title = { Text(stringResource(R.string.settings_leave_confirm_title)) },
-            text = { Text(stringResource(R.string.settings_leave_confirm_text)) },
+            text = { Text(stringResource(R.string.settings_leave_confirm_text_fork)) },
             confirmButton = {
                 Button(
                     onClick = {
@@ -103,7 +103,7 @@ fun ForkLeaveHouseholdRow(onLeave: () -> Unit) {
     SettingsRow(
         icon = Icons.AutoMirrored.Outlined.Logout,
         title = stringResource(R.string.settings_household_leave),
-        subtitle = stringResource(R.string.settings_household_leave_hint),
+        subtitle = stringResource(R.string.settings_household_leave_hint_fork),
         tint = forkDangerText(),
         onClick = { confirm = true },
     )

@@ -107,11 +107,11 @@ class ImageStore @Inject constructor(
         File(downloadsDir, serverName).takeIf { it.isFile }?.absolutePath
     }
 
-    /** Wipe every image file this device owns (captures and downloads). Used when
-     *  leaving the household so household photos don't linger on disk. */
-    suspend fun wipeAll(): Unit = withContext(Dispatchers.IO) {
-        capturesDir.listFiles()?.forEach { it.delete() }
-        downloadsDir.listFiles()?.forEach { it.delete() }
-        editsDir.listFiles()?.forEach { it.delete() }
+    /** Delete every image file this device owns except [keep] (the photos of the recipes
+     *  that stay when leaving a household). */
+    suspend fun wipeExcept(keep: Set<String>): Unit = withContext(Dispatchers.IO) {
+        listOf(capturesDir, downloadsDir, editsDir).forEach { dir ->
+            dir.listFiles()?.filterNot { it.absolutePath in keep }?.forEach { it.delete() }
+        }
     }
 }

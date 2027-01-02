@@ -9,6 +9,9 @@ licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are lis
 ### Changed
 - What you enter when creating a household (name, invite code, number of persons) and "Leave
   household" are now on More > Sync only, no longer under More > General.
+- Leaving a household (with a home server or phone to phone) keeps the recipes and their
+  photos on the phone. A household joined later receives them. Shopping list, pantry, meal
+  plan and learned corrections are still removed.
 
 ## 0.5.4-dev(2) – 2027-01-02
 

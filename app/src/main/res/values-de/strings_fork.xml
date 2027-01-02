@@ -154,4 +154,6 @@
     <string name="link_recipe_linked">Verlinktes Rezept: %1$s</string>
     <string name="link_recipe_missing">Das verlinkte Rezept fehlt</string>
     <string name="settings_hub_general_joined">Geplante Mahlzeiten, Auto-Planung, Tags</string>
+    <string name="settings_leave_confirm_text_fork">Dieses Gerät trennt sich vom Haushalt und kehrt zur Ersteinrichtung zurück. Deine Rezepte bleiben auf diesem Handy und kommen in einen Haushalt mit, dem du später beitrittst. Einkaufsliste, Vorrat und Essensplan werden hier entfernt.</string>
+    <string name="settings_household_leave_hint_fork">Deine Rezepte bleiben auf diesem Handy</string>
 </resources>

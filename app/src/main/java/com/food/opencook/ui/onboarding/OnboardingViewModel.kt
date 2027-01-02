@@ -21,6 +21,7 @@ package com.food.opencook.ui.onboarding
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.food.opencook.data.ForkHouseholdCarry
 import com.food.opencook.R
 import com.food.opencook.data.discovery.DiscoveredServer
 import com.food.opencook.data.discovery.LocalNetworkAccess
@@ -82,6 +83,7 @@ class OnboardingViewModel @Inject constructor(
     private val syncTrigger: SyncTrigger,
     private val pantryRepository: PantryRepository,
     private val syncClock: SyncClock,
+    private val householdCarry: ForkHouseholdCarry,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(OnboardingUiState())
@@ -251,7 +253,9 @@ class OnboardingViewModel @Inject constructor(
             _state.update { it.copy(busy = true, error = null) }
             val bytes = ByteArray(12).also { SecureRandom().nextBytes(it) }
             val code = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes)
-            settings.setHousehold(code = code, id = UUID.randomUUID().toString(), name = name.trim())
+            val id = UUID.randomUUID().toString()
+            householdCarry.beforeJoining(id)
+            settings.setHousehold(code = code, id = id, name = name.trim())
             settings.setHouseholdSize(size)
             settings.setHouseholdPin(pin?.takeIf { it.isNotBlank() })
             settings.setHouseholdMetaHlc(syncClock.stamp().pack())
@@ -269,6 +273,7 @@ class OnboardingViewModel @Inject constructor(
     private suspend fun adopt(dto: HouseholdDto) {
         // Clear busy now so the (host-scoped) VM isn't left "busy" after the screen leaves.
         _state.update { it.copy(busy = false, error = null) }
+        householdCarry.beforeJoining(dto.householdId)
         settings.setHousehold(code = dto.inviteCode, id = dto.householdId, name = dto.name)
         settings.setHouseholdSize(dto.settings.householdSize)
         // Joining through a peer phone = joining a serverless household: P2P is its

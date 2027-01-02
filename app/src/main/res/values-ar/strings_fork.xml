@@ -158,4 +158,6 @@
     <string name="link_recipe_linked">الوصفة المرتبطة: %1$s</string>
     <string name="link_recipe_missing">الوصفة المرتبطة مفقودة</string>
     <string name="settings_hub_general_joined">الوجبات المخططة، التخطيط التلقائي، الوسوم</string>
+    <string name="settings_leave_confirm_text_fork">يغادر هذا الجهاز المنزل ويعود إلى الإعداد الأول. تبقى وصفاتك على هذا الهاتف وتُضاف إلى المنزل الذي تنضم إليه لاحقًا. تُحذف هنا قائمة التسوق والمخزن وخطة الوجبات.</string>
+    <string name="settings_household_leave_hint_fork">تبقى وصفاتك على هذا الهاتف</string>
 </resources>
