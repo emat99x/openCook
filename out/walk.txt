@@ -1,7 +1,0 @@
-01-02 02:28:29.562  2435  2454 I GUIWALK : PASS update message
-01-02 02:28:43.065  2435  2454 I GUIWALK : PASS link in editor and save
-01-02 02:28:45.540  2435  2454 I GUIWALK : PASS open linked recipe with scaled portions
-01-02 02:28:46.707  2435  2454 I GUIWALK : PASS back to the dish keeps its portions
-01-02 02:28:48.357  2435  2454 I GUIWALK : PASS shopping list gets the ingredients
-01-02 02:28:52.474  2435  2454 I GUIWALK : PASS print dialog opens
-01-02 02:28:52.474  2435  2454 I GUIWALK : failed: 0
