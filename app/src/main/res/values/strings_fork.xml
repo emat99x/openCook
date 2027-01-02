@@ -129,7 +129,7 @@
     <string name="import_tags_title">Take over tags</string>
     <string name="other_apps_title">Import from other apps</string>
     <string name="other_apps_subtitle">Recipes from “Mein Kochbuch”</string>
-    <string name="whats_new_text">dev(2)\n• Use a recipe as an ingredient of another one\n• Shopping list, print and PDF include linked recipes\n• Dialog buttons like \"Next\"\n• Larger folder symbols\n• Update size is rounded correctly\ndev(1)\n• Update message: changes listed per pre-release\n• Dialogs, headings, −/+ buttons and text fields look alike everywhere\n• \"Leave household\" and swipe-to-delete in a strong red\n• Planned meals: ticks and OK in the accent colour\n• New symbol for Material You</string>
+    <string name="whats_new_text">dev(3)\n• Household settings are on More > Sync only\n• Leaving a household keeps your recipes\ndev(2)\n• Use a recipe as an ingredient of another one\n• Shopping list, print and PDF include linked recipes\n• Dialog buttons like \"Next\"\n• Larger folder symbols\n• Update size is rounded correctly\ndev(1)\n• Update message: changes listed per pre-release\n• Dialogs, headings, −/+ buttons and text fields look alike everywhere\n• \"Leave household\" and swipe-to-delete in a strong red\n• Planned meals: ticks and OK in the accent colour\n• New symbol for Material You</string>
     <string name="import_collection_title">Save to which collection?</string>
     <string name="import_collection_none">No collection</string>
     <string name="import_collection_save">Save</string>

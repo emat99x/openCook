@@ -127,7 +127,7 @@
     <string name="import_tags_title">Reprendre des tags</string>
     <string name="other_apps_title">Importer d’autres applis</string>
     <string name="other_apps_subtitle">Recettes de « Mein Kochbuch »</string>
-    <string name="whats_new_text">dev(2)\n• Utiliser une recette comme ingrédient d’une autre\n• Liste de courses, impression et PDF incluent les recettes liées\n• Boutons de dialogue comme « Suivant »\n• Symboles de dossier plus grands\n• Taille de mise à jour arrondie\ndev(1)\n• Message de mise à jour : changements par préversion\n• Dialogues, titres, boutons −/+ et champs uniformisés\n• « Quitter le foyer » et suppression par balayage en rouge vif\n• Repas planifiés : coches et OK dans la couleur d’accent\n• Nouveau symbole pour Material You</string>
+    <string name="whats_new_text">dev(3)\n• Les réglages du foyer sont uniquement sous Synchronisation\n• Quitter un foyer conserve vos recettes\ndev(2)\n• Utiliser une recette comme ingrédient d’une autre\n• Liste de courses, impression et PDF incluent les recettes liées\n• Boutons de dialogue comme « Suivant »\n• Symboles de dossier plus grands\n• Taille de mise à jour arrondie\ndev(1)\n• Message de mise à jour : changements par préversion\n• Dialogues, titres, boutons −/+ et champs uniformisés\n• « Quitter le foyer » et suppression par balayage en rouge vif\n• Repas planifiés : coches et OK dans la couleur d’accent\n• Nouveau symbole pour Material You</string>
     <string name="import_collection_title">Enregistrer dans quelle collection ?</string>
     <string name="import_collection_none">Aucune collection</string>
     <string name="import_collection_save">Enregistrer</string>
