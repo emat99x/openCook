@@ -188,4 +188,11 @@
     <string name="changelog_added">Neu</string>
     <string name="changelog_changed">Geändert</string>
     <string name="changelog_fixed">Behoben</string>
+    <string name="widget_label">Einkaufsliste</string>
+    <string name="widget_description">Deine Einkaufsliste auf dem Startbildschirm</string>
+    <string name="widget_settings">Widget-Einstellungen</string>
+    <string name="widget_transparency">Transparenz: %1$d %%</string>
+    <string name="widget_appearance">Darstellung</string>
+    <string name="widget_empty">Nichts auf der Liste</string>
+    <string name="widget_save">Speichern</string>
 </resources>

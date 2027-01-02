@@ -188,4 +188,11 @@
     <string name="changelog_added">Ajouts</string>
     <string name="changelog_changed">Modifications</string>
     <string name="changelog_fixed">Corrections</string>
+    <string name="widget_label">Liste de courses</string>
+    <string name="widget_description">Votre liste de courses sur l’écran d’accueil</string>
+    <string name="widget_settings">Réglages du widget</string>
+    <string name="widget_transparency">Transparence : %1$d %%</string>
+    <string name="widget_appearance">Apparence</string>
+    <string name="widget_empty">Rien sur la liste</string>
+    <string name="widget_save">Enregistrer</string>
 </resources>

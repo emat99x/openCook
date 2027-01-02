@@ -102,6 +102,7 @@ import com.food.opencook.ui.settings.ForkConnectSetup
 import com.food.opencook.ui.settings.ForkWhatsNewDialog
 import com.food.opencook.ui.settings.UPDATE_LOG_ROUTE
 import com.food.opencook.ui.settings.UpdateLogScreen
+import com.food.opencook.widget.ForkWidgetOpen
 import com.food.opencook.ui.settings.connectSetupRoute
 import com.food.opencook.ui.recipeimport.ImportViewModel
 import com.food.opencook.ui.recipeimport.ShareImportState
@@ -185,6 +186,15 @@ private fun MainScaffold() {
             popUpTo(navController.graph.startDestinationId) { saveState = true }
             launchSingleTop = true
             restoreState = true
+        }
+    }
+
+    // openCook fork: opened from the shopping list widget.
+    val fromWidget by ForkWidgetOpen.shopping.collectAsStateWithLifecycle()
+    LaunchedEffect(fromWidget) {
+        if (fromWidget) {
+            ForkWidgetOpen.shopping.value = false
+            navigateToTab(TopLevelDestination.SHOPPING.route)
         }
     }
 

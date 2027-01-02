@@ -37,6 +37,7 @@ import com.food.opencook.ui.OpenCookApp
 import com.food.opencook.ui.ThemeViewModel
 import com.food.opencook.ui.theme.OpenCookTheme
 import com.food.opencook.ui.theme.ThemeModeStore
+import com.food.opencook.widget.ForkWidgetOpen
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -50,6 +51,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         handleShareIntent(intent)
+        openFromWidget(intent)
         setContent {
             val themeViewModel: ThemeViewModel = hiltViewModel()
             val dynamicColor by themeViewModel.dynamicColor.collectAsStateWithLifecycle()
@@ -76,6 +78,14 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         handleShareIntent(intent)
+        openFromWidget(intent)
+    }
+
+    // openCook fork: a tap on the widget's title shows the shopping list.
+    private fun openFromWidget(intent: Intent?) {
+        if (intent?.getBooleanExtra(ForkWidgetOpen.EXTRA, false) != true) return
+        intent.removeExtra(ForkWidgetOpen.EXTRA)
+        ForkWidgetOpen.shopping.value = true
     }
 
     /** Pull the recipe URL out of a "share text" intent and hand it to the import flow. */

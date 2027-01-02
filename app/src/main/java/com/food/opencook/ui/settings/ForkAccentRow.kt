@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,6 +35,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.food.opencook.R
+import com.food.opencook.widget.ForkShoppingWidget
+import kotlinx.coroutines.launch
 import com.food.opencook.ui.theme.Accent
 import com.food.opencook.ui.theme.AccentStore
 
@@ -52,6 +55,7 @@ fun ForkAccentRow(enabled: Boolean) {
         showChevron = true,
         enabled = enabled,
     )
+    val scope = rememberCoroutineScope()
     if (!picking || !enabled) return
     AlertDialog(
         onDismissRequest = { picking = false },
@@ -70,6 +74,7 @@ fun ForkAccentRow(enabled: Boolean) {
                             .background(choice.light)
                             .selectable(selected = choice == accent, onClick = {
                                 AccentStore.set(context, choice)
+                                scope.launch { ForkShoppingWidget.refresh(context.applicationContext) }
                                 picking = false
                             })
                             .semantics { contentDescription = name },

@@ -188,4 +188,11 @@
     <string name="changelog_added">Añadido</string>
     <string name="changelog_changed">Cambiado</string>
     <string name="changelog_fixed">Corregido</string>
+    <string name="widget_label">Lista de la compra</string>
+    <string name="widget_description">Tu lista de la compra en la pantalla de inicio</string>
+    <string name="widget_settings">Ajustes del widget</string>
+    <string name="widget_transparency">Transparencia: %1$d %%</string>
+    <string name="widget_appearance">Apariencia</string>
+    <string name="widget_empty">No hay nada en la lista</string>
+    <string name="widget_save">Guardar</string>
 </resources>

@@ -106,6 +106,32 @@
             </intent-filter>
         </activity>
 
+        <!-- openCook fork: the shopping list widget and its settings. -->
+        <receiver
+            android:name=".widget.ForkShoppingWidget"
+            android:exported="false"
+            android:label="@string/widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/fork_widget_shopping_info" />
+        </receiver>
+        <service
+            android:name=".widget.ForkShoppingWidgetService"
+            android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
+        <activity
+            android:name=".widget.ForkWidgetSettingsActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:theme="@style/Theme.OpenCook">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
         <!-- openCook fork: hands the ZIP of selected recipes to the share sheet. -->
         <provider
             android:name=".share.ForkFileProvider"

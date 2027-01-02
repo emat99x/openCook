@@ -192,4 +192,11 @@
     <string name="changelog_added">جديد</string>
     <string name="changelog_changed">تغييرات</string>
     <string name="changelog_fixed">إصلاحات</string>
+    <string name="widget_label">قائمة التسوق</string>
+    <string name="widget_description">قائمة التسوق على الشاشة الرئيسية</string>
+    <string name="widget_settings">إعدادات الأداة</string>
+    <string name="widget_transparency">الشفافية: %1$d %%</string>
+    <string name="widget_appearance">المظهر</string>
+    <string name="widget_empty">القائمة فارغة</string>
+    <string name="widget_save">حفظ</string>
 </resources>

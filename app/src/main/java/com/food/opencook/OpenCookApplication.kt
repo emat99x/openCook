@@ -35,6 +35,12 @@ import com.food.opencook.work.WorkScheduler
 import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
+import com.food.opencook.repository.GroceryOverrideRepository
+import com.food.opencook.repository.PantryRepository
+import com.food.opencook.repository.ShoppingRepository
+import com.food.opencook.widget.ForkShoppingWidget
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.launchIn
 import javax.inject.Inject
@@ -53,6 +59,9 @@ class OpenCookApplication : Application(), Configuration.Provider {
     @Inject lateinit var localNetworkAccess: LocalNetworkAccess
     @Inject lateinit var ingredientLinkRepository: IngredientLinkRepository
     @Inject lateinit var workScheduler: WorkScheduler
+    @Inject lateinit var shoppingRepository: ShoppingRepository
+    @Inject lateinit var pantryRepository: PantryRepository
+    @Inject lateinit var groceryOverrideRepository: GroceryOverrideRepository
 
     private val appScope = CoroutineScope(SupervisorJob())
 
@@ -94,5 +103,15 @@ class OpenCookApplication : Application(), Configuration.Provider {
         peerAdvertiser.install()
         // Background sync even when the app is closed — see WorkScheduler/SyncWorker.
         workScheduler.scheduleBackgroundSync()
+        // openCook fork: the home screen widget follows the list, the pantry and the look.
+        combine(
+            shoppingRepository.observeItems(),
+            pantryRepository.observeItems(),
+            groceryOverrideRepository.observeOverrides(),
+            settingsRepository.dynamicColor,
+        ) { items, pantry, overrides, dynamic -> listOf(items, pantry, overrides, dynamic) }
+            .distinctUntilChanged()
+            .onEach { ForkShoppingWidget.refresh(this) }
+            .launchIn(appScope)
     }
 }
