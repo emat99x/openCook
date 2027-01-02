@@ -173,4 +173,14 @@
     <string name="recipe_copy_name_numbered">%1$s (copy %2$d)</string>
     <string name="recipe_copied">Copied: %1$s</string>
     <string name="link_recipe_remove">Remove link</string>
+    <string name="debug_title">Debug</string>
+    <string name="debug_subtitle">Log for finding crashes</string>
+    <string name="debug_view_log">View log</string>
+    <string name="debug_privacy">The log can contain names and addresses from your network. Check it before you send it.</string>
+    <string name="debug_copy">Copy</string>
+    <string name="debug_share">Share</string>
+    <string name="debug_copied">Log copied</string>
+    <string name="debug_last_crash">Last crash</string>
+    <string name="debug_no_crash">No crash recorded.</string>
+    <string name="debug_log">Log</string>
 </resources>

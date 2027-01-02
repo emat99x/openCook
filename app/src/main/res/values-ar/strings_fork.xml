@@ -175,4 +175,14 @@
     <string name="recipe_copy_name_numbered">%1$s (نسخة %2$d)</string>
     <string name="recipe_copied">تم النسخ: %1$s</string>
     <string name="link_recipe_remove">إزالة الرابط</string>
+    <string name="debug_title">تصحيح الأخطاء</string>
+    <string name="debug_subtitle">السجل لتحليل الأعطال</string>
+    <string name="debug_view_log">عرض السجل</string>
+    <string name="debug_privacy">قد يحتوي السجل على أسماء وعناوين من شبكتك. راجعه قبل إرساله.</string>
+    <string name="debug_copy">نسخ</string>
+    <string name="debug_share">مشاركة</string>
+    <string name="debug_copied">تم نسخ السجل</string>
+    <string name="debug_last_crash">آخر عطل</string>
+    <string name="debug_no_crash">لم يُسجَّل أي عطل.</string>
+    <string name="debug_log">السجل</string>
 </resources>

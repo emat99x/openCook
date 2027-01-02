@@ -171,4 +171,14 @@
     <string name="recipe_copy_name_numbered">%1$s (copie %2$d)</string>
     <string name="recipe_copied">Copiée : %1$s</string>
     <string name="link_recipe_remove">Supprimer le lien</string>
+    <string name="debug_title">Débogage</string>
+    <string name="debug_subtitle">Journal pour analyser les plantages</string>
+    <string name="debug_view_log">Voir le journal</string>
+    <string name="debug_privacy">Le journal peut contenir des noms et des adresses de votre réseau. Vérifiez-le avant de l’envoyer.</string>
+    <string name="debug_copy">Copier</string>
+    <string name="debug_share">Partager</string>
+    <string name="debug_copied">Journal copié</string>
+    <string name="debug_last_crash">Dernier plantage</string>
+    <string name="debug_no_crash">Aucun plantage enregistré.</string>
+    <string name="debug_log">Journal</string>
 </resources>

@@ -171,4 +171,14 @@
     <string name="recipe_copy_name_numbered">%1$s (Kopie %2$d)</string>
     <string name="recipe_copied">Kopiert: %1$s</string>
     <string name="link_recipe_remove">Verlinkung entfernen</string>
+    <string name="debug_title">Debug</string>
+    <string name="debug_subtitle">Log zur Suche nach Abstürzen</string>
+    <string name="debug_view_log">Log ansehen</string>
+    <string name="debug_privacy">Das Log kann Namen und Adressen aus deinem Netzwerk enthalten. Prüfe es, bevor du es verschickst.</string>
+    <string name="debug_copy">Kopieren</string>
+    <string name="debug_share">Teilen</string>
+    <string name="debug_copied">Log kopiert</string>
+    <string name="debug_last_crash">Letzter Absturz</string>
+    <string name="debug_no_crash">Kein Absturz aufgezeichnet.</string>
+    <string name="debug_log">Protokoll</string>
 </resources>

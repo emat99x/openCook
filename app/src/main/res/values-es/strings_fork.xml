@@ -171,4 +171,14 @@
     <string name="recipe_copy_name_numbered">%1$s (copia %2$d)</string>
     <string name="recipe_copied">Copiada: %1$s</string>
     <string name="link_recipe_remove">Quitar enlace</string>
+    <string name="debug_title">Depuración</string>
+    <string name="debug_subtitle">Registro para analizar fallos</string>
+    <string name="debug_view_log">Ver registro</string>
+    <string name="debug_privacy">El registro puede contener nombres y direcciones de tu red. Revísalo antes de enviarlo.</string>
+    <string name="debug_copy">Copiar</string>
+    <string name="debug_share">Compartir</string>
+    <string name="debug_copied">Registro copiado</string>
+    <string name="debug_last_crash">Último fallo</string>
+    <string name="debug_no_crash">No hay fallos registrados.</string>
+    <string name="debug_log">Registro</string>
 </resources>

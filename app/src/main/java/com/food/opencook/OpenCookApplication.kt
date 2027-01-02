@@ -29,6 +29,7 @@ import com.food.opencook.data.remote.BaseUrlInterceptor
 import com.food.opencook.data.settings.SettingsRepository
 import com.food.opencook.repository.IngredientLinkRepository
 import com.food.opencook.sync.SyncManager
+import com.food.opencook.util.ForkCrashLog
 import com.food.opencook.util.LearnedIngredientLinks
 import com.food.opencook.work.WorkScheduler
 import dagger.hilt.android.HiltAndroidApp
@@ -62,6 +63,8 @@ class OpenCookApplication : Application(), Configuration.Provider {
 
     override fun onCreate() {
         super.onCreate()
+        // openCook fork: the last crash is kept for More → Debug.
+        ForkCrashLog.install(this, BuildConfig.VERSION_NAME)
         jobNotifier.ensureChannel()
         // Keep the OkHttp base URL in sync with the user-configured server address.
         settingsRepository.serverUrl

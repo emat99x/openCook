@@ -76,7 +76,9 @@ import com.food.opencook.BuildConfig
 import com.food.opencook.R
 import com.food.opencook.data.notification.JobNotifier
 import com.food.opencook.sync.SyncStatus
+import com.food.opencook.ui.settings.DEBUG_ROUTE
 import com.food.opencook.ui.settings.EXPERIMENTAL_ROUTE
+import com.food.opencook.ui.settings.ForkDebugScreen
 import com.food.opencook.ui.settings.ForkExperimentalScreen
 import com.food.opencook.ui.backup.BackupScreen
 import com.food.opencook.ui.barcode.BarcodeScanScreen
@@ -369,7 +371,7 @@ private fun MainScaffold() {
  */
 private val FORK_MORE_PAGES = setOf(
     Routes.SETTINGS_HOUSEHOLD, Routes.SETTINGS_SYNC, Routes.SETTINGS_APPEARANCE, Routes.SETTINGS_ABOUT,
-    Routes.BACKUP, EXPERIMENTAL_ROUTE, CONNECT_ROUTE,
+    Routes.BACKUP, EXPERIMENTAL_ROUTE, CONNECT_ROUTE, DEBUG_ROUTE,
 )
 
 @Composable
@@ -419,6 +421,7 @@ private fun AppNavHost(
                 onOpenBackup = { navController.navigate(Routes.BACKUP) },
                 onOpenAbout = { navController.navigate(Routes.SETTINGS_ABOUT) },
                 onOpenExperimental = { navController.navigate(EXPERIMENTAL_ROUTE) },
+                onOpenDebug = { navController.navigate(DEBUG_ROUTE) },
             )
         }
         composable(Routes.SETTINGS_HOUSEHOLD) {
@@ -438,6 +441,9 @@ private fun AppNavHost(
         }
         composable(EXPERIMENTAL_ROUTE) {
             ForkExperimentalScreen(onBack = { navController.popBackStack() })
+        }
+        composable(DEBUG_ROUTE) {
+            ForkDebugScreen(onBack = { navController.popBackStack() })
         }
         composable(CONNECT_ROUTE) {
             ForkConnectScreen(
