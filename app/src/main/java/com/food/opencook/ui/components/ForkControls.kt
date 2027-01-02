@@ -4,6 +4,8 @@
 
 package com.food.opencook.ui.components
 
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Button
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedIconButton
@@ -29,3 +31,12 @@ val ForkDangerFill = Color(0xFFD50000)
 @Composable
 fun forkDangerText(): Color =
     if (MaterialTheme.colorScheme.surface.luminance() < 0.5f) Color(0xFFFF5449) else ForkDangerFill
+
+/** The confirm button of every "delete?" dialog: strong red, whatever the accent colour. */
+@Composable
+fun ForkDangerButton(text: String, onClick: () -> Unit) {
+    Button(
+        onClick = onClick,
+        colors = ButtonDefaults.buttonColors(containerColor = ForkDangerFill, contentColor = Color.White),
+    ) { Text(text) }
+}

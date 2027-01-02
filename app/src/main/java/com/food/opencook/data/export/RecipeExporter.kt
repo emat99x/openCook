@@ -18,6 +18,7 @@
 
 package com.food.opencook.data.export
 
+import com.food.opencook.BuildConfig
 import com.food.opencook.util.OvenMode
 import android.content.Context
 import android.graphics.Bitmap
@@ -108,8 +109,13 @@ class RecipeExporter @Inject constructor(
     private fun renderJson(details: RecipeWithDetails): String =
         prettyJson.encodeToString(
             RecipeDto.serializer(),
-            RecipeDtoEncoder.encode(details, imageRef = imageDataUri(details, cropRatio = null)),
+            versioned(details),
         ) + "\n"
+
+    /** openCook fork: the file names the version that wrote it (see [newerThanApp]). */
+    private fun versioned(details: RecipeWithDetails): RecipeDto =
+        RecipeDtoEncoder.encode(details, imageRef = imageDataUri(details, cropRatio = null))
+            .copy(openCookAppVersion = BuildConfig.VERSION_NAME)
 
     private fun renderMarkdown(details: RecipeWithDetails): String =
         MarkdownRecipeData.append(readableMarkdown(details), dataJson(details))
@@ -118,7 +124,7 @@ class RecipeExporter @Inject constructor(
     private fun dataJson(details: RecipeWithDetails): String =
         json.encodeToString(
             RecipeDto.serializer(),
-            RecipeDtoEncoder.encode(details, imageRef = imageDataUri(details, cropRatio = null)),
+            versioned(details),
         )
 
     private fun readableMarkdown(details: RecipeWithDetails): String =

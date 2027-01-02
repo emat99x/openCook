@@ -161,4 +161,18 @@
     <string name="settings_leave_confirm_text_fork">يغادر هذا الجهاز المنزل ويعود إلى الإعداد الأول. تبقى وصفاتك على هذا الهاتف وتُضاف إلى المنزل الذي تنضم إليه لاحقًا. تُحذف هنا قائمة التسوق والمخزن وخطة الوجبات.</string>
     <string name="settings_household_leave_hint_fork">تبقى وصفاتك على هذا الهاتف</string>
     <string name="ingredients_for">المكونات لـ</string>
+    <string name="ingredient_check">فحص المكونات</string>
+    <string name="ingredient_check_hint">نقل الكميات والوحدات من الاسم إلى حقولها</string>
+    <string name="ingredient_check_none">لا شيء للتصحيح.</string>
+    <string name="ingredient_check_columns">الكمية  |  الوحدة  |  الاسم</string>
+    <string name="ingredient_check_all">تحديد الكل</string>
+    <string name="ingredient_check_apply">تصحيح (%1$d)</string>
+    <string name="import_newer_version">هذا الملف من إصدار أحدث للتطبيق (%1$s). قد تكون بعض البيانات ناقصة.</string>
+    <string name="step_delete_title">حذف الخطوة %1$d؟</string>
+    <string name="step_delete_empty">هذه الخطوة فارغة.</string>
+    <string name="recipe_copy">نسخ الوصفة</string>
+    <string name="recipe_copy_name">%1$s (نسخة)</string>
+    <string name="recipe_copy_name_numbered">%1$s (نسخة %2$d)</string>
+    <string name="recipe_copied">تم النسخ: %1$s</string>
+    <string name="link_recipe_remove">إزالة الرابط</string>
 </resources>

@@ -157,4 +157,18 @@
     <string name="settings_leave_confirm_text_fork">Cet appareil quitte le foyer et revient à la configuration initiale. Vos recettes restent sur ce téléphone et seront ajoutées au foyer que vous rejoindrez plus tard. La liste de courses, le garde-manger et le menu sont supprimés ici.</string>
     <string name="settings_household_leave_hint_fork">Vos recettes restent sur ce téléphone</string>
     <string name="ingredients_for">Ingrédients pour</string>
+    <string name="ingredient_check">Vérifier les ingrédients</string>
+    <string name="ingredient_check_hint">Déplacer quantités et unités du nom vers leurs champs</string>
+    <string name="ingredient_check_none">Rien à corriger.</string>
+    <string name="ingredient_check_columns">Quantité  |  Unité  |  Nom</string>
+    <string name="ingredient_check_all">Tout sélectionner</string>
+    <string name="ingredient_check_apply">Corriger (%1$d)</string>
+    <string name="import_newer_version">Ce fichier vient d’une version plus récente (%1$s). Des éléments peuvent manquer.</string>
+    <string name="step_delete_title">Supprimer l’étape %1$d ?</string>
+    <string name="step_delete_empty">Cette étape est vide.</string>
+    <string name="recipe_copy">Copier la recette</string>
+    <string name="recipe_copy_name">%1$s (copie)</string>
+    <string name="recipe_copy_name_numbered">%1$s (copie %2$d)</string>
+    <string name="recipe_copied">Copiée : %1$s</string>
+    <string name="link_recipe_remove">Supprimer le lien</string>
 </resources>

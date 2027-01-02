@@ -37,5 +37,6 @@ fun ForkExperimentalScreen(onBack: () -> Unit) {
             onClick = { set(!preReleases) },
             trailing = { Switch(checked = preReleases, onCheckedChange = set) },
         )
+        IngredientCheckRow()
     }
 }

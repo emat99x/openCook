@@ -18,6 +18,8 @@
 
 package com.food.opencook.ui.recipes
 
+import java.io.File
+import com.food.opencook.data.image.ImageStore
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -181,6 +183,7 @@ internal object RecipeSearchFilter {
 
 @HiltViewModel
 class RecipesViewModel @Inject constructor(
+    private val imageStore: ImageStore,
     @ApplicationContext private val context: Context,
     private val repository: RecipeRepository,
     pantryRepository: PantryRepository,
@@ -375,6 +378,18 @@ class RecipesViewModel @Inject constructor(
     }
 
     /** Delete the selected recipes (each emits its own tombstone) and leave selection mode. */
+    /** openCook fork: copy the one selected recipe; [onDone] gets the copy's name. */
+    fun copySelected(numbered: (String, Int) -> String, onDone: (String) -> Unit) {
+        val id = selection.value.singleOrNull() ?: return
+        _selection.value = emptySet()
+        viewModelScope.launch {
+            val name = repository.copyRecipe(id, numbered) { path ->
+                File(path).takeIf { it.isFile }?.let { file -> file.inputStream().use { imageStore.saveRestoredImage(it) } }
+            }
+            name?.let(onDone)
+        }
+    }
+
     fun deleteSelected() {
         val ids = selection.value
         _selection.value = emptySet()

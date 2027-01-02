@@ -285,23 +285,33 @@ class ReviewViewModel @Inject constructor(
     val allRecipes: StateFlow<List<RecipeWithDetails>> =
         repository.observeRecipes().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    /** Adds [recipe] as an ingredient, with its own portions as the amount. */
-    fun linkRecipe(index: Int, recipe: RecipeWithDetails) {
-        val portions = recipe.recipe.portions?.takeIf { it > 0 }
-        val unit = if (portions == null) "×"
-        else ServingsUnit.custom(recipe.recipe.servingsUnit) ?: context.getString(R.string.review_servings)
-        val line = EditableIngredient(
-            id = null,
-            quantity = Numbers.formatQuantity(portions ?: 1.0).orEmpty(),
-            unit = unit,
-            name = recipe.recipe.name.orEmpty(),
-            linkedRecipeId = recipe.recipe.id,
-        )
-        updateRecipe(index) { r ->
-            // The empty row of a new recipe is filled rather than left behind.
-            val rows = r.ingredients.filterNot { !it.isHeading && it.name.isBlank() && it.quantity.isBlank() && it.unit.isBlank() }
-            r.copy(ingredients = rows + line)
-        }
+    /**
+     * openCook fork: make ingredient row [at] stand for [recipe]. What the row already says
+     * (name, amount, unit) stays; an empty row is filled from the recipe.
+     */
+    fun linkRecipe(index: Int, at: Int, recipe: RecipeWithDetails) = updateRecipe(index) { r ->
+        r.copy(ingredients = r.ingredients.mapIndexed { i, line ->
+            if (i != at) {
+                line
+            } else if (line.name.isBlank() && line.quantity.isBlank() && line.unit.isBlank()) {
+                val portions = recipe.recipe.portions?.takeIf { it > 0 }
+                val unit = if (portions == null) "×"
+                else ServingsUnit.custom(recipe.recipe.servingsUnit) ?: context.getString(R.string.review_servings)
+                line.copy(
+                    quantity = Numbers.formatQuantity(portions ?: 1.0).orEmpty(),
+                    unit = unit,
+                    name = recipe.recipe.name.orEmpty(),
+                    linkedRecipeId = recipe.recipe.id,
+                )
+            } else {
+                line.copy(linkedRecipeId = recipe.recipe.id, suggestion = null, autoCorrected = false)
+            }
+        })
+    }
+
+    /** openCook fork: the row stays as it is, only the link goes. */
+    fun unlinkRecipe(index: Int, at: Int) = updateRecipe(index) { r ->
+        r.copy(ingredients = r.ingredients.mapIndexed { i, line -> if (i == at) line.copy(linkedRecipeId = null) else line })
     }
 
     fun addSubheading(index: Int) = updateRecipe(index) {
