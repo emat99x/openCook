@@ -22,3 +22,5 @@ jobs:
           api-level: 34
           arch: x86_64
           script: ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.food.opencook.ForkLeaveHouseholdTest,com.food.opencook.RecipeDaoTest
+      - if: always()
+        run: grep -rhE '<testsuite|<testcase|<failure' app/build/outputs/androidTest-results/connected || echo NO-RESULTS
