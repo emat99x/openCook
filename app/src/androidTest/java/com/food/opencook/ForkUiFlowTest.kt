@@ -30,6 +30,23 @@ import com.food.opencook.ui.showInstanceBanner
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import kotlinx.coroutines.runBlocking
+import android.appwidget.AppWidgetHost
+import android.appwidget.AppWidgetHostView
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
+import android.os.ParcelFileDescriptor
+import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
+import androidx.compose.ui.test.performScrollTo
+import com.food.opencook.repository.ShoppingRepository
+import com.food.opencook.ui.theme.ThemeMode
+import com.food.opencook.util.ForkCrashLog
+import com.food.opencook.widget.ForkShoppingWidget
+import com.food.opencook.widget.ForkWidgetSettingsActivity
+import com.food.opencook.widget.WidgetSettingsStore
+import kotlinx.coroutines.flow.first
+import org.junit.Assert.assertTrue
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -38,7 +55,7 @@ import org.junit.Test
 import org.junit.rules.RuleChain
 import javax.inject.Inject
 
-/** openCook fork: taps through recipe view, editor and selection. */
+/** openCook fork: taps through recipe view, editor, selection, the log pages and the widget. */
 @OptIn(ExperimentalTestApi::class)
 @HiltAndroidTest
 class ForkUiFlowTest {
@@ -52,6 +69,7 @@ class ForkUiFlowTest {
     @Inject lateinit var settings: SettingsRepository
     @Inject lateinit var recipes: RecipeRepository
     @Inject lateinit var localizedLists: LocalizedLists
+    @Inject lateinit var shopping: ShoppingRepository
 
     private val context: Context = InstrumentationRegistry.getInstrumentation().targetContext
     private lateinit var scenario: ActivityScenario<MainActivity>
@@ -97,6 +115,12 @@ class ForkUiFlowTest {
         compose.onAllNodes(hasText(text)).onFirst().performClick()
     }
 
+    /** For an entry further down a scrolling page. */
+    private fun tapScrolled(text: String) {
+        waitFor(text)
+        compose.onAllNodes(hasText(text)).onFirst().performScrollTo().performClick()
+    }
+
     private fun tapIcon(description: String) {
         try {
             compose.waitUntilAtLeastOneExists(hasContentDescription(description), 15_000)
@@ -115,6 +139,81 @@ class ForkUiFlowTest {
         compose.waitForIdle()
         val ok = compose.onAllNodes(hasText("OK"))
         if (ok.fetchSemanticsNodes().isNotEmpty()) ok.onFirst().performClick()
+    }
+
+    @Test
+    fun debugLogAndUpdateLog() {
+        val before = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { _, _ -> }
+        ForkCrashLog.install(context, "test")
+        Thread.getDefaultUncaughtExceptionHandler()!!.uncaughtException(Thread.currentThread(), IllegalStateException("boom-123"))
+        Thread.setDefaultUncaughtExceptionHandler(before)
+        closeWhatsNew()
+        tap("More")
+        tapScrolled("Debug")
+        tap("View log")
+        waitFor("boom-123")
+        tap("Copy")
+        waitFor("Log copied")
+        scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        tapScrolled("About")
+        waitFor("openCook 0.5+4")
+        tap("Update log")
+        waitFor("0.5.4-dev(5)")
+        waitFor("Pre-release")
+        tap("0.5.4-dev(3)")
+    }
+
+    @Test
+    fun widgetShowsAndTicksTheList() {
+        runBlocking { shopping.addItem("Bananas", 3.0, null, manual = true) }
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        fun shell(command: String) = ParcelFileDescriptor.AutoCloseInputStream(
+            instrumentation.uiAutomation.executeShellCommand(command),
+        ).use { it.readBytes() }
+        shell("appwidget grantbind --package ${context.packageName} --user 0")
+        val manager = AppWidgetManager.getInstance(context)
+        val host = AppWidgetHost(context, 77)
+        val id = host.allocateAppWidgetId()
+        assertTrue(manager.bindAppWidgetIdIfAllowed(id, ComponentName(context, ForkShoppingWidget::class.java)))
+        try {
+            var view: AppWidgetHostView? = null
+            scenario.onActivity { activity ->
+                host.startListening()
+                view = host.createView(activity, id, manager.getAppWidgetInfo(id))
+                activity.addContentView(view, ViewGroup.LayoutParams(900, 900))
+            }
+            runBlocking { ForkShoppingWidget.refresh(context) }
+            fun texts(v: View): List<String> = when (v) {
+                is TextView -> listOf(v.text.toString())
+                is ViewGroup -> (0 until v.childCount).flatMap { texts(v.getChildAt(it)) }
+                else -> emptyList()
+            }
+            fun waitUntil(what: () -> Boolean) {
+                val end = System.currentTimeMillis() + 15_000
+                var done = false
+                while (!done && System.currentTimeMillis() < end) {
+                    instrumentation.runOnMainSync { done = what() }
+                    if (!done) Thread.sleep(200)
+                }
+                assertTrue("widget shows: " + texts(view!!), done)
+            }
+            waitUntil { "3 Bananas" in texts(view!!) }
+            instrumentation.runOnMainSync { view!!.findViewById<View>(R.id.fork_widget_row).performClick() }
+            compose.waitUntil(15_000) { runBlocking { shopping.observeItems().first().single().checked } }
+
+            ActivityScenario.launch<ForkWidgetSettingsActivity>(
+                Intent(context, ForkWidgetSettingsActivity::class.java)
+                    .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id),
+            ).use {
+                tap("Dark")
+                tap("Save")
+                compose.waitUntil(15_000) { WidgetSettingsStore.load(context, id).mode == ThemeMode.DARK }
+            }
+        } finally {
+            host.deleteHost()
+        }
     }
 
     @Test

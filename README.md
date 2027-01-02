@@ -46,6 +46,8 @@ own ideas were in it. And that is how we got here.
 - Import from another app ("Mein Kochbuch"), on its own page under Backup
 
 ### Look and handling
+- A shopping list widget for the home screen with tick boxes, transparency and light or dark
+- Amounts can be ranges ("4-6") and use the decimal separator of your language
 - A new logo; the splash screen also has colours for dark mode
 - Light, dark or system theme, and a choice of accent colours that tint the whole app
 - An Appearance page; the bottom bar stays visible in the pages under "More"
@@ -53,6 +55,7 @@ own ideas were in it. And that is how we got here.
 
 ### Sync, updates, feedback
 - Phones only sync with each other when their recipe format matches
+- An update log with all versions under About, and a log viewer under More > Debug
 - "Check for update" on request only; asks before downloading without Wi-Fi, keeps downloading in the
   background, and a short list of changes appears after an update
 - Report a bug or suggest a change from the "More" page

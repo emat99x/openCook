@@ -4,6 +4,25 @@ This is a modified version of [openCook](https://github.com/oliexdev/openCook) b
 maintained at [ematlabs/openCook](https://github.com/ematlabs/openCook). Like the original it is
 licensed under the GNU GPL v3 (see `LICENSE`). Changes made in this fork are listed below.
 
+## 0.5.4-dev(5) – 2027-01-02
+
+### Added
+- Shopping list widget for the home screen: sorted by aisle like in the app, items can be ticked
+  off; long press for transparency and light, dark or system.
+- More > Debug: view, copy or share the log, including the last crash.
+- Update log under About, as a timeline of all versions; the list after an update looks the same.
+- About names the version of openCook this fork is based on.
+
+### Changed
+- All buttons are pill-shaped and all text fields have the same slight rounding, also the search
+  and add fields. "Notes" and "Tags" are named inside their field, headings look alike everywhere.
+  The rules are written down in `docs/DESIGN.md`.
+- Amounts use the same decimal separator as the servings: the one of the app language.
+- German: "Garzeit" instead of "Kochzeit".
+
+### Removed
+- The donation links (About, README, GitHub's sponsor button).
+
 ## 0.5.4-dev(4) – 2027-01-02
 
 **The recipe structure changed** (recipe format 0.5.4-dev(4), database version 13): phones only
