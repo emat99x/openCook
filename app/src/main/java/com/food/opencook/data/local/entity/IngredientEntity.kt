@@ -52,6 +52,8 @@ data class IngredientEntity(
     val section: String? = null,
     /** Id of the recipe this line stands for (a sauce that is its own recipe); null = a plain ingredient. */
     val linkedRecipeId: String? = null,
+    /** Upper end of a range ("4-6": [quantity] 4, this 6); null = a single amount. */
+    val quantityMax: Double? = null,
 )
 
 /** The subheading to print above line [i] of an ordered ingredient list, or null for none. */

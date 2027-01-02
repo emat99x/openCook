@@ -249,6 +249,8 @@ data class IngredientDto(
     val openCookId: String? = null,
     /** openCook fork: id of the recipe this line stands for. */
     val openCookRecipeId: String? = null,
+    /** openCook fork: upper end when the amount is a range. */
+    val openCookQuantityMax: Double? = null,
 )
 
 /** Nutrition values arrive as display strings with units ("560 kcal", "17 g"). */

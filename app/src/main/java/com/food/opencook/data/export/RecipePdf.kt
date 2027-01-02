@@ -19,6 +19,7 @@ import com.food.opencook.data.local.relation.RecipeWithDetails
 import com.food.opencook.util.DurationFormat
 import com.food.opencook.util.OvenText
 import com.food.opencook.util.Portions
+import com.food.opencook.util.Quantities
 import com.food.opencook.util.ServingsUnit
 import com.food.opencook.util.SourceLink
 import com.food.opencook.util.portions
@@ -134,7 +135,7 @@ object RecipePdf {
                     val subheading = ingredients.headingAt(i)
                     if (subheading != null || sections.isEmpty()) sections.add(mutableListOf())
                     val line = listOfNotNull(
-                        ingredient.quantity?.let(Portions::format),
+                        Quantities.format(ingredient.quantity, ingredient.quantityMax, Portions::format),
                         ingredient.unit?.takeIf { it.isNotBlank() },
                         ingredient.name,
                     ).joinToString(" ")

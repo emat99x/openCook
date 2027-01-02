@@ -16,6 +16,6 @@ fun RecipeWithDetails.scaledTo(servings: Double?): RecipeWithDetails {
     val factor = Numbers.scaleFor(base, servings)
     return copy(
         recipe = recipe.copy(servings = Portions.whole(servings), servingsExact = servings),
-        ingredients = ingredients.map { it.copy(quantity = Numbers.scaleQuantity(it.quantity, factor)) },
+        ingredients = ingredients.map { it.copy(quantity = Numbers.scaleQuantity(it.quantity, factor), quantityMax = Numbers.scaleQuantity(it.quantityMax, factor)) },
     )
 }

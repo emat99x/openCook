@@ -163,6 +163,8 @@ object RecipeImportParser {
                 name = n,
                 openCookId = o.firstString("openCookId"),
                 openCookSection = o.firstString("openCookSection"),
+                openCookRecipeId = o.firstString("openCookRecipeId"),
+                openCookQuantityMax = o.firstString("openCookQuantityMax")?.toDoubleOrNull(),
             )
         }
         return items.ifEmpty { null }

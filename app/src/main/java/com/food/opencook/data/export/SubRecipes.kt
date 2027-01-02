@@ -30,7 +30,7 @@ private val RecipeWithDetails.basePortions: Double? get() = recipe.portions?.tak
 
 /** The factor for [sub] as used by [line] of a recipe that is itself multiplied by [factor]. */
 fun subFactor(line: IngredientEntity, sub: RecipeWithDetails, factor: Double): Double =
-    line.quantity?.let { it * factor / (sub.basePortions ?: 1.0) } ?: factor
+    (line.quantityMax ?: line.quantity)?.let { it * factor / (sub.basePortions ?: 1.0) } ?: factor
 
 /** The portions [sub] is needed in, or null if it has none to set. */
 fun subPortions(line: IngredientEntity, sub: RecipeWithDetails, factor: Double): Double? =
@@ -58,7 +58,7 @@ fun RecipeWithDetails.times(factor: Double): RecipeWithDetails {
     val portions = basePortions?.let { Math.round(it * factor * 100.0) / 100.0 }
     return copy(
         recipe = if (portions == null) recipe else recipe.copy(servings = Portions.whole(portions), servingsExact = portions),
-        ingredients = ingredients.map { it.copy(quantity = Numbers.scaleQuantity(it.quantity, factor)) },
+        ingredients = ingredients.map { it.copy(quantity = Numbers.scaleQuantity(it.quantity, factor), quantityMax = Numbers.scaleQuantity(it.quantityMax, factor)) },
     )
 }
 
@@ -71,7 +71,7 @@ fun withSubRecipes(root: RecipeWithDetails, all: List<RecipeWithDetails>, factor
         recipe.ingredients.sortedBy { it.position }.flatMap { line ->
             val sub = line.linkedIn(all)
             if (sub == null || sub.recipe.id in path || sub.ingredients.isEmpty()) {
-                listOf(line.copy(quantity = Numbers.scaleQuantity(line.quantity, f)))
+                listOf(line.copy(quantity = Numbers.scaleQuantity(line.quantity, f), quantityMax = Numbers.scaleQuantity(line.quantityMax, f)))
             } else {
                 lines(sub, subFactor(line, sub, f), path + sub.recipe.id)
             }

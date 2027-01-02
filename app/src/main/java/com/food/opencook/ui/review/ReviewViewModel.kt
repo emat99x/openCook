@@ -44,6 +44,7 @@ import com.food.opencook.ui.navigation.Routes
 import com.food.opencook.util.DurationFormat
 import com.food.opencook.util.MealTypes
 import com.food.opencook.util.Numbers
+import com.food.opencook.util.Quantities
 import com.food.opencook.util.PastedList
 import com.food.opencook.util.ServingsUnit
 import com.food.opencook.util.SourceLink
@@ -342,7 +343,7 @@ class ReviewViewModel @Inject constructor(
         val headings = ForkHeadings.titles(dtos) { ForkHeadings.title(it.quantity, it.unit, it.name) }
         val parsed = dtos.mapIndexed { i, dto ->
             headings[i]?.let { EditableIngredient(null, "", "", it, isHeading = true) }
-                ?: EditableIngredient(null, Numbers.formatQuantity(dto.quantity).orEmpty(), dto.unit.orEmpty(), dto.name)
+                ?: EditableIngredient(null, Quantities.format(dto.quantity, dto.openCookQuantityMax).orEmpty(), dto.unit.orEmpty(), dto.name)
         }
         if (parsed.size < 2) {
             // A single line after all (e.g. "Salz\n"): just its text, as if typed.
@@ -606,11 +607,13 @@ class ReviewViewModel @Inject constructor(
                 }
             }
             .mapIndexed { i, (ing, heading) ->
+                val amount = Quantities.parse(ing.quantity)
                 IngredientEntity(
                     id = ing.id ?: UUID.randomUUID().toString(), // reuse stable id on edit
                     recipeId = e.id,
                     position = i,
-                    quantity = TextFold.digits(ing.quantity.trim()).replace(',', '.').toDoubleOrNull(),
+                    quantity = amount.low,
+                    quantityMax = amount.high,
                     unit = ing.unit.ifBlank { null },
                     name = ing.name,
                     section = heading,
@@ -666,7 +669,7 @@ private fun RecipeWithDetails.toEditable() = EditableRecipe(
             listOfNotNull(
                 lines.headingAt(i)?.let { title -> EditableIngredient(null, "", "", title, isHeading = true) },
                 EditableIngredient(
-                    it.id, Numbers.formatQuantity(it.quantity).orEmpty(), it.unit.orEmpty(), it.name,
+                    it.id, Quantities.format(it.quantity, it.quantityMax).orEmpty(), it.unit.orEmpty(), it.name,
                     linkedRecipeId = it.linkedRecipeId,
                 ),
             )

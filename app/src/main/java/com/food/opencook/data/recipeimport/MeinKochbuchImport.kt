@@ -4,6 +4,7 @@
 
 package com.food.opencook.data.recipeimport
 
+import com.food.opencook.util.Quantities
 import com.food.opencook.data.remote.dto.HowToStepDto
 import com.food.opencook.data.remote.dto.IngredientDto
 import com.food.opencook.data.remote.dto.RecipeDto
@@ -163,15 +164,22 @@ object MeinKochbuchImport {
     }
 
     private val AMOUNT = Regex("""^(\d+\s+\d+/\d+|\d+\s*/\s*\d+|\d+\s*[½¼¾⅓⅔]|[½¼¾⅓⅔]|\d+(?:[.,]\d+)?)(.*)$""")
+    // openCook fork: "1-2 EL", "2 bis 3".
+    private val AMOUNT_RANGE = Regex("""^(\d+(?:[.,]\d+)?)\s*(?:[-–]|bis)\s*(\d+(?:[.,]\d+)?)(\s*\D.*)?$""")
     private val FRACTIONS = mapOf('½' to 0.5, '¼' to 0.25, '¾' to 0.75, '⅓' to 1.0 / 3, '⅔' to 2.0 / 3)
 
     /**
      * Splits the free-text amount ("500 g", "1/4 l", "½ TL") into number and unit, so it can be
-     * scaled. Ranges and words ("1-2 EL", "etwas") are kept as text with the name.
+     * scaled. Words ("etwas") are kept as text with the name.
      */
     internal fun ingredient(amount: String, name: String): IngredientDto {
         if (amount.isEmpty()) return IngredientDto(name = name)
         if (name.isEmpty()) return IngredientDto(name = amount)
+        AMOUNT_RANGE.find(amount)?.let { range ->
+            val (a, b, rest) = range.destructured
+            val q = Quantities.of(a.replace(',', '.').toDouble(), b.replace(',', '.').toDouble())
+            return IngredientDto(q.low, rest.trim().ifEmpty { null }, name, openCookQuantityMax = q.high)
+        }
         val match = AMOUNT.find(amount)
         if (match != null) {
             val rest = match.groupValues[2].trim()

@@ -18,6 +18,7 @@
 
 package com.food.opencook.data.export
 
+import com.food.opencook.util.Quantities
 import com.food.opencook.util.OvenText
 import com.food.opencook.util.Portions
 import com.food.opencook.util.portions
@@ -167,16 +168,16 @@ object RecipeMarkdown {
             ?: labels.ingredients
         return "## $heading\n\n" +
             ingredients.mapIndexed { i, it ->
-                val line = ingredientLine(it.quantity, it.unit, it.name)
+                val line = ingredientLine(it.quantity, it.unit, it.name, it.quantityMax)
                 val heading = ingredients.headingAt(i) ?: return@mapIndexed line
                 (if (i > 0) "\n" else "") + "### $heading\n\n" + line
             }.joinToString("\n")
     }
 
     /** "- **250 g** Mehl" — the amount in bold, cookbook-style, so it pops while cooking. */
-    private fun ingredientLine(quantity: Double?, unit: String?, name: String): String {
+    private fun ingredientLine(quantity: Double?, unit: String?, name: String, quantityMax: Double?): String {
         val amount = listOfNotNull(
-            quantity?.let(RecipeDtoEncoder::formatQuantity),
+            Quantities.format(quantity, quantityMax, RecipeDtoEncoder::formatQuantity),
             unit?.takeIf { it.isNotBlank() },
         ).joinToString(" ")
         return if (amount.isEmpty()) "- $name" else "- **$amount** $name"

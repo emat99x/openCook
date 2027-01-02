@@ -767,7 +767,7 @@ private fun IngredientsSection(
                 ) {
                     val linked = ing.linkedIn(allRecipes)
                     IngredientLine(
-                        Numbers.displayIngredient(q, ing.unit, ing.name),
+                        Numbers.displayIngredient(q, ing.unit, ing.name, Numbers.scaleQuantity(ing.quantityMax, factor)),
                         done,
                         onLink = linked?.let { sub -> { onOpenRecipe(sub.recipe.id, subPortions(ing, sub, factor)) } },
                     )
