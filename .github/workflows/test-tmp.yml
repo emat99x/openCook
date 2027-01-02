@@ -1,0 +1,33 @@
+name: Test (temporary)
+on:
+  push:
+    branches: ['test/**']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: zulu, java-version: "21" }
+      - run: ./gradlew assembleDebug testDebugUnitTest
+      - if: failure()
+        run: grep -rh -A8 '<failure' app/build/test-results || true
+      - name: Enable KVM
+        if: success()
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_6
+          script: |
+            ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.food.opencook.ForkUiFlowTest#ingredientCheckCorrectsWhatIsSelected || { grep -rh -A14 '<failure' app/build/outputs/androidTest-results/connected | head -40; exit 1; }
+            ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.food.opencook.ForkUiFlowTest#copyFromTheSelection || { grep -rh -A14 '<failure' app/build/outputs/androidTest-results/connected | head -40; exit 1; }
+            ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.food.opencook.ForkUiFlowTest#recipeViewAndEditor || { grep -rh -A14 '<failure' app/build/outputs/androidTest-results/connected | head -40; exit 1; }
+            ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.food.opencook.ForkUiFlowTest#debugLogAndUpdateLog || { grep -rh -A14 '<failure' app/build/outputs/androidTest-results/connected | head -40; exit 1; }
+            ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.food.opencook.ForkUiFlowTest#widgetShowsAndTicksTheList || { grep -rh -A14 '<failure' app/build/outputs/androidTest-results/connected | head -40; exit 1; }
