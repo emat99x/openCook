@@ -23,7 +23,6 @@ import com.food.opencook.util.OvenText
 import com.food.opencook.util.Portions
 import com.food.opencook.util.portions
 import com.food.opencook.data.local.entity.headingAt
-import com.food.opencook.data.backup.RecipeDtoEncoder
 import com.food.opencook.data.local.relation.RecipeWithDetails
 import com.food.opencook.util.CookTimeKind
 import com.food.opencook.util.DurationFormat
@@ -177,7 +176,7 @@ object RecipeMarkdown {
     /** "- **250 g** Mehl" — the amount in bold, cookbook-style, so it pops while cooking. */
     private fun ingredientLine(quantity: Double?, unit: String?, name: String, quantityMax: Double?): String {
         val amount = listOfNotNull(
-            Quantities.format(quantity, quantityMax, RecipeDtoEncoder::formatQuantity),
+            Quantities.format(quantity, quantityMax),
             unit?.takeIf { it.isNotBlank() },
         ).joinToString(" ")
         return if (amount.isEmpty()) "- $name" else "- **$amount** $name"

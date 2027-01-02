@@ -60,7 +60,7 @@
     <string name="review_source_url_invalid">Kein gültiger Link</string>
     <string name="review_category">Kategorie</string>
     <string name="review_prep_time">Vorbereitungszeit</string>
-    <string name="review_cook_time">Kochzeit</string>
+    <string name="review_cook_time">Garzeit</string>
     <string name="review_ingredients">Zutaten</string>
     <string name="review_instructions">Zubereitung</string>
     <string name="review_nutrition">Nährwerte</string>
@@ -536,7 +536,7 @@
     <string name="recipe_export_md_servings">Portionen</string>
     <string name="recipe_export_md_category">Kategorie</string>
     <string name="recipe_export_md_prep">Vorbereitung</string>
-    <string name="recipe_export_md_cook">Kochzeit</string>
+    <string name="recipe_export_md_cook">Garzeit</string>
     <string name="recipe_export_md_total">Gesamt</string>
     <string name="recipe_export_md_ingredients_for">Zutaten (für %1$s)</string>
     <string name="recipe_export_md_nutrient">Nährwert</string>

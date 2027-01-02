@@ -21,6 +21,7 @@ package com.food.opencook.util
 import android.content.Context
 import androidx.annotation.StringRes
 import com.food.opencook.R
+import java.text.NumberFormat
 
 /** Helpers for the structured numeric quantities/servings. */
 object Numbers {
@@ -29,10 +30,14 @@ object Numbers {
     fun parseQuantity(text: String?): Double? =
         text?.trim()?.let(TextFold::digits)?.replace(',', '.')?.let { Regex("""-?\d+(\.\d+)?""").find(it)?.value?.toDoubleOrNull() }
 
-    /** Render a quantity without a trailing ".0" (400.0 → "400", 1.5 → "1.5"). */
+    /** A quantity for reading, with the decimal separator of the app language and without a
+     *  trailing zero (400.0 → "400", 1.5 → "1,5" in German). [parseQuantity] reads both. */
     fun formatQuantity(value: Double?): String? {
         if (value == null) return null
-        return if (value % 1.0 == 0.0) value.toLong().toString() else value.toString()
+        return NumberFormat.getInstance().apply {
+            maximumFractionDigits = 6
+            isGroupingUsed = false
+        }.format(value)
     }
 
     /** "400 g Nudeln" / "1 Bund Basilikum" / "Salz" — display join of quantity+unit+name. */
