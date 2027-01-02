@@ -11,6 +11,8 @@ import android.os.LocaleList
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.printToString
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onFirst
@@ -96,9 +98,18 @@ class ForkUiFlowTest {
     }
 
     private fun tapIcon(description: String) {
-        compose.waitUntilAtLeastOneExists(hasContentDescription(description), 15_000)
+        try {
+            compose.waitUntilAtLeastOneExists(hasContentDescription(description), 15_000)
+        } catch (e: androidx.compose.ui.test.ComposeTimeoutException) {
+            // Says what is on the screen instead.
+            throw AssertionError("No '$description' in:\n" + screen(), e)
+        }
         compose.onAllNodes(hasContentDescription(description)).onFirst().performClick()
     }
+
+    private fun screen(): String = compose.onAllNodes(isRoot()).fetchSemanticsNodes().indices.joinToString("\n") {
+        compose.onAllNodes(isRoot())[it].printToString()
+    }.lines().filter { "Text" in it || "ContentDescription" in it }.joinToString("; ") { it.trim(' ', '|', '-') }
 
     private fun closeWhatsNew() {
         compose.waitForIdle()
