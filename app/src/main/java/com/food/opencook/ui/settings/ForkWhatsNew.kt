@@ -4,6 +4,7 @@
 
 package com.food.opencook.ui.settings
 
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
@@ -48,7 +49,7 @@ fun ForkWhatsNewDialog() {
                 }
             }
         },
-        confirmButton = { TextButton(onClick = close) { Text(stringResource(R.string.backup_ok)) } },
+        confirmButton = { Button(onClick = close) { Text(stringResource(R.string.backup_ok)) } },
     )
 }
 

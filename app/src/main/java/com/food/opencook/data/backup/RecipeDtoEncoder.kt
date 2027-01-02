@@ -56,7 +56,7 @@ object RecipeDtoEncoder {
             openCookCategory = r.category,
             recipeIngredient = ingredients.map { ingredientLine(it.quantity, it.unit, it.name) },
             openCookIngredients = ingredients.map {
-                IngredientDto(quantity = it.quantity, unit = it.unit, name = it.name, openCookSection = it.section, openCookId = it.id)
+                IngredientDto(quantity = it.quantity, unit = it.unit, name = it.name, openCookSection = it.section, openCookId = it.id, openCookRecipeId = it.linkedRecipeId)
             },
             recipeInstructions = instructions.map {
                 HowToStepDto(type = "HowToStep", text = it.text, openCookId = it.id)

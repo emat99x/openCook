@@ -72,12 +72,15 @@ class RecipeExporter @Inject constructor(
         exportFileName(details.recipe.name, format.extension)
 
     /** Render and write into [target]; a failed write deletes the half-written document. */
-    suspend fun export(details: RecipeWithDetails, target: Uri, format: ExportFormat) =
+    suspend fun export(
+        details: RecipeWithDetails, target: Uri, format: ExportFormat,
+        subRecipes: List<RecipeWithDetails> = emptyList(),
+    ) =
         withContext(Dispatchers.IO) {
             val bytes = when (format) {
                 ExportFormat.MARKDOWN -> renderMarkdown(details).toByteArray()
                 ExportFormat.SCHEMA_ORG_JSON -> renderJson(details).toByteArray()
-                ExportFormat.PDF -> pdf(details)
+                ExportFormat.PDF -> pdf(details, subRecipes)
             }
             try {
                 val out = context.contentResolver.openOutputStream(target)
@@ -99,8 +102,8 @@ class RecipeExporter @Inject constructor(
      * Null when there are no local bytes — then the field simply stays absent.
      */
     /** The print layout; also what the print button sends to the system print dialog. */
-    fun pdf(details: RecipeWithDetails): ByteArray =
-        RecipePdf.render(details, labels(), primaryImageFile(details))
+    fun pdf(details: RecipeWithDetails, subRecipes: List<RecipeWithDetails> = emptyList()): ByteArray =
+        RecipePdf.render((listOf(details) + subRecipes).map { it to primaryImageFile(it) }, labels())
 
     private fun renderJson(details: RecipeWithDetails): String =
         prettyJson.encodeToString(

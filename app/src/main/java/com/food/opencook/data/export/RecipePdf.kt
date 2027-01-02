@@ -62,10 +62,26 @@ object RecipePdf {
             )
         }
 
-    fun render(details: RecipeWithDetails, labels: MarkdownLabels, photo: File?): ByteArray {
+    /** One recipe after the other, each from a new page: the dish, then the recipes it uses. */
+    fun render(recipes: List<Pair<RecipeWithDetails, File?>>, labels: MarkdownLabels): ByteArray {
         val document = PdfDocument()
         try {
             val pages = Pages(document)
+            val links = mutableListOf<Pair<String, List<PdfLinks.Area>>>()
+            recipes.forEachIndexed { i, (details, photo) ->
+                if (i > 0) pages.newRecipe()
+                page(pages, details, labels, photo)?.let(links::add)
+            }
+            pages.finish()
+            val pdf = ByteArrayOutputStream().also(document::writeTo).toByteArray()
+            return links.fold(pdf) { file, (url, areas) -> PdfLinks.add(file, url, areas, PAGE_HEIGHT) }
+        } finally {
+            document.close()
+        }
+    }
+
+    /** Draws one recipe; returns its web source and where that stands, if it has one. */
+    private fun page(pages: Pages, details: RecipeWithDetails, labels: MarkdownLabels, photo: File?): Pair<String, List<PdfLinks.Area>>? {
             val r = details.recipe
 
             var width = CONTENT_WIDTH
@@ -177,12 +193,7 @@ object RecipePdf {
                 pages.text(labels.sourceTemplate.format(source), smallStyle, CONTENT_WIDTH, before = 4f)
             }
 
-            pages.finish()
-            val pdf = ByteArrayOutputStream().also(document::writeTo).toByteArray()
-            return if (link == null) pdf else PdfLinks.add(pdf, link, areas, PAGE_HEIGHT)
-        } finally {
-            document.close()
-        }
+            return link?.let { it to areas }
     }
 
     private fun time(iso: String?): String? =
@@ -209,6 +220,7 @@ object RecipePdf {
         private var number = 0
         private var page = newPage()
         private var y = MARGIN
+        private var firstPage = 1
 
         val canvas: Canvas get() = page.canvas
 
@@ -223,13 +235,18 @@ object RecipePdf {
 
         fun finish() = document.finishPage(page)
 
+        fun newRecipe() {
+            turn()
+            firstPage = number
+        }
+
         fun gap(height: Float) {
             y += height
         }
 
         /** Continue under the photo, which only exists on the first page. */
         fun below(bottom: Float) {
-            if (number == 1 && y < bottom) y = bottom
+            if (number == firstPage && y < bottom) y = bottom
         }
 
         fun heading(text: String, width: Float) = text(text, headingStyle, width, before = 16f, keep = 60f)

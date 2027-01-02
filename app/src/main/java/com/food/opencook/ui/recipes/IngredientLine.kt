@@ -4,6 +4,8 @@
 
 package com.food.opencook.ui.recipes
 
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -27,7 +29,7 @@ private const val TEXT_MIDDLE = 0.33f
  * the middle of the letters of the first line, whatever the line height or font size.
  */
 @Composable
-internal fun IngredientLine(text: String, done: Boolean) {
+internal fun IngredientLine(text: String, done: Boolean, onLink: (() -> Unit)? = null) {
     val style = MaterialTheme.typography.bodyLarge
     val middle = with(LocalDensity.current) { (style.fontSize * TEXT_MIDDLE).roundToPx() }
     Row {
@@ -44,9 +46,14 @@ internal fun IngredientLine(text: String, done: Boolean) {
         // Larger text: you read ingredients from an arm's length while cooking.
         Text(
             text,
-            style = style,
-            color = if (done) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.alignByBaseline(),
+            // A linked recipe reads and works like a link; the rest of the row still ticks it off.
+            style = if (onLink != null) style.copy(textDecoration = TextDecoration.Underline) else style,
+            color = when {
+                done -> MaterialTheme.colorScheme.onSurfaceVariant
+                onLink != null -> MaterialTheme.colorScheme.primary
+                else -> MaterialTheme.colorScheme.onSurface
+            },
+            modifier = Modifier.alignByBaseline().then(if (onLink != null) Modifier.clickable(onClick = onLink) else Modifier),
         )
     }
 }

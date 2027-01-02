@@ -578,7 +578,7 @@ private fun PinDialog(name: String, busy: Boolean, onSubmit: (String) -> Unit, o
             )
         },
         confirmButton = {
-            TextButton(onClick = { onSubmit(pin) }, enabled = !busy && pin.isNotBlank()) {
+            Button(onClick = { onSubmit(pin) }, enabled = !busy && pin.isNotBlank()) {
                 Text(stringResource(R.string.onboarding_join))
             }
         },

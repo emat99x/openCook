@@ -84,9 +84,11 @@ object Routes {
     /** Opened from the meal planner, [ARG_PLAN_ENTRY] names the plan row that was tapped, so
      *  "mark as cooked" confirms *that* meal instead of guessing it must have been today's. */
     const val ARG_PLAN_ENTRY = "planEntry"
-    const val RECIPE_DETAIL = "recipe/{$ARG_RECIPE_ID}?$ARG_PLAN_ENTRY={$ARG_PLAN_ENTRY}"
-    fun recipeDetail(recipeId: String, planEntryId: String? = null) =
-        "recipe/$recipeId?$ARG_PLAN_ENTRY=${planEntryId.orEmpty()}"
+    /** openCook fork: portions to open a linked recipe with. */
+    const val ARG_SERVINGS = "servings"
+    const val RECIPE_DETAIL = "recipe/{$ARG_RECIPE_ID}?$ARG_PLAN_ENTRY={$ARG_PLAN_ENTRY}&$ARG_SERVINGS={$ARG_SERVINGS}"
+    fun recipeDetail(recipeId: String, planEntryId: String? = null, servings: Double? = null) =
+        "recipe/$recipeId?$ARG_PLAN_ENTRY=${planEntryId.orEmpty()}&$ARG_SERVINGS=${servings ?: ""}"
 
     /** Edit one existing recipe — reuses the review screen, loaded by recipe id. */
     const val EDIT = "edit/{$ARG_RECIPE_ID}"

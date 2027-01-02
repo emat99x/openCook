@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.backup
 
+import androidx.compose.material3.TextButton
 import androidx.activity.compose.BackHandler
 import androidx.compose.material.icons.outlined.MoveToInbox
 import androidx.compose.runtime.mutableStateOf
@@ -141,7 +142,7 @@ fun BackupScreen(
                 }
             },
             dismissButton = {
-                OutlinedButton(onClick = viewModel::cancelRestore) {
+                TextButton(onClick = viewModel::cancelRestore) {
                     Text(stringResource(R.string.processing_cancel))
                 }
             },
@@ -307,7 +308,7 @@ private fun ResultCard(state: BackupState, onDismiss: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(Spacing.sm),
         ) {
             Text(message, textAlign = TextAlign.Start)
-            OutlinedButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) {
+            Button(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) {
                 Text(stringResource(R.string.backup_ok))
             }
         }

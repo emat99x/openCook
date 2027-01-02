@@ -130,7 +130,7 @@
     <string name="import_tags_title">Take over tags</string>
     <string name="other_apps_title">Import from other apps</string>
     <string name="other_apps_subtitle">Recipes from “Mein Kochbuch”</string>
-    <string name="whats_new_text">dev(1)\n• Update message: changes listed per pre-release\n• Dialogs, headings, −/+ buttons and text fields look alike everywhere\n• \"Leave household\" and swipe-to-delete in a strong red\n• Planned meals: ticks and OK in the accent colour\n• New symbol for Material You</string>
+    <string name="whats_new_text">dev(2)\n• Use a recipe as an ingredient of another one\n• Shopping list, print and PDF include linked recipes\n• Dialog buttons like \"Next\"\n• Larger folder symbols\n• Update size is rounded correctly\ndev(1)\n• Update message: changes listed per pre-release\n• Dialogs, headings, −/+ buttons and text fields look alike everywhere\n• \"Leave household\" and swipe-to-delete in a strong red\n• Planned meals: ticks and OK in the accent colour\n• New symbol for Material You</string>
     <string name="import_collection_title">Save to which collection?</string>
     <string name="import_collection_none">No collection</string>
     <string name="import_collection_save">Save</string>
@@ -152,4 +152,8 @@
     <string name="folders_not_cooked_hint">Removes the date each of these recipes was last cooked.</string>
     <string name="folders_not_cooked">Not cooked</string>
     <string name="cat_dough">Dough</string>
+    <string name="link_recipe">Link a recipe</string>
+    <string name="link_recipe_none">No matching recipe</string>
+    <string name="link_recipe_linked">Linked recipe: %1$s</string>
+    <string name="link_recipe_missing">The linked recipe is missing</string>
 </resources>

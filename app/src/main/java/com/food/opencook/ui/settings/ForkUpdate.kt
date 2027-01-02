@@ -4,6 +4,7 @@
 
 package com.food.opencook.ui.settings
 
+import androidx.compose.material3.Button
 import android.text.format.DateUtils
 import android.content.Context
 import android.content.Intent
@@ -193,11 +194,11 @@ fun ForkUpdateRow() {
                         is UpdateState.Available -> stringResource(
                             R.string.update_available,
                             current.release.versionName,
-                            (current.release.size / 1_000_000).toInt(),
+                            megabytes(current.release.size),
                         )
                         is UpdateState.ConfirmMobile -> stringResource(
                             R.string.update_mobile_warning,
-                            (current.release.size / 1_000_000).toInt(),
+                            megabytes(current.release.size),
                         )
                         is UpdateState.Downloading -> stringResource(R.string.update_downloading)
                         is UpdateState.Ready -> stringResource(R.string.update_ready)
@@ -213,16 +214,16 @@ fun ForkUpdateRow() {
         },
         confirmButton = {
             when (current) {
-                is UpdateState.Available -> TextButton(onClick = { viewModel.download(current.release) }) {
+                is UpdateState.Available -> Button(onClick = { viewModel.download(current.release) }) {
                     Text(stringResource(R.string.update_download))
                 }
-                is UpdateState.ConfirmMobile -> TextButton(
+                is UpdateState.ConfirmMobile -> Button(
                     onClick = { viewModel.download(current.release, onMobileConfirmed = true) },
                 ) {
                     Text(stringResource(R.string.update_mobile_confirm))
                 }
                 // The dialog stays, so the install can be started again after allowing it.
-                is UpdateState.Ready -> TextButton(onClick = { install(context, current.apk) }) {
+                is UpdateState.Ready -> Button(onClick = { install(context, current.apk) }) {
                     Text(stringResource(R.string.update_install))
                 }
                 else -> Unit
@@ -252,3 +253,6 @@ private fun install(context: Context, apk: File) {
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK),
     )
 }
+
+/** The real size of the APK in MB, rounded. */
+internal fun megabytes(bytes: Long): Int = Math.round(bytes / 1_000_000.0).toInt()

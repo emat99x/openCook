@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui
 
+import androidx.compose.material3.Button
 import com.food.opencook.ui.recipeimport.ForkCollectionDialog
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.IntState
@@ -241,7 +242,7 @@ private fun MainScaffold() {
             title = { Text(stringResource(R.string.local_network_rationale_title)) },
             text = { Text(stringResource(R.string.onboarding_lan_permission_body)) },
             confirmButton = {
-                TextButton(onClick = {
+                Button(onClick = {
                     showLanRationale = false
                     requestLocalNetwork()
                 }) { Text(stringResource(R.string.local_network_rationale_continue)) }
@@ -559,6 +560,7 @@ private fun AppNavHost(
             arguments = listOf(
                 navArgument(Routes.ARG_RECIPE_ID) { type = NavType.StringType },
                 navArgument(Routes.ARG_PLAN_ENTRY) { type = NavType.StringType; defaultValue = "" },
+                navArgument(Routes.ARG_SERVINGS) { type = NavType.StringType; defaultValue = "" },
             ),
         ) { entry ->
             val recipeId = entry.arguments?.getString(Routes.ARG_RECIPE_ID).orEmpty()
@@ -566,6 +568,7 @@ private fun AppNavHost(
                 recipeId = recipeId,
                 onBack = { navController.popBackStack() },
                 onEdit = { navController.navigate(Routes.edit(recipeId)) },
+                onOpenRecipe = { id, servings -> navController.navigate(Routes.recipeDetail(id, servings = servings)) },
             )
         }
     }

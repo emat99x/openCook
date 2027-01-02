@@ -100,6 +100,7 @@ object RecipeMessageEncoder {
             out += FieldChange(d, ing.id, "unit", str(ing.unit))
             out += FieldChange(d, ing.id, "section", str(ing.section))
             out += FieldChange(d, ing.id, "name", str(ing.name))
+            out += FieldChange(d, ing.id, "linkedRecipeId", str(ing.linkedRecipeId))
         }
 
         instructions.forEach { step ->

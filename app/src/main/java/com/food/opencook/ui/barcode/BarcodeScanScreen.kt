@@ -240,7 +240,7 @@ fun BarcodeScanScreen(
                 }
             },
             confirmButton = {
-                TextButton(onClick = { viewModel.confirm(onDone) }, enabled = state.name.isNotBlank()) {
+                Button(onClick = { viewModel.confirm(onDone) }, enabled = state.name.isNotBlank()) {
                     Text(stringResource(R.string.barcode_add))
                 }
             },

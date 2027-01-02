@@ -129,6 +129,14 @@ object DatabaseModule {
         }
     }
 
+    /** v11 → v12: ingredient lines that link to another recipe (nullable — null is a plain line). */
+    private val MIGRATION_11_12 = object : Migration(11, 12) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            // openCook fork: an ingredient line can link to another recipe.
+            db.execSQL("ALTER TABLE ingredients ADD COLUMN linkedRecipeId TEXT")
+        }
+    }
+
     /** v10 → v11: decimal portions and the oven setting (nullable — null is "not set"). */
     private val MIGRATION_10_11 = object : Migration(10, 11) {
         override fun migrate(db: SupportSQLiteDatabase) {
@@ -143,7 +151,7 @@ object DatabaseModule {
     fun provideDatabase(@ApplicationContext context: Context): OpenCookDatabase =
         // v1 is the released baseline schema (see OpenCookDatabase).
         Room.databaseBuilder(context, OpenCookDatabase::class.java, "opencook.db")
-            .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11)
+            .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12)
             .build()
 
     @Provides

@@ -29,7 +29,7 @@ import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -105,7 +105,7 @@ internal fun ForkAppearanceRows(viewModel: SettingsViewModel) {
             },
             confirmButton = {},
             dismissButton = {
-                OutlinedButton(onClick = { pickingTheme = false }) {
+                TextButton(onClick = { pickingTheme = false }) {
                     Text(stringResource(R.string.processing_cancel))
                 }
             },

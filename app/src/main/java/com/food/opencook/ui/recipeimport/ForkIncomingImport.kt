@@ -4,6 +4,7 @@
 
 package com.food.opencook.ui.recipeimport
 
+import androidx.compose.material3.Button
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -83,7 +84,7 @@ private fun ChoiceDialog(request: ChoiceRequest) {
             }
         },
         confirmButton = {
-            TextButton(onClick = { request.answer.complete(picked) }, enabled = picked.isNotEmpty()) {
+            Button(onClick = { request.answer.complete(picked) }, enabled = picked.isNotEmpty()) {
                 Text(
                     if (single) stringResource(R.string.incoming_import)
                     else stringResource(R.string.incoming_import_count, picked.size),
