@@ -25,6 +25,6 @@ jobs:
           api-level: 34
           arch: x86_64
           profile: pixel_6
-          script: ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.food.opencook.ForkLeaveHouseholdTest,com.food.opencook.RecipeDaoTest,com.food.opencook.ForkMigrationTest,com.food.opencook.ForkUiFlowTest
-      - if: always()
-        run: grep -rhE -A12 '<testsuite|<testcase|<failure' app/build/outputs/androidTest-results/connected | head -150 || echo NO-RESULTS
+          script: |
+            ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.food.opencook.ForkUiFlowTest#copyFromTheSelection
+            ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.food.opencook.ForkUiFlowTest#recipeViewAndEditor || { grep -rh -A12 '<failure' app/build/outputs/androidTest-results/connected | head -30; exit 1; }
