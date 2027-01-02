@@ -164,4 +164,6 @@
     <string name="ingredient_check_all">Seleccionar todo</string>
     <string name="ingredient_check_apply">Corregir (%1$d)</string>
     <string name="import_newer_version">Este archivo es de una versión más nueva (%1$s). Pueden faltar datos.</string>
+    <string name="step_delete_title">¿Eliminar el paso %1$d?</string>
+    <string name="step_delete_empty">Este paso está vacío.</string>
 </resources>

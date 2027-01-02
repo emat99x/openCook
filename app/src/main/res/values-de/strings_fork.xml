@@ -164,4 +164,6 @@
     <string name="ingredient_check_all">Alle auswählen</string>
     <string name="ingredient_check_apply">Korrigieren (%1$d)</string>
     <string name="import_newer_version">Diese Datei stammt aus einer neueren App-Version (%1$s). Einträge können fehlen.</string>
+    <string name="step_delete_title">Schritt %1$d löschen?</string>
+    <string name="step_delete_empty">Dieser Schritt ist leer.</string>
 </resources>

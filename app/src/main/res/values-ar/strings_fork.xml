@@ -168,4 +168,6 @@
     <string name="ingredient_check_all">تحديد الكل</string>
     <string name="ingredient_check_apply">تصحيح (%1$d)</string>
     <string name="import_newer_version">هذا الملف من إصدار أحدث للتطبيق (%1$s). قد تكون بعض البيانات ناقصة.</string>
+    <string name="step_delete_title">حذف الخطوة %1$d؟</string>
+    <string name="step_delete_empty">هذه الخطوة فارغة.</string>
 </resources>

@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.recipes
 
+import com.food.opencook.ui.components.ForkDangerButton
 import com.food.opencook.data.export.subPortions
 import com.food.opencook.data.export.linkedIn
 import androidx.compose.material.icons.outlined.Thermostat
@@ -340,9 +341,10 @@ fun RecipeDetailScreen(
             title = { Text(stringResource(R.string.recipe_delete_confirm_title)) },
             text = { Text(stringResource(R.string.recipe_delete_confirm_text)) },
             confirmButton = {
-                Button(
+                ForkDangerButton(
+                    stringResource(R.string.action_delete),
                     onClick = { showDeleteConfirm = false; viewModel.delete(leave) },
-                ) { Text(stringResource(R.string.action_delete)) }
+                )
             },
             dismissButton = {
                 TextButton(onClick = { showDeleteConfirm = false }) {

@@ -18,6 +18,9 @@
 
 package com.food.opencook.ui.review
 
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.material3.AlertDialog
+import com.food.opencook.ui.components.ForkDangerButton
 import androidx.compose.material3.Button
 import androidx.compose.material.icons.outlined.Link
 import com.food.opencook.ui.components.ForkStepButton
@@ -686,6 +689,21 @@ private fun StepCard(
     onPasteList: (String) -> Unit,
     onRemove: () -> Unit,
 ) {
+    // openCook fork: a step is only deleted after asking.
+    var confirmRemove by remember { mutableStateOf(false) }
+    if (confirmRemove) {
+        AlertDialog(
+            onDismissRequest = { confirmRemove = false },
+            title = { Text(stringResource(R.string.step_delete_title, number)) },
+            text = { Text(text.ifBlank { stringResource(R.string.step_delete_empty) }, maxLines = 4, overflow = TextOverflow.Ellipsis) },
+            confirmButton = {
+                ForkDangerButton(stringResource(R.string.action_delete), onClick = { confirmRemove = false; onRemove() })
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmRemove = false }) { Text(stringResource(R.string.processing_cancel)) }
+            },
+        )
+    }
     Card(
         modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
@@ -708,7 +726,7 @@ private fun StepCard(
                 }
                 // Keep the delete button clear of the number, so it isn't hit by accident.
                 Spacer(Modifier.height(Spacing.lg))
-                IconButton(onClick = onRemove, modifier = Modifier.size(40.dp)) {
+                IconButton(onClick = { confirmRemove = true }, modifier = Modifier.size(40.dp)) {
                     Icon(Icons.Outlined.Delete, contentDescription = stringResource(R.string.review_remove))
                 }
             }

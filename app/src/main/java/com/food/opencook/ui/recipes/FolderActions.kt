@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.recipes
 
+import com.food.opencook.ui.components.ForkDangerButton
 import androidx.compose.material3.Button
 import com.food.opencook.ui.review.CompactTextField
 import androidx.compose.foundation.layout.Row
@@ -113,9 +114,7 @@ internal fun DeleteFoldersDialog(folders: Int, recipes: Int, onDelete: () -> Uni
         title = { Text(stringResource(R.string.folder_delete_title)) },
         text = { Text(stringResource(R.string.folder_delete_text, folders, recipes)) },
         confirmButton = {
-            Button(onClick = onDelete) {
-                Text(stringResource(R.string.folder_delete_confirm))
-            }
+            ForkDangerButton(stringResource(R.string.folder_delete_confirm), onClick = onDelete)
         },
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.processing_cancel)) }

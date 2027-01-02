@@ -18,6 +18,7 @@
 
 package com.food.opencook.ui.recipes
 
+import com.food.opencook.ui.components.ForkDangerButton
 import com.food.opencook.ui.review.CompactTextField
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
@@ -581,10 +582,10 @@ fun RecipesScreen(
             title = { Text(pluralStringResource(R.plurals.recipes_delete_selected_title, count, count)) },
             text = { Text(pluralStringResource(R.plurals.recipes_delete_selected_text, count)) },
             confirmButton = {
-                Button(onClick = {
+                ForkDangerButton(stringResource(R.string.action_delete), onClick = {
                     confirmDelete = false
                     viewModel.deleteSelected()
-                }) { Text(stringResource(R.string.action_delete)) }
+                })
             },
             dismissButton = {
                 TextButton(onClick = { confirmDelete = false }) {
